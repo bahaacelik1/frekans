@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.uid == 'vABHtYiz2hOSITKPQJfMkJKBMQ72';
+    }
+
+    // Katılımcının kendi kaydı için temel doğrulama
+    function validParticipant() {
+      let d = request.resource.data;
+      return d.name is string
+        && d.name.size() > 0
+        && d.name.size() <= 40;
+    }
+
+    // Oyun durumu (aşama, aktif oyun, çağrılan grup, söz sorusu...)
+    // Herkes okur, yalnızca admin değiştirir.
+    match /state/{doc} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Katılımcılar: herkes yalnızca kendi kaydını görür ve yazar.
+    // Admin hepsini görür, düzenler ve siler.
+    match /participants/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if signedIn() && request.auth.uid == uid && validParticipant();
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid && validParticipant());
+      allow delete: if isAdmin();
+    }
+
+    // Gruplar: herkes okur (kendi grubunu görmek için), yalnızca admin yazar.
+    match /groups/{gid} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Diğer her şey kapalı
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

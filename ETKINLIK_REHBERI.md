@@ -1,0 +1,38 @@
+# Frekans — Etkinlik Günü Rehberi
+
+**Katılımcı adresi:** https://bahaacelik1.github.io/frekans/
+**Yönetici paneli:** https://bahaacelik1.github.io/frekans/#/admin
+**Sahne (projeksiyon):** https://bahaacelik1.github.io/frekans/#/sahne
+
+Yönetici ve sahne sayfalarına Firebase'de oluşturduğun e-posta/şifre ile girilir.
+
+## Önerilen düzen
+
+- **Dizüstü bilgisayar:** Bir pencerede `#/sahne` açık ve projeksiyona yansıtılıyor (sağ üstteki düğmeyle tam ekran). Başka bir pencerede ya da telefonunda `#/admin` açık.
+- Sahne ekranı aşamaya göre kendiliğinden değişir; sen yalnızca admin panelinden aşama düğmelerine basarsın.
+
+## Akış
+
+1. **Başlamadan önce:** Admin → *Her şeyi sıfırla* (test kayıtlarını temizler).
+2. **Lobi:** Sahnede QR kod görünür. Herkes okutur, adını yazar, simgesini seçer. Katılanlar sahnede canlı belirir.
+3. **1. Oyun:** Sanatçı Düellosu (12 tur, yaklaşık 2 dakika). Sahnede "bitirdi" sayacı görünür.
+4. **2. Oyun:** Şarkı & Tür Düellosu (12 tur). İsteyen önizleme dinleyebilir.
+5. **Eşleştir:** Grup büyüklüğünü seç (2/3/4/5) → *Eşleştir*. Gerekirse bir kişinin adına, sonra hedef gruba dokunarak taşı → *Yayınla*. Herkesin telefonunda grup kartı açılır, sahnede tüm gruplar görünür.
+6. **Söz Düellosu:** Sahnede bir grubu çağır. O grubun telefonlarında "sahneye çağrıldınız" uyarısı çıkar.
+   - Sorular grubun ortak zevkine göre seçilir (grup başına 4 soru, her biri 30 saniye).
+   - Kısayollar: `Boşluk` önizlemeyi çal/durdur · `H` ipucu · `G` cevabı göster · `D` doğru (puan ver) · `→` sonraki soru.
+   - Puan: 10 + hızlı cevap bonusu 2, her ipucu −3 (en az 4).
+7. **Final:** Skor tablosu.
+
+## Bir şey ters giderse
+
+- **Projeksiyon çalışmazsa:** Herkes grubunu kendi telefonunda görür. Soruları admin ekranından sesli okuyabilirsin.
+- **Bir katılımcı sayfayı kapatırsa:** Aynı telefondan tekrar açınca kaldığı yerden devam eder.
+- **Geç gelenler:** Katılabilirler; kaçırdıkları oyunları sırayla oynarlar. Sonra *Eşleştir* ile yeniden gruplayabilirsin.
+- **Eşleştirmeyi denemek için:** Admin panelinde *Test: sanal katılımcı* (+30 / +90) açılabilir. Sanal katılımcılar açıkken yayınlama kapalıdır.
+
+## İçeriği güncellemek
+
+- Sanatçılar ve şarkılar: `src/data/catalog.ts`
+- Söz soruları: `src/data/lyrics.ts`
+- Kapak görselleri ve önizlemeler: `npm run artwork`

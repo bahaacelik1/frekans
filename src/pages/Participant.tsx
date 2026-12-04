@@ -1,0 +1,414 @@
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Pause, Play, RotateCcw, SkipForward, Sparkles, Users } from "lucide-react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Avatar, AVATARS } from "../components/Avatar";
+import { Brand } from "../components/Brand";
+import {
+  ensureAnon, joinGame, phaseAtLeast, saveGame, useAuthUser, useGameState, useGroups, useParticipant,
+  type Participant as P, type Phase,
+} from "../lib/firebase";
+import type { Group } from "../lib/grouping";
+import {
+  ARTIST_ITEMS, ARTIST_NAME, GENRE_META, ITEM_BY_ID, ROUNDS, SONG_ITEMS, buildProfile, eraWord, mainGenre, nextDuel,
+  type Item, type Pick, type Profile,
+} from "../lib/music";
+
+const Scene3D = lazy(() => import("../components/Scene3D"));
+
+// ─── Tek bir önizleme sesi ───
+const audio = typeof Audio !== "undefined" ? new Audio() : null;
+function usePreview() {
+  const [playing, setPlaying] = useState<string | null>(null);
+  useEffect(() => {
+    if (!audio) return;
+    const end = () => setPlaying(null);
+    audio.addEventListener("ended", end);
+    audio.addEventListener("pause", end);
+    return () => { audio.removeEventListener("ended", end); audio.removeEventListener("pause", end); };
+  }, []);
+  const toggle = (id: string, url?: string) => {
+    if (!audio || !url) return;
+    if (playing === id) { audio.pause(); return; }
+    audio.src = url;
+    audio.volume = 0.8;
+    audio.play().then(() => setPlaying(id)).catch(() => setPlaying(null));
+  };
+  const stop = () => audio?.pause();
+  return { playing, toggle, stop };
+}
+
+export default function ParticipantApp() {
+  const user = useAuthUser();
+  const [authErr, setAuthErr] = useState("");
+  useEffect(() => {
+    if (user === null) ensureAnon().catch(() => setAuthErr("Bağlantı kurulamadı. İnternetini kontrol edip sayfayı yenile."));
+  }, [user]);
+  const p = useParticipant(user?.uid);
+  const state = useGameState(!!user);
+  // Yalnızca geliştirme ortamında: ?phase=game1 ile aşama simülasyonu (canlı sitede çalışmaz)
+  const devPhase = import.meta.env.DEV ? (new URLSearchParams(location.search).get("phase") as Phase | null) : null;
+  const phase = devPhase ?? state?.phase ?? "lobby";
+  const groups = useGroups(!!user && phaseAtLeast(phase, "groups"));
+  const myGroup = groups.find((g) => g.members.some((m) => m.uid === user?.uid));
+
+  let view: React.ReactNode;
+  let viewKey = "load";
+  let showVinyl = true;
+  if (authErr) { view = <Center><p className="error">{authErr}</p></Center>; viewKey = "err"; }
+  else if (!user || p === undefined || !state) view = <Center><div className="muted">Frekans ayarlanıyor…</div></Center>;
+  else if (p === null) { view = <Join uid={user.uid} />; viewKey = "join"; }
+  else if (phaseAtLeast(phase, "game1") && !p.g1?.done) { view = <Game key="g1" game="g1" p={p} />; viewKey = "g1"; showVinyl = false; }
+  else if (phaseAtLeast(phase, "game2") && !p.g2?.done) { view = <Game key="g2" game="g2" p={p} />; viewKey = "g2"; showVinyl = false; }
+  else if (myGroup && phaseAtLeast(phase, "groups")) { view = <MyGroup g={myGroup} uid={p.uid} called={state.quiz?.groupId === myGroup.id && phase === "quiz"} />; viewKey = "group-" + myGroup.id; showVinyl = false; }
+  else if (p.profile) { view = <ProfileCard p={p} profile={p.profile} phase={phase} />; viewKey = "profile"; showVinyl = false; }
+  else { view = <Lobby p={p} />; viewKey = "lobby"; }
+
+  return (
+    <>
+      <div className="bg-glow" />
+      <Suspense fallback={null}>
+        <Scene3D vinyl={showVinyl} vinylPos={[0, 2.2, -1.5]} vinylScale={0.62} particles={showVinyl ? 600 : 350} />
+      </Suspense>
+      <main className="shell">
+        <div className="topbar">
+          <Brand size={30} />
+          {p && <Avatar i={p.avatar} size={36} />}
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={viewKey}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="stack grow"
+          >
+            {view}
+          </motion.div>
+        </AnimatePresence>
+      </main>
+    </>
+  );
+}
+
+function Center({ children }: { children: React.ReactNode }) {
+  return <div className="stack grow" style={{ justifyContent: "center", alignItems: "center", textAlign: "center" }}>{children}</div>;
+}
+
+// ─── Katılım ───
+function Join({ uid }: { uid: string }) {
+  const [name, setName] = useState("");
+  const [avatar, setAvatar] = useState(() => Math.floor(Math.random() * AVATARS.length));
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const valid = name.trim().length >= 2;
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!valid) { setErr("Adın en az 2 harf olmalı."); return; }
+    setBusy(true);
+    try { await joinGame(uid, name.trim().slice(0, 40), avatar); }
+    catch { setErr("Katılırken bir sorun oldu, tekrar dene."); setBusy(false); }
+  };
+  return (
+    <form className="stack grow gap-24" onSubmit={submit} style={{ justifyContent: "flex-end", paddingTop: "34vh" }}>
+      <div className="stack gap-8">
+        <span className="eyebrow">Müzik eşini bul</span>
+        <h1 className="display" style={{ fontSize: "clamp(34px, 10vw, 48px)" }}>Aynı frekansta kimler var?</h1>
+        <p className="muted" style={{ margin: 0 }}>“O mu, Bu mu?” düellolarıyla müzik zevkini çıkaralım, seni aynı frekanstaki insanlarla eşleştirelim.</p>
+      </div>
+      <div className="card stack gap-16">
+        <div className="field">
+          <label htmlFor="name">Adın</label>
+          <input id="name" className="input" value={name} maxLength={40} autoComplete="given-name"
+            placeholder="Örn. Zeynep" onChange={(e) => { setName(e.target.value); setErr(""); }} />
+          {err ? <span className="error" role="alert">{err}</span> : <span className="helper">Grup arkadaşların seni bu adla görecek.</span>}
+        </div>
+        <div className="field">
+          <label id="av-l">Simgeni seç</label>
+          <div className="avatar-grid" role="group" aria-labelledby="av-l">
+            {AVATARS.map((a, i) => (
+              <button type="button" key={i} className="avatar-opt" aria-pressed={avatar === i} aria-label={a.name} onClick={() => setAvatar(i)}>
+                <Avatar i={i} size={44} />
+              </button>
+            ))}
+          </div>
+        </div>
+        <button className="btn block" disabled={busy}>
+          {busy ? "Katılıyorsun…" : <>Katıl <ArrowRight size={20} /></>}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+// ─── Lobi ───
+function Lobby({ p }: { p: P }) {
+  return (
+    <div className="stack grow gap-16" style={{ justifyContent: "flex-end", paddingTop: "40vh" }}>
+      <div className="card stack gap-12 center" style={{ alignItems: "center" }}>
+        <Avatar i={p.avatar} size={64} />
+        <h2 className="display" style={{ fontSize: 30 }}>Hoş geldin, {p.name}!</h2>
+        <p className="muted" style={{ margin: 0 }}>Frekansın ayarlandı. Sunucu oyunu başlattığında düellolar burada otomatik açılacak.</p>
+        <div className="pill"><span className="pulse-dot" /> Başlaması bekleniyor</div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Düello oyunu ───
+function Game({ game, p }: { game: "g1" | "g2"; p: P }) {
+  const pool = game === "g1" ? ARTIST_ITEMS : SONG_ITEMS;
+  const saved = p[game];
+  const [started, setStarted] = useState(!!saved?.picks?.length);
+  const [picks, setPicks] = useState<Pick[]>(saved?.picks ?? []);
+  const [skipped, setSkipped] = useState<string[]>(saved?.skipped ?? []);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const seed = p.seed + (game === "g2" ? 7 : 0);
+  const duel = useMemo(() => nextDuel(pool, picks, skipped, seed), [pool, picks, skipped, seed]);
+  const { playing, toggle, stop } = usePreview();
+  const doneRef = useRef(false);
+  const duelRef = useRef(duel);
+  duelRef.current = duel;
+  const lock = useRef(false);
+
+  const finish = (fp: Pick[], fs: string[]) => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    stop();
+    const other = game === "g1" ? p.g2?.picks ?? [] : p.g1?.picks ?? [];
+    const profile = buildProfile([...other, ...fp]);
+    saveGame(p.uid, game, { picks: fp, skipped: fs, done: true }, profile, p.name).catch(() => { doneRef.current = false; });
+  };
+
+  useEffect(() => {
+    if (started && (picks.length >= ROUNDS || !duel)) finish(picks, skipped);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [started, picks.length, duel]);
+
+  const choose = (w: Item, l: Item) => {
+    // Çıkış animasyonundaki eski kartlara gelen dokunuşları ve çift dokunuşu yok say
+    const cur = duelRef.current;
+    if (lock.current || !cur || !cur.some((c) => c.id === w.id)) return;
+    lock.current = true;
+    setChosen(w.id);
+    if (navigator.vibrate) navigator.vibrate(18);
+    setTimeout(() => {
+      const np = [...picks, { w: w.id, l: l.id }];
+      setPicks(np);
+      setChosen(null);
+      lock.current = false;
+      stop();
+      if (np.length < ROUNDS) saveGame(p.uid, game, { picks: np, skipped, done: false }).catch(() => {});
+    }, 520);
+  };
+  const skip = () => {
+    if (!duel || chosen || lock.current) return;
+    const ns = [...skipped, duel[0].id, duel[1].id];
+    setSkipped(ns);
+    stop();
+  };
+
+  if (!started) {
+    const isG1 = game === "g1";
+    return (
+      <div className="stack grow gap-16" style={{ justifyContent: "center" }}>
+        <span className="eyebrow">{isG1 ? "1. Oyun" : "2. Oyun"}</span>
+        <h1 className="display" style={{ fontSize: "clamp(36px, 11vw, 52px)" }}>
+          {isG1 ? "Sanatçı Düellosu" : "Şarkı & Tür Düellosu"}
+        </h1>
+        <p className="muted" style={{ margin: 0 }}>
+          {isG1
+            ? `${ROUNDS} tur boyunca iki sanatçıdan birini seç. Düşünme, kalbin hangisini diyorsa ona dokun.`
+            : `${ROUNDS} tur boyunca iki şarkıdan birini seç. Şarkıyı hatırlamıyorsan ▶ ile önizleyebilirsin.`}
+        </p>
+        <div className="card stack gap-8">
+          <div className="row gap-12"><Sparkles size={18} color="#4ade80" /> <span>Seçimlerin zevk haritanı çıkaracak.</span></div>
+          <div className="row gap-12"><SkipForward size={18} color="#a78bfa" /> <span>İkisini de tanımıyorsan “Geç” diyebilirsin.</span></div>
+        </div>
+        <button className="btn block" onClick={() => setStarted(true)}>Başla <ArrowRight size={20} /></button>
+      </div>
+    );
+  }
+
+  if (!duel || picks.length >= ROUNDS) {
+    return <Center><div className="stack gap-12" style={{ alignItems: "center" }}><div className="spinner" /><span className="muted">Frekansın hesaplanıyor…</span></div></Center>;
+  }
+
+  const [x, y] = duel;
+  return (
+    <div className="duel">
+      <div className="row gap-12">
+        <span className="eyebrow">{game === "g1" ? "Sanatçı" : "Şarkı"} · {picks.length + 1}/{ROUNDS}</span>
+        <div className="duel-progress grow"><div style={{ width: `${(picks.length / ROUNDS) * 100}%` }} /></div>
+      </div>
+      <h2 className="display center" style={{ fontSize: 26 }}>O mu, Bu mu?</h2>
+      <div className="duel-cards">
+        <AnimatePresence mode="popLayout">
+          <DuelCard key={x.id} item={x} side={-1} chosen={chosen} onPick={() => choose(x, y)} playing={playing === x.id} onPlay={() => toggle(x.id, x.media.preview)} />
+        </AnimatePresence>
+        <div className="vs" aria-hidden="true">VS</div>
+        <AnimatePresence mode="popLayout">
+          <DuelCard key={y.id} item={y} side={1} chosen={chosen} onPick={() => choose(y, x)} playing={playing === y.id} onPlay={() => toggle(y.id, y.media.preview)} />
+        </AnimatePresence>
+      </div>
+      <button className="btn ghost sm" style={{ alignSelf: "center" }} onClick={skip} disabled={!!chosen}>
+        <SkipForward size={16} /> İkisini de tanımıyorum, geç
+      </button>
+    </div>
+  );
+}
+
+function DuelCard({ item, side, chosen, onPick, playing, onPlay }: {
+  item: Item; side: number; chosen: string | null; onPick: () => void; playing: boolean; onPlay: () => void;
+}) {
+  const g = GENRE_META[mainGenre(item.genres)];
+  const isChosen = chosen === item.id;
+  const isLoser = !!chosen && !isChosen;
+  const art = item.media.art;
+  return (
+    <motion.div
+      style={{ position: "relative", display: "flex" }}
+      initial={{ opacity: 0, rotateX: side * 35, y: side * 40, scale: 0.92 }}
+      animate={{
+        opacity: isLoser ? 0.25 : 1, rotateX: 0, y: 0,
+        scale: isChosen ? 1.04 : isLoser ? 0.94 : 1,
+      }}
+      exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.18 } }}
+      transition={{ type: "spring", stiffness: 260, damping: 24 }}
+    >
+      <button
+        className="duel-card grow"
+        onClick={onPick}
+        aria-label={`${item.title} seç`}
+        style={isChosen ? { borderColor: "#22c55e", boxShadow: "0 0 0 3px #22c55e, 0 20px 60px -10px rgba(34,197,94,.7)" } : undefined}
+      >
+        <div className="duel-art" style={{ backgroundImage: art ? `url(${art})` : `linear-gradient(135deg, ${g.color}, #4338ca)` }} />
+        <div className="duel-body">
+          <div className="duel-tags">
+            <span className="tag" style={{ color: g.color }}>{g.label}</span>
+            <span className="tag">{item.sub}</span>
+            <span className="tag">{item.local ? "Yerli" : "Yabancı"}</span>
+          </div>
+          <div className="duel-title">{item.title}</div>
+          {item.kind === "song" && <div className="duel-sub">{item.subtitle}</div>}
+        </div>
+      </button>
+      {item.media.preview && (
+        <button className={`play-chip ${playing ? "on" : ""}`} onClick={(e) => { e.stopPropagation(); onPlay(); }} aria-label={playing ? "Durdur" : "Önizlemeyi dinle"}>
+          {playing ? <Pause size={18} /> : <Play size={18} />}
+        </button>
+      )}
+    </motion.div>
+  );
+}
+
+// ─── Müzik DNA kartı ───
+function ProfileCard({ p, profile, phase }: { p: P; profile: Profile; phase: string }) {
+  const genres = Object.entries(profile.genres).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const waitingG2 = !p.g2?.done;
+  return (
+    <div className="stack gap-16" style={{ paddingTop: 12 }}>
+      <div className="stack gap-4">
+        <span className="eyebrow">Müzik DNA'n</span>
+        <h1 className="display dna-title">{profile.label}</h1>
+        <span className="muted">{eraWord(profile.year)} ruhu · %{profile.local} yerli, %{100 - profile.local} yabancı</span>
+      </div>
+      <div className="card stack gap-12">
+        {genres.map(([g, v], i) => (
+          <div key={g} className="stack gap-4">
+            <div className="row" style={{ justifyContent: "space-between", fontSize: 14, fontWeight: 600 }}>
+              <span>{GENRE_META[g as keyof typeof GENRE_META].label}</span><span className="muted">%{v}</span>
+            </div>
+            <div className="bar"><motion.div initial={{ width: 0 }} animate={{ width: `${v}%` }} transition={{ delay: 0.1 * i, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} style={{ background: GENRE_META[g as keyof typeof GENRE_META].color }} /></div>
+          </div>
+        ))}
+      </div>
+      <div className="card stack gap-12">
+        <Axis l="Sakin" r="Hareketli" v={profile.energy} />
+        <Axis l="Hüzünlü" r="Neşeli" v={profile.valence} />
+        <Axis l="Elektronik" r="Akustik" v={profile.acoustic} />
+        <Axis l="Dinlemelik" r="Dans" v={profile.dance} />
+      </div>
+      {profile.favArtists.length > 0 && (
+        <div className="card stack gap-8">
+          <span className="eyebrow">Favori frekansların</span>
+          <div className="row gap-12 wrap">
+            {profile.favArtists.map((a) => {
+              const it = ITEM_BY_ID[a];
+              return (
+                <div key={a} className="row gap-8">
+                  <span className="avatar" style={{ width: 36, height: 36, backgroundColor: "#27273b", backgroundImage: it?.media.art ? `url(${it.media.art})` : undefined, backgroundSize: "cover", backgroundPosition: "center" }} />
+                  <span style={{ fontWeight: 600 }}>{ARTIST_NAME(a)}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      <div className="pill" style={{ alignSelf: "center" }}>
+        <Users size={14} /> {waitingG2 && phase !== "groups" ? "Sıradaki oyun birazdan…" : "Eşleştirme bekleniyor…"}
+      </div>
+    </div>
+  );
+}
+
+function Axis({ l, r, v }: { l: string; r: string; v: number }) {
+  return (
+    <div className="axis-row">
+      <span>{l}</span>
+      <div className="axis-track"><motion.div className="axis-dot" initial={{ left: "50%" }} animate={{ left: `${Math.max(4, Math.min(96, v))}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} /></div>
+      <span style={{ textAlign: "right" }}>{r}</span>
+    </div>
+  );
+}
+
+// ─── Grup kartı ───
+function MyGroup({ g, uid, called }: { g: Group; uid: string; called: boolean }) {
+  return (
+    <div className="stack gap-16" style={{ paddingTop: 12 }}>
+      {called && (
+        <motion.div className="card center" style={{ borderColor: g.color, background: `${g.color}22` }}
+          animate={{ scale: [1, 1.03, 1] }} transition={{ repeat: Infinity, duration: 1.4 }}>
+          <strong className="display" style={{ fontSize: 24 }}>Grubun sahneye çağrıldı!</strong>
+          <div className="muted">Söz düellosu başlıyor, ekrana bak.</div>
+        </motion.div>
+      )}
+      <span className="eyebrow">Frekans eşlerin bulundu</span>
+      <motion.div className="card group-hero stack gap-8" initial={{ rotateY: 90, opacity: 0 }} animate={{ rotateY: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 120, damping: 16 }}
+        style={{ borderColor: g.color, boxShadow: `0 30px 80px -30px ${g.color}` }}>
+        <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
+          <div className="stack">
+            <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>GRUP</span>
+            <span className="group-num" style={{ color: g.color }}>{g.index}</span>
+          </div>
+          <div className="stack center">
+            <span className="display" style={{ fontSize: 40, color: g.color }}>%{g.compat}</span>
+            <span className="muted" style={{ fontSize: 12 }}>uyum</span>
+          </div>
+        </div>
+        <h2 className="display" style={{ fontSize: 28 }}>{g.name}</h2>
+        <div className="row gap-8 wrap">
+          {g.topGenres.map((x) => <span key={x} className="tag" style={{ color: GENRE_META[x].color }}>{GENRE_META[x].label}</span>)}
+        </div>
+      </motion.div>
+      <div className="card">
+        {g.members.map((m) => (
+          <div key={m.uid} className="member">
+            <Avatar i={m.avatar} size={40} />
+            <div className="stack grow">
+              <strong>{m.name}{m.uid === uid ? " (sen)" : ""}</strong>
+              <span className="muted" style={{ fontSize: 13 }}>{m.label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      {g.favArtists[0] && (
+        <div className="card row gap-12">
+          <RotateCcw size={18} color={g.color} />
+          <span>Ortak frekansınız: <strong>{g.favArtists.map(ARTIST_NAME).join(", ")}</strong></span>
+        </div>
+      )}
+      <p className="muted center" style={{ margin: 0 }}>Grup numaranı ekranda ara ve eşlerini bul!</p>
+    </div>
+  );
+}
