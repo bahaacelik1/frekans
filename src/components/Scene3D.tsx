@@ -49,9 +49,6 @@ function makeVinylTexture(accent: string) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
-  // silindir kapağındaki ayna etkisini düzelt
-  t.wrapS = THREE.RepeatWrapping;
-  t.repeat.x = -1;
   return t;
 }
 
