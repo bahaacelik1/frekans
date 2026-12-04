@@ -1,6 +1,6 @@
 # Frekans Kataloğu
 
-Toplam: **63 sanatçı**, **79 şarkı**.
+Toplam: **72 sanatçı**, **85 şarkı**.
 
 ## Sanatçılar (1. oyun)
 
@@ -62,13 +62,22 @@ Toplam: **63 sanatçı**, **79 şarkı**.
 | 54 | İbrahim Tatlıses | Arabesk / Fantezi | Arabesk / Türkü | Orta | Düşük | Orta | 90'lar | Yerli |
 | 55 | Bergen | Arabesk / Fantezi | Arabesk | Düşük | Düşük | Orta | 90'lar | Yerli |
 | 56 | Ahiyan | Pop | Indie Pop | Orta | Orta | Orta | Yeni Nesil | Yerli |
-| 57 | Sefo | Rap / Hip-Hop | Pop Rap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
-| 58 | Cakal | Rap / Hip-Hop | Melodik Rap | Orta | Orta | Düşük | Yeni Nesil | Yerli |
-| 59 | Ati242 | Rap / Hip-Hop | Yeni Nesil Rap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
-| 60 | The Weeknd | R&B / Soul | Alt-R&B | Yüksek | Orta | Düşük | Yeni Nesil | Yabancı |
-| 61 | Dua Lipa | Pop | Dance-Pop | Yüksek | Yüksek | Düşük | Yeni Nesil | Yabancı |
-| 62 | Queen | Rock | Klasik Rock | Yüksek | Orta | Düşük | 70'ler-80'ler | Yabancı |
-| 63 | Eminem | Rap / Hip-Hop | Hip-Hop | Yüksek | Düşük | Düşük | 2000'ler | Yabancı |
+| 57 | Aşık Veysel | Türkü / Halk | Halk Ozanı | Düşük | Düşük | Yüksek | 70'ler-80'ler | Yerli |
+| 58 | Musa Eroğlu | Türkü / Halk | Bağlama / Türkü | Düşük | Düşük | Yüksek | 90'lar | Yerli |
+| 59 | Kazım Koyuncu | Türkü / Halk | Karadeniz Rock | Orta | Orta | Orta | 2000'ler | Yerli |
+| 60 | Sena Şener | Akustik / Lo-fi | Akustik Folk | Düşük | Düşük | Yüksek | Yeni Nesil | Yerli |
+| 61 | Dedublüman | Indie / Alternatif | Indie Pop | Orta | Orta | Orta | Yeni Nesil | Yerli |
+| 62 | Evdeki Saat | Indie / Alternatif | Indie Rock | Orta | Düşük | Orta | Yeni Nesil | Yerli |
+| 63 | Burak Yeter | Elektronik | EDM / Dance | Yüksek | Orta | Düşük | 2010'lar | Yerli |
+| 64 | Karsu | Caz / Blues | Caz Pop | Orta | Orta | Orta | 2010'lar | Yerli |
+| 65 | Ayşe Tütüncü | Caz / Blues | Caz / Tango | Orta | Orta | Yüksek | 2010'lar | Yerli |
+| 66 | Sefo | Rap / Hip-Hop | Pop Rap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
+| 67 | Cakal | Rap / Hip-Hop | Melodik Rap | Orta | Orta | Düşük | Yeni Nesil | Yerli |
+| 68 | Ati242 | Rap / Hip-Hop | Yeni Nesil Rap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
+| 69 | The Weeknd | R&B / Soul | Alt-R&B | Yüksek | Orta | Düşük | Yeni Nesil | Yabancı |
+| 70 | Dua Lipa | Pop | Dance-Pop | Yüksek | Yüksek | Düşük | Yeni Nesil | Yabancı |
+| 71 | Queen | Rock | Klasik Rock | Yüksek | Orta | Düşük | 70'ler-80'ler | Yabancı |
+| 72 | Eminem | Rap / Hip-Hop | Hip-Hop | Yüksek | Düşük | Düşük | 2000'ler | Yabancı |
 
 ## Şarkılar (2. oyun ve İntro'dan Tahmin)
 
@@ -78,7 +87,7 @@ Toplam: **63 sanatçı**, **79 şarkı**.
 | 2 | Kuzu Kuzu | Tarkan | Pop | Yüksek | Yüksek | Var |
 | 3 | Firuze | Sezen Aksu | Pop | Orta | Orta | Var |
 | 4 | Hadi Bakalim | Sezen Aksu | Pop | Orta | Orta | Var |
-| 5 | Antidepresan | Mabel Matiz | Pop | Orta | Orta | Var |
+| 5 | Antidepresan | Mabel Matiz | R&B / Soul | Orta | Orta | Var |
 | 6 | Öyle Kolaysa | Mabel Matiz | Pop | Orta | Orta | Var |
 | 7 | Düm Tek Tek | Hadise | Pop | Yüksek | Yüksek | Var |
 | 8 | Yankı | Simge | Pop | Yüksek | Orta | Var |
@@ -89,67 +98,73 @@ Toplam: **63 sanatçı**, **79 şarkı**.
 | 13 | Bambaşka Biri | Ajda Pekkan | Pop | Orta | Orta | Var |
 | 14 | Yan Benimle | Sıla | Pop | Orta | Düşük | Var |
 | 15 | Acele Etme | Hande Yener | Pop | Yüksek | Orta | Var |
-| 16 | Canın Beni Çekti | Melike Şahin | Pop | Orta | Orta | Var |
-| 17 | Felaket | Ezhel | Rap / Hip-Hop | Yüksek | Orta | Var |
-| 18 | Kırgınım | Blok3 | Rap / Hip-Hop | Orta | Düşük | Var |
-| 19 | KUSURA BAKMA | Blok3 | Rap / Hip-Hop | Orta | Düşük | Var |
-| 20 | NAFİLE | Eray067 & Mansur607 | Rap / Hip-Hop | Orta | Düşük | Var |
-| 21 | ÇOK AĞLADIM | Eray067 & Mansur607 | Rap / Hip-Hop | Orta | Düşük | Var |
-| 22 | PAPARAZZI | Uzi | Rap / Hip-Hop | Yüksek | Orta | Var |
-| 23 | Yüce Aşk | Motive | Rap / Hip-Hop | Yüksek | Orta | Var |
-| 24 | Batık Gemi | Semicenk | Arabesk / Fantezi | Orta | Düşük | Var |
-| 25 | Çıkmaz Bir Sokakta | Semicenk | Arabesk / Fantezi | Orta | Düşük | Var |
-| 26 | Bu Akşam | Duman | Rock | Yüksek | Orta | Var |
-| 27 | Senden Daha Güzel | Duman | Rock | Orta | Orta | **Yok** |
-| 28 | Bir Kadın Çizeceksin | maNga | Rock | Yüksek | Orta | Var |
-| 29 | Bir Derdim Var | Mor ve Ötesi | Rock | Yüksek | Orta | Var |
-| 30 | İstanbul'da Sonbahar | Teoman | Rock | Orta | Düşük | Var |
-| 31 | Gülpembe | Barış Manço | Rock | Orta | Düşük | Var |
-| 32 | Resimdeki Gözyaşları | Cem Karaca | Rock | Orta | Düşük | Var |
-| 33 | Arsız Gönül | Athena | Rock | Yüksek | Yüksek | Var |
-| 34 | Değmesin Ellerimiz | Model | Rock | Orta | Düşük | Var |
-| 35 | Sarılırım Birine | Adamlar | Indie / Alternatif | Orta | Orta | Var |
-| 36 | Gitme | Dolu Kadehi Ters Tut | Indie / Alternatif | Orta | Orta | Var |
-| 37 | Dinle Beni Bi' | Yüzyüzeyken Konuşuruz | Indie / Alternatif | Orta | Orta | Var |
-| 38 | Nalan | Emir Can İğrek | Indie / Alternatif | Orta | Düşük | Var |
-| 39 | Sadece | Kalben | Akustik / Lo-fi | Düşük | Orta | Var |
-| 40 | Nilüfer | Müslüm Gürses | Arabesk / Fantezi | Orta | Orta | Var |
-| 41 | Bana Sor | Ferdi Tayfur | Arabesk / Fantezi | Orta | Düşük | Var |
-| 42 | Batsın Bu Dünya | Orhan Gencebay | Arabesk / Fantezi | Orta | Düşük | Var |
-| 43 | Gönül Dağı | Neşet Ertaş | Türkü / Halk | Düşük | Düşük | Var |
-| 44 | Yürüyorum Dikenlerin Üstünde | Selda Bağcan | Türkü / Halk | Orta | Düşük | Var |
-| 45 | Feel | Mahmut Orhan | Elektronik | Orta | Orta | Var |
-| 46 | Gel | Uygar Doğanay | Arabesk / Fantezi | Orta | Düşük | Var |
-| 47 | Koptum Bu Gece | Uygar Doğanay | Arabesk / Fantezi | Yüksek | Düşük | Var |
-| 48 | Janti | Murat Boz | Pop | Yüksek | Yüksek | Var |
-| 49 | Üzüleceksin | Murat Boz | Pop | Yüksek | Yüksek | Var |
-| 50 | Ölümsüz Aşklar | Ebru Gündeş | Pop | Orta | Düşük | Var |
-| 51 | Yak Gel | Funda Arar | Pop | Orta | Orta | Var |
-| 52 | Bitmesin | Gökhan Türkmen | Pop | Orta | Orta | Var |
-| 53 | Olmazlara Vuruluyorum | Mert Demir | Pop | Orta | Düşük | Var |
-| 54 | bu gece misafirinim | Eray067 & Mansur607 | Rap / Hip-Hop | Orta | Düşük | Var |
-| 55 | Alışamadım | Eray067 & Mansur607 | Rap / Hip-Hop | Orta | Düşük | Var |
-| 56 | AYA | Murda | Rap / Hip-Hop | Yüksek | Orta | Var |
-| 57 | Bi Sonraki Hayatımda Gel | Murda | Rap / Hip-Hop | Orta | Düşük | Var |
-| 58 | Böyle Kahpedir Dünya | Gripin | Rock | Orta | Düşük | Var |
-| 59 | Durma Yağmur Durma | Gripin | Rock | Orta | Düşük | Var |
-| 60 | Mayın Tarlası | Şebnem Ferah | Rock | Yüksek | Düşük | Var |
-| 61 | Bu Aşk Fazla Sana | Şebnem Ferah | Rock | Yüksek | Düşük | Var |
-| 62 | Beni Sen İnandır | Pinhani | Indie / Alternatif | Orta | Orta | Var |
-| 63 | Dön Bak Dünyaya | Pinhani | Indie / Alternatif | Orta | Orta | Var |
-| 64 | Ben Seni Çok Sevdim | Cem Adrian | Indie / Alternatif | Düşük | Düşük | Var |
-| 65 | Endamın Yeter | Kıraç | Rock | Orta | Düşük | Var |
-| 66 | Taş Duvarlar | Kıraç | Rock | Orta | Düşük | Var |
-| 67 | Kum Gibi | Ahmet Kaya | Türkü / Halk | Orta | Düşük | Var |
-| 68 | Ne Sevdalar Yaşadım | İbrahim Tatlıses | Arabesk / Fantezi | Orta | Düşük | Var |
-| 69 | Acıların Kadını | Bergen | Arabesk / Fantezi | Düşük | Düşük | Var |
-| 70 | Kralın Kızı | Ahiyan | Pop | Orta | Orta | Var |
-| 71 | Bilmem Mi? | Sefo | Rap / Hip-Hop | Yüksek | Orta | Var |
-| 72 | Aşk Olsun | Cakal | Rap / Hip-Hop | Orta | Orta | Var |
-| 73 | Keşke | Ati242 | Rap / Hip-Hop | Yüksek | Orta | Var |
-| 74 | Sebebi Yar | Blok3 | Rap / Hip-Hop | Orta | Düşük | Var |
-| 75 | Cennet | Uzi | Rap / Hip-Hop | Yüksek | Orta | Var |
-| 76 | Blinding Lights | The Weeknd | R&B / Soul | Yüksek | Orta | Var |
-| 77 | Levitating | Dua Lipa | Pop | Yüksek | Yüksek | Var |
-| 78 | Bohemian Rhapsody | Queen | Rock | Yüksek | Orta | Var |
-| 79 | Lose Yourself | Eminem | Rap / Hip-Hop | Yüksek | Düşük | Var |
+| 16 | Kelepçe | Hande Yener | Elektronik | Yüksek | Orta | Var |
+| 17 | Canın Beni Çekti | Melike Şahin | Pop | Orta | Orta | Var |
+| 18 | Felaket | Ezhel | Rap / Hip-Hop | Yüksek | Orta | Var |
+| 19 | NAFİLE | Eray067 & Mansur607 | Rap / Hip-Hop | Orta | Düşük | Var |
+| 20 | ÇOK AĞLADIM | Eray067 & Mansur607 | Rap / Hip-Hop | Orta | Düşük | Var |
+| 21 | Batık Gemi | Semicenk | Arabesk / Fantezi | Orta | Düşük | Var |
+| 22 | Çıkmaz Bir Sokakta | Semicenk | Arabesk / Fantezi | Orta | Düşük | Var |
+| 23 | Bu Akşam | Duman | Rock | Yüksek | Orta | Var |
+| 24 | Senden Daha Güzel | Duman | Rock | Orta | Orta | **Yok** |
+| 25 | Bir Kadın Çizeceksin | maNga | Rock | Yüksek | Orta | Var |
+| 26 | Bir Derdim Var | Mor ve Ötesi | Rock | Yüksek | Orta | Var |
+| 27 | İstanbul'da Sonbahar | Teoman | Rock | Orta | Düşük | Var |
+| 28 | Gülpembe | Barış Manço | Rock | Orta | Düşük | Var |
+| 29 | Resimdeki Gözyaşları | Cem Karaca | Rock | Orta | Düşük | Var |
+| 30 | Arsız Gönül | Athena | Rock | Yüksek | Yüksek | Var |
+| 31 | Değmesin Ellerimiz | Model | Rock | Orta | Düşük | Var |
+| 32 | Sarılırım Birine | Adamlar | Indie / Alternatif | Orta | Orta | Var |
+| 33 | Gitme | Dolu Kadehi Ters Tut | Indie / Alternatif | Orta | Orta | Var |
+| 34 | Dinle Beni Bi' | Yüzyüzeyken Konuşuruz | Indie / Alternatif | Orta | Orta | Var |
+| 35 | Nalan | Emir Can İğrek | Indie / Alternatif | Orta | Düşük | Var |
+| 36 | Sadece | Kalben | Akustik / Lo-fi | Düşük | Orta | Var |
+| 37 | Nilüfer | Müslüm Gürses | Arabesk / Fantezi | Orta | Orta | Var |
+| 38 | Bana Sor | Ferdi Tayfur | Arabesk / Fantezi | Orta | Düşük | Var |
+| 39 | Batsın Bu Dünya | Orhan Gencebay | Arabesk / Fantezi | Orta | Düşük | Var |
+| 40 | Gönül Dağı | Neşet Ertaş | Türkü / Halk | Düşük | Düşük | Var |
+| 41 | Yürüyorum Dikenlerin Üstünde | Selda Bağcan | Türkü / Halk | Orta | Düşük | Var |
+| 42 | Feel | Mahmut Orhan | Elektronik | Orta | Orta | Var |
+| 43 | Save Me | Mahmut Orhan | Elektronik | Orta | Orta | Var |
+| 44 | Tuesday | Burak Yeter | Elektronik | Yüksek | Orta | Var |
+| 45 | Uzun İnce Bir Yoldayım | Aşık Veysel | Türkü / Halk | Düşük | Düşük | Var |
+| 46 | Neredesin Sen | Neşet Ertaş | Türkü / Halk | Düşük | Düşük | Var |
+| 47 | Mihriban | Musa Eroğlu | Türkü / Halk | Düşük | Düşük | Var |
+| 48 | Gelevera Deresi | Kazım Koyuncu | Türkü / Halk | Orta | Orta | Var |
+| 49 | Haydi Söyle | Kalben | Akustik / Lo-fi | Düşük | Orta | Var |
+| 50 | Sevmemeliyiz | Sena Şener | Akustik / Lo-fi | Düşük | Düşük | Var |
+| 51 | Sakladığın Bir Şeyler Var | Dedublüman | Indie / Alternatif | Orta | Orta | Var |
+| 52 | Sarmaşık | Evdeki Saat | Indie / Alternatif | Orta | Düşük | Var |
+| 53 | Jest Oldu | Karsu | Caz / Blues | Orta | Orta | Var |
+| 54 | Tango Blues | Ayşe Tütüncü | Caz / Blues | Orta | Orta | Var |
+| 55 | Gel | Uygar Doğanay | Arabesk / Fantezi | Orta | Düşük | Var |
+| 56 | Koptum Bu Gece | Uygar Doğanay | Arabesk / Fantezi | Yüksek | Düşük | Var |
+| 57 | Janti | Murat Boz | Pop | Yüksek | Yüksek | Var |
+| 58 | Üzüleceksin | Murat Boz | Pop | Yüksek | Yüksek | Var |
+| 59 | Ölümsüz Aşklar | Ebru Gündeş | Pop | Orta | Düşük | Var |
+| 60 | Yak Gel | Funda Arar | Pop | Orta | Orta | Var |
+| 61 | Bitmesin | Gökhan Türkmen | Pop | Orta | Orta | Var |
+| 62 | Olmazlara Vuruluyorum | Mert Demir | Pop | Orta | Düşük | Var |
+| 63 | bu gece misafirinim | Eray067 & Mansur607 | Rap / Hip-Hop | Orta | Düşük | Var |
+| 64 | Alışamadım | Eray067 & Mansur607 | Rap / Hip-Hop | Orta | Düşük | Var |
+| 65 | AYA | Murda | Rap / Hip-Hop | Yüksek | Orta | Var |
+| 66 | Böyle Kahpedir Dünya | Gripin | Rock | Orta | Düşük | Var |
+| 67 | Durma Yağmur Durma | Gripin | Rock | Orta | Düşük | Var |
+| 68 | Mayın Tarlası | Şebnem Ferah | Rock | Yüksek | Düşük | Var |
+| 69 | Bu Aşk Fazla Sana | Şebnem Ferah | Rock | Yüksek | Düşük | Var |
+| 70 | Beni Sen İnandır | Pinhani | Indie / Alternatif | Orta | Orta | Var |
+| 71 | Dön Bak Dünyaya | Pinhani | Akustik / Lo-fi | Orta | Orta | Var |
+| 72 | Ben Seni Çok Sevdim | Cem Adrian | Akustik / Lo-fi | Düşük | Düşük | Var |
+| 73 | Endamın Yeter | Kıraç | Rock | Orta | Düşük | Var |
+| 74 | Taş Duvarlar | Kıraç | Rock | Orta | Düşük | Var |
+| 75 | Kum Gibi | Ahmet Kaya | Türkü / Halk | Orta | Düşük | Var |
+| 76 | Ne Sevdalar Yaşadım | İbrahim Tatlıses | Arabesk / Fantezi | Orta | Düşük | Var |
+| 77 | Acıların Kadını | Bergen | Arabesk / Fantezi | Düşük | Düşük | Var |
+| 78 | Kralın Kızı | Ahiyan | Pop | Orta | Orta | Var |
+| 79 | Bilmem Mi? | Sefo | Rap / Hip-Hop | Yüksek | Orta | Var |
+| 80 | Aşk Olsun | Cakal | Rap / Hip-Hop | Orta | Orta | Var |
+| 81 | Keşke | Ati242 | Rap / Hip-Hop | Yüksek | Orta | Var |
+| 82 | Sebebi Yar | Blok3 | Rap / Hip-Hop | Orta | Düşük | Var |
+| 83 | Blinding Lights | The Weeknd | R&B / Soul | Yüksek | Orta | Var |
+| 84 | Levitating | Dua Lipa | Pop | Yüksek | Yüksek | Var |
+| 85 | Bohemian Rhapsody | Queen | Rock | Yüksek | Orta | Var |

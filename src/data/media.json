@@ -1314,5 +1314,181 @@
   "matched": "UZI & Motive — Cennet",
   "ok": true,
   "explicit": false
+ },
+ "veysel": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music117/v4/04/8b/e6/048be6b0-1a3f-6969-5942-733cbd4a3f44/886788522671.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/ab/53/bbab533a-7ad5-cbcd-b228-af2f15f651ea/mzaf_8716244513664524776.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/uzun-i-nce-bir-yolday%C4%B1m/497255571?i=497255588&uo=4",
+  "matched": "Aşık Veysel — Uzun İnce Bir Yoldayım",
+  "ok": true,
+  "explicit": false
+ },
+ "musaeroglu": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/38/f7/4f/38f74f9a-23de-5532-e25c-f8513612e6d9/1405031903129_Cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d3/c6/a9/d3c6a995-4060-691d-0599-ae577e2ceeaf/mzaf_15614159636296125466.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yine-karlar-ya%C4%9Fd%C4%B1-g%C3%B6n%C3%BCl-da%C4%9F%C4%B1ma/1826055005?i=1826055008&uo=4",
+  "matched": "Musa Eroglu — Yine Karlar Yağdı Gönül Dağıma",
+  "ok": true,
+  "explicit": false
+ },
+ "kazim": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b1/2a/42/b12a4260-044e-d388-d745-c812894df79e/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/02/63/99/026399cb-1e7e-2ef8-7a5e-1a3c1b1f6ea4/mzaf_12507449466725359725.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ben-seni-sevdu%C4%9Fumi/937331800?i=937331805&uo=4",
+  "matched": "Kazım Koyuncu — Ben Seni Sevduğumi",
+  "ok": true,
+  "explicit": false
+ },
+ "senasener": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/af/2f/9e/af2f9e09-42cb-7776-6e9f-71e799136ba8/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a7/eb/d0/a7ebd015-ccb7-e748-74ba-7c21412707db/mzaf_3177859856451525996.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sevmemeliyiz/1261897099?i=1261897111&uo=4",
+  "matched": "Sena Şener — Sevmemeliyiz",
+  "ok": true,
+  "explicit": false
+ },
+ "dedubluman": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/98/95/9e/98959e1c-b976-0c16-71f5-d5d72711a8d9/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/20/7a/ae207abf-3346-4bcf-d531-6b9488a9110b/mzaf_11304187142824412522.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ac%C4%B1-bal-dedub-sessions-ii/6815156867?i=6815156872&uo=4",
+  "matched": "Dedublüman & Sıla — Acı Bal (Dedub Sessions II)",
+  "ok": true,
+  "explicit": false
+ },
+ "evdekisaat": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c9/27/59/c9275902-7d0e-ffe5-31a2-9aaedca6dec3/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/80/84/d280846d-cb4e-bdd8-594f-f675589781b1/mzaf_6290424067055105373.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/uzunlar-v1/1497549064?i=1497549065&uo=4",
+  "matched": "Evdeki Saat — Uzunlar (V1)",
+  "ok": true,
+  "explicit": false
+ },
+ "burakyeter": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/92/7d/87/927d8705-607b-ecb9-7f97-26cf99eb8842/00602557128536.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/e1/de/b5e1de9b-ac7c-ea3c-4c0c-4f02f1cceec9/mzaf_18329597432425484803.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/tuesday-feat-danelle-sandoval/1444290096?i=1444290097&uo=4",
+  "matched": "Burak Yeter — Tuesday (feat. Danelle Sandoval)",
+  "ok": true,
+  "explicit": false
+ },
+ "karsu": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/0d/d1/92/0dd192ad-3dfc-fa98-c2b3-a55377de62cc/artwork.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/39/75/c2/3975c213-7807-c1c7-4454-cb1580b061f5/mzaf_12428138262631687753.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/jest-oldu/1445621772?i=1445621774&uo=4",
+  "matched": "Karsu — Jest Oldu",
+  "ok": true,
+  "explicit": false
+ },
+ "aysetutuncu": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0f/b1/13/0fb11352-425c-3892-c6c6-66acd1338523/8697415717290_Cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/41/50/0d415051-3050-0d75-7100-2ca9b2bb8e39/mzaf_4557186473017323601.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/mutlu-son/1801235401?i=1801238082&uo=4",
+  "matched": "Ayşe Tütüncü — Mutlu Son",
+  "ok": true,
+  "explicit": false
+ },
+ "s-kelepce": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/c3/75/37/c37537a4-4336-8207-5884-03eb26c6869f/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a9/73/ab/a973ab5a-48c7-0054-bf54-a6e2d9d0164d/mzaf_16501826238338775320.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/kelep%C3%A7e/885798487?i=885798506&uo=4",
+  "matched": "Hande Yener — Kelepçe",
+  "ok": true,
+  "explicit": false
+ },
+ "s-saveme": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music117/v4/4b/c7/a2/4bc7a2b1-e28f-4112-ab66-83774344395a/0617465869150.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/48/a1/c048a1be-6ddf-56d7-3b1b-d1a309e911cd/mzaf_6757444255989575656.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/save-me-feat-eneli/1234416730?i=1234418081&uo=4",
+  "matched": "Mahmut Orhan — Save Me (feat. Eneli)",
+  "ok": true,
+  "explicit": false
+ },
+ "s-tuesday": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/92/7d/87/927d8705-607b-ecb9-7f97-26cf99eb8842/00602557128536.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b5/e1/de/b5e1de9b-ac7c-ea3c-4c0c-4f02f1cceec9/mzaf_18329597432425484803.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/tuesday-feat-danelle-sandoval/1444290096?i=1444290097&uo=4",
+  "matched": "Burak Yeter — Tuesday (feat. Danelle Sandoval)",
+  "ok": true,
+  "explicit": false
+ },
+ "s-uzunince": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music117/v4/04/8b/e6/048be6b0-1a3f-6969-5942-733cbd4a3f44/886788522671.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/ab/53/bbab533a-7ad5-cbcd-b228-af2f15f651ea/mzaf_8716244513664524776.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/uzun-i-nce-bir-yolday%C4%B1m/497255571?i=497255588&uo=4",
+  "matched": "Aşık Veysel — Uzun İnce Bir Yoldayım",
+  "ok": true,
+  "explicit": false
+ },
+ "s-neredesin": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/c0/46/7a/c0467a7b-18fa-485c-20c8-6dc3e3fa094a/886444080453.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/42/4b/58/424b584b-8090-109b-8b01-f1b728d33901/mzaf_817156053351053200.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/neredesin-sen/665534868?i=665534968&uo=4",
+  "matched": "Neşet Ertaş — Neredesin Sen",
+  "ok": true,
+  "explicit": false
+ },
+ "s-mihriban": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/d4/92/d5d4922f-468a-57df-65f0-8b8a886bed5f/1405031919083_Cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/e9/e1/cde9e11a-8b9b-635d-5764-a16a865a72a4/mzaf_6043962458222862765.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/mihriban/1825894063?i=1825894078&uo=4",
+  "matched": "Musa Eroglu — Mihriban",
+  "ok": true,
+  "explicit": false
+ },
+ "s-gelevera": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/17/f1/c1/17f1c101-20c1-2e00-010f-d1e1544ca223/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/79/41/4a/79414a98-6f73-9c43-0804-a24f3317a402/mzaf_10082491283431275317.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/gelevera-deresi/896878073?i=896878326&uo=4",
+  "matched": "Kazım Koyuncu — Gelevera Deresi",
+  "ok": true,
+  "explicit": false
+ },
+ "s-haydisoyle": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ec/6d/8a/ec6d8a57-4a0d-5161-153c-40cc186fec54/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/09/ce/5609ce54-8524-5736-9ca8-9bd14bafcd9f/mzaf_11123222131531403070.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/haydi-s%C3%B6yle/1078283663?i=1078284292&uo=4",
+  "matched": "Kalben — Haydi Söyle",
+  "ok": true,
+  "explicit": false
+ },
+ "s-sevmemeliyiz": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/11/49/9b/11499ba9-2ab8-7e1a-bc00-9eaaa1ee4b0c/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/aa/5c/b6/aa5cb6b3-a631-12a7-95ff-d27421fc46ff/mzaf_7094359251883380159.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sevmemeliyiz/1438857081?i=1438857426&uo=4",
+  "matched": "Sena Şener — Sevmemeliyiz",
+  "ok": true,
+  "explicit": false
+ },
+ "s-sakladigin": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/07/81/dd/0781ddf1-f7a2-0b80-5ca0-626e9d334a6f/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/44/62/af446290-038d-fcce-3756-ffd78ece5ed4/mzaf_3572100996155138571.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/saklad%C4%B1%C4%9F%C4%B1n-bir-%C5%9Feyler-var/1574375533?i=1574375535&uo=4",
+  "matched": "Dedublüman — Sakladığın Bir Şeyler Var",
+  "ok": true,
+  "explicit": false
+ },
+ "s-sarmasik": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/40/a8/9240a8a1-6d65-31ce-f2bf-3dd56eb7ef00/886449828104.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/c5/bf/bcc5bfd2-e81a-920b-7dd6-513dcb3a29a9/mzaf_6030511048548409325.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sarma%C5%9F%C4%B1k/1603217546?i=1603217548&uo=4",
+  "matched": "Evdeki Saat — Sarmaşık",
+  "ok": true,
+  "explicit": false
+ },
+ "s-jestoldu": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/0d/d1/92/0dd192ad-3dfc-fa98-c2b3-a55377de62cc/artwork.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/39/75/c2/3975c213-7807-c1c7-4454-cb1580b061f5/mzaf_12428138262631687753.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/jest-oldu/1445621772?i=1445621774&uo=4",
+  "matched": "Karsu — Jest Oldu",
+  "ok": true,
+  "explicit": false
+ },
+ "s-tangoblues": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/d6/e4/99d6e4f1-8504-2b08-3110-501a5fd37653/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/b0/d8/c3b0d85d-ffe0-2c0c-aad3-203f708f1b9f/mzaf_8289413097615870105.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/tango-blues/1787368857?i=1787368877&uo=4",
+  "matched": "Ayşe Tütüncü — Tango Blues",
+  "ok": true,
+  "explicit": false
  }
 }
