@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Avatar, AVATARS } from "../components/Avatar";
 import { Brand } from "../components/Brand";
 import {
-  ensureAnon, joinGame, phaseAtLeast, saveGame, useAuthUser, useGameState, useGroups, useParticipant,
+  ensureAnon, joinGame, phaseAtLeast, saveGame, useAuthUser, useGameState, useGroup, useParticipant,
   type Participant as P, type Phase,
 } from "../lib/firebase";
 import type { Group } from "../lib/grouping";
@@ -48,8 +48,7 @@ export default function ParticipantApp() {
   // Yalnızca geliştirme ortamında: ?phase=game1 ile aşama simülasyonu (canlı sitede çalışmaz)
   const devPhase = import.meta.env.DEV ? (new URLSearchParams(location.search).get("phase") as Phase | null) : null;
   const phase = devPhase ?? state?.phase ?? "lobby";
-  const groups = useGroups(!!user && phaseAtLeast(phase, "groups"));
-  const myGroup = groups.find((g) => g.members.some((m) => m.uid === user?.uid));
+  const myGroup = useGroup(p?.groupId);
 
   let view: React.ReactNode;
   let viewKey = "load";
@@ -60,7 +59,7 @@ export default function ParticipantApp() {
   else if (phaseAtLeast(phase, "game1") && !p.g1?.done) { view = <Game key="g1" game="g1" p={p} />; viewKey = "g1"; showVinyl = false; }
   else if (phaseAtLeast(phase, "game2") && !p.g2?.done) { view = <Game key="g2" game="g2" p={p} />; viewKey = "g2"; showVinyl = false; }
   else if (myGroup && phaseAtLeast(phase, "groups")) { view = <MyGroup g={myGroup} uid={p.uid} called={state.quiz?.groupId === myGroup.id && phase === "quiz"} />; viewKey = "group-" + myGroup.id; showVinyl = false; }
-  else if (p.profile) { view = <ProfileCard p={p} profile={p.profile} phase={phase} />; viewKey = "profile"; showVinyl = false; }
+  else if (p.profile) { view = <ProfileCard p={p} profile={p.profile} phase={phase} unassigned={phaseAtLeast(phase, "groups")} />; viewKey = "profile"; showVinyl = false; }
   else { view = <Lobby p={p} />; viewKey = "lobby"; }
 
   return (
@@ -303,7 +302,7 @@ function DuelCard({ item, side, chosen, onPick, playing, onPlay }: {
 }
 
 // ─── Müzik DNA kartı ───
-function ProfileCard({ p, profile, phase }: { p: P; profile: Profile; phase: string }) {
+function ProfileCard({ p, profile, phase, unassigned }: { p: P; profile: Profile; phase: string; unassigned: boolean }) {
   const genres = Object.entries(profile.genres).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 4);
   const waitingG2 = !p.g2?.done;
   return (
@@ -345,9 +344,16 @@ function ProfileCard({ p, profile, phase }: { p: P; profile: Profile; phase: str
           </div>
         </div>
       )}
-      <div className="pill" style={{ alignSelf: "center" }}>
-        <Users size={14} /> {waitingG2 && phase !== "groups" ? "Sıradaki oyun birazdan…" : "Eşleştirme bekleniyor…"}
-      </div>
+      {unassigned ? (
+        <div className="card center stack gap-4">
+          <strong>Eşin aranıyor…</strong>
+          <span className="muted" style={{ fontSize: 14 }}>Bu eşleştirme turuna yetişemedin. Sunucu bir sonraki eşleştirmede seni de ekleyecek, bu ekranı açık tut.</span>
+        </div>
+      ) : (
+        <div className="pill" style={{ alignSelf: "center" }}>
+          <Users size={14} /> {waitingG2 && phase !== "groups" ? "Sıradaki oyun birazdan…" : "Eşleştirme bekleniyor…"}
+        </div>
+      )}
     </div>
   );
 }
@@ -373,7 +379,7 @@ function MyGroup({ g, uid, called }: { g: Group; uid: string; called: boolean })
           <div className="muted">Söz düellosu başlıyor, ekrana bak.</div>
         </motion.div>
       )}
-      <span className="eyebrow">Frekans eşlerin bulundu</span>
+      <span className="eyebrow">{g.members.length === 2 ? "Frekans eşin bulundu" : "Frekans eşlerin bulundu"}</span>
       <motion.div className="card group-hero stack gap-8" initial={{ rotateY: 90, opacity: 0 }} animate={{ rotateY: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 120, damping: 16 }}
         style={{ borderColor: g.color, boxShadow: `0 30px 80px -30px ${g.color}` }}>
         <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
@@ -408,7 +414,7 @@ function MyGroup({ g, uid, called }: { g: Group; uid: string; called: boolean })
           <span>Ortak frekansınız: <strong>{g.favArtists.map(ARTIST_NAME).join(", ")}</strong></span>
         </div>
       )}
-      <p className="muted center" style={{ margin: 0 }}>Grup numaranı ekranda ara ve eşlerini bul!</p>
+      <p className="muted center" style={{ margin: 0 }}>{g.members.length === 2 ? "Eşini bul ve tanış!" : "Grup numaranı ekranda ara ve eşlerini bul!"}</p>
     </div>
   );
 }

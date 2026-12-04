@@ -1,7 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, signOut, type User } from "firebase/auth";
 import {
-  collection, deleteDoc, doc, getDocs, initializeFirestore, onSnapshot, persistentLocalCache,
+  collection, deleteDoc, disableNetwork, doc, enableNetwork, getDocs, initializeFirestore, memoryLocalCache, onSnapshot,
   serverTimestamp, setDoc, updateDoc, writeBatch, increment,
 } from "firebase/firestore";
 import { useEffect, useState } from "react";
@@ -12,7 +12,19 @@ import type { Group } from "./grouping";
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = initializeFirestore(app, { localCache: persistentLocalCache() });
+// Bellek önbelleği: iOS Safari'de IndexedDB gecikmelerini önler, her açılışta sunucudan taze veri gelir.
+export const db = initializeFirestore(app, { localCache: memoryLocalCache() });
+
+// Telefon kilitlenip/arka plana atılıp geri gelince bağlantıyı hemen tazele
+if (typeof document !== "undefined") {
+  let hiddenAt = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > 5000) {
+      disableNetwork(db).then(() => enableNetwork(db)).catch(() => {});
+    }
+  });
+}
 
 // ─── Veri modelleri ───
 export type Phase = "lobby" | "game1" | "game2" | "groups" | "quiz" | "end";
@@ -44,6 +56,7 @@ export interface Participant {
   g2?: { picks: Pick[]; skipped: string[]; done: boolean };
   seed: number;
   profile?: Profile;
+  groupId?: string | null;
 }
 
 // ─── Auth ───
@@ -87,6 +100,16 @@ export function useParticipants(enabled: boolean) {
   return list;
 }
 
+/** Katılımcı yalnızca kendi grubunu dinler (okuma kotasını korur, daha hızlı) */
+export function useGroup(gid?: string | null) {
+  const [g, setG] = useState<Group | null>(null);
+  useEffect(() => {
+    if (!gid) { setG(null); return; }
+    return onSnapshot(doc(db, "groups", gid), (d) => setG(d.exists() ? (d.data() as Group) : null), () => setG(null));
+  }, [gid]);
+  return g;
+}
+
 export function useGroups(enabled: boolean) {
   const [list, setList] = useState<Group[]>([]);
   useEffect(() => {
@@ -107,18 +130,33 @@ export const setPhase = (phase: Phase) => setDoc(stateRef, { phase, updatedAt: s
 export const setQuiz = (quiz: Partial<QuizState>) =>
   setDoc(stateRef, { quiz, updatedAt: serverTimestamp() }, { merge: true });
 
-export async function publishGroups(groups: Group[]) {
-  const old = await getDocs(collection(db, "groups"));
-  const b = writeBatch(db);
-  old.docs.forEach((d) => b.delete(d.ref));
-  groups.forEach((g) => b.set(doc(db, "groups", g.id), g));
-  await b.commit();
+type Op = (b: ReturnType<typeof writeBatch>) => void;
+async function commitOps(ops: Op[]) {
+  for (let i = 0; i < ops.length; i += 400) {
+    const b = writeBatch(db);
+    ops.slice(i, i + 400).forEach((op) => op(b));
+    await b.commit();
+  }
 }
-export async function clearGroups() {
+
+/** Grupları yazar ve her katılımcının kaydına grup numarasını işler */
+export async function publishGroups(groups: Group[], allUids: string[]) {
   const old = await getDocs(collection(db, "groups"));
-  const b = writeBatch(db);
-  old.docs.forEach((d) => b.delete(d.ref));
-  await b.commit();
+  const newIds = new Set(groups.map((g) => g.id));
+  const assigned = new Map<string, string>();
+  groups.forEach((g) => g.members.forEach((m) => assigned.set(m.uid, g.id)));
+  const ops: Op[] = [];
+  groups.forEach((g) => ops.push((b) => b.set(doc(db, "groups", g.id), g)));
+  old.docs.filter((d) => !newIds.has(d.id)).forEach((d) => ops.push((b) => b.delete(d.ref)));
+  allUids.forEach((uid) => ops.push((b) => b.update(doc(db, "participants", uid), { groupId: assigned.get(uid) ?? null })));
+  await commitOps(ops);
+}
+export async function clearGroups(allUids: string[]) {
+  const old = await getDocs(collection(db, "groups"));
+  const ops: Op[] = [];
+  allUids.forEach((uid) => ops.push((b) => b.update(doc(db, "participants", uid), { groupId: null })));
+  old.docs.forEach((d) => ops.push((b) => b.delete(d.ref)));
+  await commitOps(ops);
 }
 export const addScore = (gid: string, pts: number) => updateDoc(doc(db, "groups", gid), { score: increment(pts) });
 export const removeParticipant = (uid: string) => deleteDoc(doc(db, "participants", uid));

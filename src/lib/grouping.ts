@@ -44,7 +44,8 @@ const unit = (v: number[]) => {
 
 export function groupSizes(n: number, k: number): number[] {
   if (n <= 0) return [];
-  const g = Math.max(1, Math.round(n / k));
+  // Gruplar k veya k+1 kişi olur; asla k'dan küçük grup kalmaz (ör. ikililerde tek sayı → bir grup 3 kişi)
+  const g = Math.max(1, Math.floor(n / k));
   const base = Math.floor(n / g);
   const extra = n % g;
   return Array.from({ length: g }, (_, i) => base + (i < extra ? 1 : 0));

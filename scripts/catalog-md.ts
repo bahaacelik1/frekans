@@ -1,0 +1,12 @@
+import { writeFileSync } from "node:fs";
+import { ARTISTS, SONGS } from "../src/data/catalog.ts";
+import { ARTIST_ITEMS, SONG_ITEMS, GENRE_META, mainGenre, eraWord } from "../src/lib/music.ts";
+import media from "../src/data/media.json" with { type: "json" };
+const M = media as Record<string, { ok?: boolean; preview?: string }>;
+const lvl = (v: number) => (v >= 67 ? "Yüksek" : v >= 40 ? "Orta" : "Düşük");
+let md = `# Frekans Kataloğu\n\nToplam: **${ARTISTS.length} sanatçı**, **${SONGS.length} şarkı**.\n\n## Sanatçılar (1. oyun)\n\n| # | Sanatçı | Ana tür | Alt tür | Enerji | Duygu (neşe) | Akustik | Dönem | Köken |\n|---|---|---|---|---|---|---|---|---|\n`;
+ARTIST_ITEMS.forEach((a, i) => { md += `| ${i + 1} | ${a.title} | ${GENRE_META[mainGenre(a.genres)].label} | ${a.sub} | ${lvl(a.energy)} | ${lvl(a.valence)} | ${lvl(a.acoustic)} | ${eraWord(a.year)} | ${a.local ? "Yerli" : "Yabancı"} |\n`; });
+md += `\n## Şarkılar (2. oyun ve İntro'dan Tahmin)\n\n| # | Şarkı | Sanatçı | Ana tür | Enerji | Duygu (neşe) | Önizleme |\n|---|---|---|---|---|---|---|\n`;
+SONG_ITEMS.forEach((s, i) => { md += `| ${i + 1} | ${s.title} | ${s.subtitle} | ${GENRE_META[mainGenre(s.genres)].label} | ${lvl(s.energy)} | ${lvl(s.valence)} | ${M[s.id]?.ok && M[s.id]?.preview ? "Var" : "**Yok**"} |\n`; });
+writeFileSync(new URL("../KATALOG.md", import.meta.url), md);
+console.log("ok");

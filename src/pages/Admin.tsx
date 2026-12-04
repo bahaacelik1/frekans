@@ -66,7 +66,7 @@ export default function Admin() {
   const state = useGameState(true);
   const participants = useParticipants(true);
   const published = useGroups(true);
-  const [size, setSize] = useState(4);
+  const size = 2; // Etkinlik kararı: herkes tek bir kişiyle eşleşir (tek sayıda kişide bir grup 3 kişi olur)
   const [preview, setPreview] = useState<Group[] | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [sim, setSim] = useState(0);
@@ -80,6 +80,9 @@ export default function Admin() {
     g1: participants.filter((p) => p.g1?.done).length,
     g2: participants.filter((p) => p.g2?.done).length,
   };
+
+  const publishedUids = new Set(published.flatMap((g) => g.members.map((m) => m.uid)));
+  const unassigned = ready.filter((p) => !publishedUids.has(p.uid));
 
   const members: Member[] = useMemo(() => {
     const real = ready.map((p) => ({ uid: p.uid, name: p.name, avatar: p.avatar, profile: p.profile! }));
@@ -189,10 +192,8 @@ export default function Admin() {
             <section className="card stack gap-16">
               <div className="row gap-16 wrap" style={{ justifyContent: "space-between" }}>
                 <div className="stack gap-8">
-                  <span className="eyebrow">Eşleştirme · grup büyüklüğü</span>
-                  <div className="size-picker" role="group" aria-label="Grup büyüklüğü">
-                    {[2, 3, 4, 5].map((k) => <button key={k} aria-pressed={size === k} onClick={() => setSize(k)}>{k}</button>)}
-                  </div>
+                  <span className="eyebrow">Eşleştirme · ikili</span>
+                  <span className="helper">Herkes bir kişiyle eşleşir. Kişi sayısı tekse bir grup 3 kişi olur.</span>
                 </div>
                 <div className="stack gap-8">
                   <span className="eyebrow" style={{ color: "#a78bfa" }}><FlaskConical size={12} /> Test: sanal katılımcı</span>
@@ -208,7 +209,7 @@ export default function Admin() {
                     <button className="btn ghost" onClick={doMatch}><Shuffle size={18} /> Yeniden</button>
                     <button className="btn violet" disabled={sim > 0 || !!busy}
                       title={sim > 0 ? "Sanal katılımcılar açıkken yayınlanamaz" : ""}
-                      onClick={() => run("pub", async () => { await publishGroups(preview); await setPhase("groups"); setPreview(null); setMsg("Gruplar yayınlandı, telefonlarda görünüyor."); })}>
+                      onClick={() => run("pub", async () => { await publishGroups(preview, participants.map((p) => p.uid)); await setPhase("groups"); setPreview(null); setMsg("Eşleşmeler yayınlandı, telefonlarda görünüyor."); })}>
                       <Upload size={18} /> Yayınla
                     </button>
                   </>
@@ -216,11 +217,16 @@ export default function Admin() {
                 {!preview && published.length > 0 && (
                   <>
                     <button className="btn ghost" onClick={() => exportCsv(published)}><Download size={18} /> CSV</button>
-                    <button className="btn danger" onClick={() => confirm("Yayındaki gruplar kaldırılsın mı?") && run("clr", clearGroups)}><Trash2 size={16} /> Grupları kaldır</button>
+                    <button className="btn danger" onClick={() => confirm("Yayındaki gruplar kaldırılsın mı?") && run("clr", () => clearGroups(participants.map((p) => p.uid)))}><Trash2 size={16} /> Grupları kaldır</button>
                   </>
                 )}
               </div>
               {msg && <p className="helper" style={{ margin: 0, color: "#4ade80" }}>{msg}</p>}
+              {!preview && published.length > 0 && unassigned.length > 0 && (
+                <p className="error" style={{ margin: 0 }}>
+                  {unassigned.length} kişi oyunu bitirdi ama eşleşmesi yok ({unassigned.map((p) => p.name).join(", ")}). Tekrar “Eşleştir” → “Yayınla” yap.
+                </p>
+              )}
               {members.length < 2 && <p className="helper" style={{ margin: 0 }}>Eşleştirme için en az bir oyunu bitirmiş 2 kişi gerekir. Denemek için sanal katılımcı ekleyebilirsin.</p>}
               {shown.length > 0 && (
                 <div className="row gap-16 wrap">
