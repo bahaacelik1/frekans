@@ -9,6 +9,7 @@
  * 3) Pişmanlık (regret) tabanlı açgözlü atama: en "kararlı" kişi önce yerleşir.
  * 4) Yerel iyileştirme: gruplar arası kişi takası, iyileşme kalmayana dek.
  */
+import type { Looks } from "./looks";
 import { GENRES, type Genre } from "../data/catalog";
 import { GENRE_META, moodWord, type Profile } from "./music";
 
@@ -17,6 +18,7 @@ export interface Member {
   name: string;
   avatar: number;
   profile: Profile;
+  looks?: Looks;
 }
 
 export interface Group {
@@ -24,7 +26,7 @@ export interface Group {
   index: number;
   name: string;
   color: string;
-  members: { uid: string; name: string; avatar: number; label: string }[];
+  members: { uid: string; name: string; avatar: number; label: string; looks?: Looks }[];
   compat: number; // 0–100
   topGenres: Genre[];
   favArtists: string[];
@@ -152,7 +154,7 @@ export function summarize(ms: Member[], vecs?: number[][], index = 0): Group {
     index: index + 1,
     name,
     color: GROUP_COLORS[index % GROUP_COLORS.length],
-    members: ms.map((m) => ({ uid: m.uid, name: m.name, avatar: m.avatar, label: m.profile.label })),
+    members: ms.map((m) => ({ uid: m.uid, name: m.name, avatar: m.avatar, label: m.profile.label, ...(m.looks ? { looks: m.looks } : {}) })),
     compat,
     topGenres,
     favArtists: Object.entries(fav).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k),

@@ -156,7 +156,7 @@ function QuizStage({ groups, quiz }: { groups: Group[]; quiz?: QuizState | null 
   const reveal = () => quiz && revealAnswer(quiz);
   const hint = () => quiz && giveHint(quiz);
   const correct = () => quiz && markCorrect(quiz, Date.now());
-  const togglePlay = () => { if (q && qid) playPreview(qid, q.song.media.preview); };
+  const togglePlay = () => { if (q && qid) playPreview(qid, q.song.media.preview, q.song.start); };
 
   // Klavye kısayolları
   useEffect(() => {

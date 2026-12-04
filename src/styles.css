@@ -225,3 +225,17 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .pulse-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--green); box-shadow: 0 0 0 0 rgba(34,197,94,.7); animation: pulse 1.6s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
 .spinner.sm { width: 18px; height: 18px; border-width: 2px; }
+
+/* ── Sürüm uyarısı ── */
+.update-bar { position: fixed; z-index: 100; top: 12px; left: 50%; transform: translateX(-50%); padding: 12px 20px; border-radius: 999px; border: 0; background: #facc15; color: #1a1300; font: 700 15px Poppins, sans-serif; cursor: pointer; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+
+/* ── Görünüm bilgileri ── */
+.opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: var(--card-2); color: inherit; font: 600 14px Poppins, sans-serif; cursor: pointer; min-height: 40px; }
+.opt[aria-pressed="true"] { background: var(--green); color: #052e16; border-color: var(--green); }
+.partner-card { border-width: 2px; }
+.partner-name { font-size: clamp(30px, 9vw, 42px); line-height: 1.05; }
+.looks-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.looks-item { background: rgba(255,255,255,0.05); border-radius: 14px; padding: 10px 12px; }
+.looks-item small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+.looks-item strong { font-size: 17px; }

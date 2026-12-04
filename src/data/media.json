@@ -1170,5 +1170,149 @@
   "matched": "Bergen — Elimde Fotoğrafın",
   "ok": true,
   "explicit": false
+ },
+ "ahiyan": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1c/ea/6d/1cea6d18-15f1-5126-fbf0-64b2451696a3/0.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/67/ae/1167aebb-f3cc-3d1b-e880-9f6b1354163a/mzaf_763634291932033640.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/kral%C4%B1n-k%C4%B1z%C4%B1/6810128989?i=6810128992&uo=4",
+  "matched": "Ahiyan — Kralın Kızı",
+  "ok": true,
+  "explicit": false
+ },
+ "sefo": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/23/48/92234840-58bc-b9fd-2b80-ba2c837c8f30/196871141802.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/51/63/f2516381-8bbd-628d-bb86-74356efe0457/mzaf_8377878305247117829.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bilmem-mi/1743745691?i=1743745694&uo=4",
+  "matched": "Sefo — Bilmem Mi?",
+  "ok": true,
+  "explicit": false
+ },
+ "cakal": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/0a/77/dd0a7706-d857-bca9-c9de-c5377489b797/3616846386214.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/cf/4d/e4cf4d0f-5fad-b2ee-d8c7-5cc5acf55ffe/mzaf_4133266825055223403.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/i-mdat/1802600639?i=1802600650&uo=4",
+  "matched": "Cakal — İmdat",
+  "ok": true,
+  "explicit": false
+ },
+ "ati242": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ee/44/b4/ee44b4f7-8c8b-0b88-c184-2458532dbb93/199806829479.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/7e/89/1c7e89bb-d48a-e765-3036-6ba0664b6913/mzaf_554068672263017074.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/maraton/1862488008?i=1862488024&uo=4",
+  "matched": "Ati242 — Maraton",
+  "ok": true,
+  "explicit": false
+ },
+ "s-hadibakalim": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/62/48/75624807-5b53-72a5-8926-cee76fa52091/25UMGIM92899.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/79/b6/2279b62d-8009-4252-1651-54259671b76a/mzaf_5814329030852150072.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/hadi-bakalim/1834675493?i=1834675496&uo=4",
+  "matched": "Sezen Aksu — Hadi Bakalim",
+  "ok": true,
+  "explicit": false
+ },
+ "s-nilufer": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fa/79/7c/fa797c84-2b95-f54a-02d4-3c85ecc80783/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/01/56/48/01564800-2b6d-aa8d-a1bf-cf5ac551e9e6/mzaf_6919711847169989649.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/nil%C3%BCfer/659614261?i=659614355&uo=4",
+  "matched": "Müslüm Gürses — Nilüfer",
+  "ok": true,
+  "explicit": false
+ },
+ "s-dikenler": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/03/32/4a/03324a20-de28-e263-db66-26798bd50e08/885686057186.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/a5/70/f0a57087-61e2-7608-fd49-34a12eedf15b/mzaf_3723741777997205605.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/y%C3%BCr%C3%BCyorum-dikenlerin-%C3%BCst%C3%BCnde/371878862?i=371878863&uo=4",
+  "matched": "Selda Bağcan — Yürüyorum Dikenlerin Üstünde",
+  "ok": true,
+  "explicit": false
+ },
+ "s-gel": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ef/f4/cd/eff4cdf8-16d9-0529-6cbb-2debbc544654/191018844097.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/57/e1/b457e1fb-a31a-94c3-d1a9-6c6db2fcdf62/mzaf_16095928882777536240.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/gel/1204840957?i=1204841153&uo=4",
+  "matched": "Uygar Doğanay — Gel",
+  "ok": true,
+  "explicit": false
+ },
+ "s-bitmesin": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1d/e0/4d/1de04da8-4afd-13ab-44ef-dd04de7facc7/192562609644.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/43/e5/3543e564-6673-617d-5dfd-fb516767c1b8/mzaf_14935197207282997785.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bitmesin/1389421326?i=1389421660&uo=4",
+  "matched": "Gökhan Türkmen — Bitmesin",
+  "ok": true,
+  "explicit": false
+ },
+ "s-misafir": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/cb/be/4a/cbbe4ac0-7bcd-a3a0-6038-1782dd5303ed/703589140340.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/41/1f/9c411f07-2201-5be0-1ec3-9057e0f1e473/mzaf_6649943870496568305.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bu-gece-misafirinim/1888526636?i=1888526637&uo=4",
+  "matched": "ERAY067 & MANSUR — bu gece misafirinim",
+  "ok": true,
+  "explicit": false
+ },
+ "s-alisamadim": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/99/45/5f/99455fdd-e3f1-65da-f2d6-f3bee62b2f3c/0.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/55/23/bd5523b5-f8a2-6b97-4ad5-6041dc73743b/mzaf_14781207632497616306.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/al%C4%B1%C5%9Famad%C4%B1m/1775906617?i=1775906618&uo=4",
+  "matched": "MANSUR & ERAY067 — Alışamadım",
+  "ok": true,
+  "explicit": false
+ },
+ "s-acilarin": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/40/04/a2/4004a236-2cad-25d3-f2f7-cb3eb378112c/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/44/02/5c4402eb-b929-37a8-9303-5018fea89860/mzaf_3642422644204943335.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ac%C4%B1lar%C4%B1n-kad%C4%B1n%C4%B1/860597933?i=860597956&uo=4",
+  "matched": "Bergen — Acıların Kadını",
+  "ok": true,
+  "explicit": false
+ },
+ "s-kralinkizi": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1c/ea/6d/1cea6d18-15f1-5126-fbf0-64b2451696a3/0.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/67/ae/1167aebb-f3cc-3d1b-e880-9f6b1354163a/mzaf_763634291932033640.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/kral%C4%B1n-k%C4%B1z%C4%B1/6810128989?i=6810128992&uo=4",
+  "matched": "Ahiyan — Kralın Kızı",
+  "ok": true,
+  "explicit": false
+ },
+ "s-bilmemmi": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/92/23/48/92234840-58bc-b9fd-2b80-ba2c837c8f30/196871141802.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f2/51/63/f2516381-8bbd-628d-bb86-74356efe0457/mzaf_8377878305247117829.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bilmem-mi/1743745691?i=1743745694&uo=4",
+  "matched": "Sefo — Bilmem Mi?",
+  "ok": true,
+  "explicit": false
+ },
+ "s-asksolsun": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/60/0e/97/600e97fb-d00a-8056-2213-a8a648ace789/3617222741030.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/09/9a/b6099a51-bdb9-2a65-0daf-bb4810fb8f2f/mzaf_11050756274655455186.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/a%C5%9Fk-olsun/1802600707?i=1802600713&uo=4",
+  "matched": "Cakal — Aşk Olsun",
+  "ok": true,
+  "explicit": false
+ },
+ "s-keske": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/92/b9/a892b962-b6e9-b027-d2f2-6192290b4dea/199350105050.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f9/c6/ec/f9c6ec33-cf04-b449-7092-53410af0a653/mzaf_4177112025220423979.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ke%C5%9Fke/1803397515?i=1803397763&uo=4",
+  "matched": "Ati242 & BLOK3 — Keşke",
+  "ok": true,
+  "explicit": false
+ },
+ "s-sebebiyar": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a6/9b/d0/a69bd0ba-76af-bedd-9857-a6e2cb3087e0/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/6f/4e/ea6f4e75-b979-a08b-a397-1bdcf4d0bb81/mzaf_1523361761601390120.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sebebi-yar/6773420726?i=6773421035&uo=4",
+  "matched": "BLOK3 — Sebebi Yar",
+  "ok": true,
+  "explicit": false
+ },
+ "s-cennet": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/06/40/df/0640df56-6fa2-f4c5-da67-ef8416201a09/0.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e8/03/34/e8033462-0617-d0db-ccce-c16863c1f210/mzaf_15500819407996302091.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/cennet/1868415886?i=1868415897&uo=4",
+  "matched": "UZI & Motive — Cennet",
+  "ok": true,
+  "explicit": false
  }
 }

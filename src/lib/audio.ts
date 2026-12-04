@@ -43,7 +43,7 @@ async function viaBlob(url: string): Promise<string> {
   return obj;
 }
 
-export async function playPreview(id: string, url?: string) {
+export async function playPreview(id: string, url?: string, start = 0) {
   if (!el || !url) return;
   if (state.id === id && (state.status === "playing" || state.status === "loading")) { stopPreview(); return; }
   const my = ++token;
@@ -53,6 +53,8 @@ export async function playPreview(id: string, url?: string) {
     el.src = src;
     el.load();
     await el.play();
+    // nakarata denk gelsin diye önizlemenin içinde ileri sar
+    if (start > 0 && el.currentTime < start) { try { el.currentTime = start; } catch { /* yok say */ } }
   };
   try {
     // dokunuşun içinde, beklemeden çağrılmalı

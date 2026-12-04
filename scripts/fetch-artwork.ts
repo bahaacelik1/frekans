@@ -48,7 +48,7 @@ async function main() {
   for (const s of SONGS) {
     if (!all && media[s.id]?.ok) continue;
     const an = artistName[s.artistId] ?? "";
-    const res = await search(`${s.title} ${an}`, "song", 15);
+    const res = await search(s.q ?? `${s.title} ${an}`, "song", 15);
     const want = norm(s.title);
     const hit =
       res.find((r) => norm(r.trackName) === want && norm(r.artistName).includes(norm(an)) && r.trackExplicitness !== "explicit") ??

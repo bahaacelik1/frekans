@@ -11,6 +11,10 @@ import { firebaseConfig } from "../src/lib/firebaseConfig.ts";
 import { ARTIST_ITEMS, SONG_ITEMS, ROUNDS, buildProfile, nextDuel, type Pick } from "../src/lib/music.ts";
 
 const N = Number(process.argv[2] ?? 60);
+// --wait: oyun bitince yönetici "Yayınla"ya basana kadar bekle, eşleşmenin kaç ms'de geldiğini ölç
+const WAIT = process.argv.includes("--wait");
+const received: number[] = [];
+let groupReadOk = 0;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const lat: number[] = [];
 let errors = 0, stateEvents = 0;
@@ -46,6 +50,26 @@ async function bot(i: number) {
     all.push(...picks);
   }
   unsub();
+  if (WAIT) {
+    console.log(`bot ${i + 1} oyunu bitirdi, eşleşme bekleniyor…`);
+    await new Promise<void>((resolve) => {
+      let prev: string | undefined;
+      const off = onSnapshot(doc(db, "state", "main"), async (d) => {
+        const data = d.data() as { assign?: Record<string, string>; updatedAt?: { toMillis(): number } } | undefined;
+        const gid = data?.assign?.[uid];
+        if (gid && gid !== prev) {
+          prev = gid;
+          const pub = data?.updatedAt?.toMillis?.() ?? Date.now();
+          received.push(Date.now() - pub);
+          const { getDoc } = await import("firebase/firestore");
+          const g = await getDoc(doc(db, "groups", gid));
+          if (g.exists() && (g.data().members as { uid: string }[]).some((m) => m.uid === uid)) groupReadOk++;
+          off(); resolve();
+        }
+      });
+      setTimeout(() => { off(); resolve(); }, 20 * 60 * 1000);
+    });
+  }
   await terminate(db);
   return joinMs;
 }
@@ -59,4 +83,5 @@ console.log(`Katılım süresi (giriş+kayıt): ort ${Math.round(ok.reduce((s, x
 console.log(`Seçim yazma: ${lat.length} işlem  |  p50 ${q(lat, 0.5)} ms  p95 ${q(lat, 0.95)} ms  en kötü ${Math.max(...lat)} ms`);
 console.log(`Hata: ${errors}  ${[...errMsgs].join(" | ")}`);
 console.log(`state/main dinleme olayı: ${stateEvents}`);
+if (WAIT) console.log(`Eşleşmesi gelen: ${received.length}/${ok.length}  |  grup kartı okunabilen: ${groupReadOk}  |  yayından ekrana gecikme: en kötü ${Math.max(0, ...received)} ms`);
 process.exit(0);

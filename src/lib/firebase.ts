@@ -1,3 +1,4 @@
+import type { Looks } from "./looks";
 import { initializeApp } from "firebase/app";
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, signOut, type User } from "firebase/auth";
 import {
@@ -62,6 +63,7 @@ export interface Participant {
   seed: number;
   profile?: Profile;
   groupId?: string | null;
+  looks?: Looks;
 }
 
 // ─── Auth ───
@@ -125,6 +127,22 @@ export function useGroup(gid?: string | null) {
   return g;
 }
 
+/**
+ * Yedek yol: state/main içinde eşleşme haritası yoksa (ör. eski sürüm admin sekmesiyle yayınlandıysa)
+ * grup belgelerinin içinden kendi grubunu bulur. Yalnızca eşleşmesi bulunamayanlar dinler.
+ */
+export function useGroupByMember(uid: string | undefined, enabled: boolean) {
+  const [g, setG] = useState<Group | null>(null);
+  useEffect(() => {
+    if (!enabled || !uid) { setG(null); return; }
+    return onSnapshot(collection(db, "groups"), (q) => {
+      const hit = q.docs.map((d) => d.data() as Group).find((x) => x.members?.some((m) => m.uid === uid));
+      setG(hit ?? null);
+    }, () => setG(null));
+  }, [uid, enabled]);
+  return g;
+}
+
 export function useGroups(enabled: boolean) {
   const [list, setList] = useState<Group[]>([]);
   useEffect(() => {
@@ -135,8 +153,10 @@ export function useGroups(enabled: boolean) {
 }
 
 // ─── Yazma işlemleri ───
-export const joinGame = (uid: string, name: string, avatar: number) =>
-  setDoc(doc(db, "participants", uid), { uid, name, avatar, seed: Math.floor(Math.random() * 1e9), joinedAt: serverTimestamp() }, { merge: true });
+export const joinGame = (uid: string, name: string, avatar: number, looks?: Looks) =>
+  setDoc(doc(db, "participants", uid), { uid, name, avatar, seed: Math.floor(Math.random() * 1e9), joinedAt: serverTimestamp(), ...(looks ? { looks } : {}) }, { merge: true });
+
+export const saveLooks = (uid: string, looks: Looks) => updateDoc(doc(db, "participants", uid), { looks });
 
 export const saveGame = (uid: string, key: "g1" | "g2", data: Participant["g1"], profile?: Profile, name?: string) =>
   updateDoc(doc(db, "participants", uid), { [key]: data, ...(profile ? { profile } : {}), ...(name ? { name } : {}) });

@@ -5,10 +5,11 @@ import { playPreview, stopPreview, usePreviewState } from "../lib/audio";
 import { Avatar, AVATARS } from "../components/Avatar";
 import { Brand } from "../components/Brand";
 import {
-  ensureAnon, joinGame, phaseAtLeast, saveGame, useAuthUser, useGameState, useGroup, useParticipant,
+  ensureAnon, joinGame, phaseAtLeast, saveGame, saveLooks, useAuthUser, useGameState, useGroup, useGroupByMember, useParticipant,
   type Participant as P, type Phase,
 } from "../lib/firebase";
 import type { Group } from "../lib/grouping";
+import { COLLECT_LOOKS, GENDERS, HAIRS, HEIGHTS, looksComplete, type Looks } from "../lib/looks";
 import {
   ARTIST_ITEMS, ARTIST_NAME, GENRE_META, ITEM_BY_ID, ROUNDS, SONG_ITEMS, buildProfile, eraWord, mainGenre, nextDuel,
   type Item, type Pick, type Profile,
@@ -28,15 +29,29 @@ export default function ParticipantApp() {
   const devPhase = import.meta.env.DEV ? (new URLSearchParams(location.search).get("phase") as Phase | null) : null;
   const phase = devPhase ?? state?.phase ?? "lobby";
   // Eşleşme, herkesin zaten dinlediği state/main içindeki haritadan gelir → yayınla dendiği an ekrana düşer
-  const gid = (user && phaseAtLeast(phase, "groups") ? state?.assign?.[user.uid] : null) ?? null;
-  const myGroup = useGroup(gid);
+  const grouped = phaseAtLeast(phase, "groups");
+  const mapGid = (user && grouped ? state?.assign?.[user.uid] : null) ?? null;
+  const mapGroup = useGroup(mapGid);
+  // Yedek: haritada yoksam grup belgelerinin içinden kendimi ararım
+  const fallback = useGroupByMember(user?.uid, !!user && grouped && !mapGid);
+  const gid = mapGid ?? fallback?.id ?? null;
+  const myGroup = mapGid ? mapGroup : fallback;
 
   let view: React.ReactNode;
   let viewKey = "load";
   let showVinyl = true;
-  if (authErr) { view = <Center><p className="error">{authErr}</p></Center>; viewKey = "err"; }
+  const demo = import.meta.env.DEV && new URLSearchParams(location.search).has("demoGroup");
+  if (demo) {
+    const g = { id: "g07", index: 7, name: "Dengeli Popçular", color: "#22c55e", compat: 88, topGenres: ["pop", "rap"], favArtists: ["tarkan", "sezen"], score: 0,
+      traits: { energy: 60, valence: 50, acoustic: 30, dance: 70, year: 2012, local: 90 },
+      members: [{ uid: "me", name: "Baha Ç", avatar: 5, label: "Dengeli Popçular" },
+        { uid: "x", name: "Elif K", avatar: 2, label: "Hareketli Popçular", looks: { gender: "Kadın", age: "26", height: "160–170", hair: "Kahverengi" } }] } as Group;
+    view = <MyGroup g={g} uid="me" called={false} />; viewKey = "demo"; showVinyl = false;
+  }
+  else if (authErr) { view = <Center><p className="error">{authErr}</p></Center>; viewKey = "err"; }
   else if (!user || p === undefined || !state) view = <Center><div className="muted">Frekans ayarlanıyor…</div></Center>;
   else if (p === null) { view = <Join uid={user.uid} />; viewKey = "join"; }
+  else if (COLLECT_LOOKS && !looksComplete(p.looks)) { view = <LooksForm p={p} />; viewKey = "looks"; }
   // 1) Eşleşmesi yayınlandıysa her şeyden önce grup kartı (oyunu yarım kalsa bile)
   else if (gid && myGroup) { view = <MyGroup g={myGroup} uid={p.uid} called={state.called === gid && phase === "quiz"} />; viewKey = "group-" + gid; showVinyl = false; }
   else if (gid) { view = <Center><div className="stack gap-12" style={{ alignItems: "center" }}><div className="spinner" /><span className="muted">Eşin yükleniyor…</span></div></Center>; viewKey = "group-load"; }
@@ -95,16 +110,18 @@ function Join({ uid }: { uid: string }) {
   const [avatar, setAvatar] = useState(() => Math.floor(Math.random() * AVATARS.length));
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [looks, setLooks] = useState<Partial<Looks>>({});
   const valid = name.trim().length >= 2;
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!valid) { setErr("Adın en az 2 harf olmalı."); return; }
+    if (COLLECT_LOOKS && !looksComplete(looks)) { setErr("Eşinin seni bulabilmesi için aşağıdaki bilgileri doldur."); return; }
     setBusy(true);
-    try { await joinGame(uid, name.trim().slice(0, 40), avatar); }
+    try { await joinGame(uid, name.trim().slice(0, 40), avatar, COLLECT_LOOKS ? (looks as Looks) : undefined); }
     catch { setErr("Katılırken bir sorun oldu, tekrar dene."); setBusy(false); }
   };
   return (
-    <form className="stack grow gap-24" onSubmit={submit} style={{ justifyContent: "flex-end", paddingTop: "34vh" }}>
+    <form className="stack grow gap-24" onSubmit={submit} style={{ justifyContent: "flex-end", paddingTop: COLLECT_LOOKS ? "16vh" : "34vh" }}>
       <div className="stack gap-8">
         <span className="eyebrow">Müzik eşini bul</span>
         <h1 className="display" style={{ fontSize: "clamp(34px, 10vw, 48px)" }}>Aynı frekansta kimler var?</h1>
@@ -115,7 +132,7 @@ function Join({ uid }: { uid: string }) {
           <label htmlFor="name">Adın</label>
           <input id="name" className="input" value={name} maxLength={40} autoComplete="given-name"
             placeholder="Örn. Baha Ç" onChange={(e) => { setName(e.target.value); setErr(""); }} />
-          {err ? <span className="error" role="alert">{err}</span> : <span className="helper">Eşleştiğin kişi seni bu adla görecek.</span>}
+          <span className="helper">Eşleştiğin kişi seni bu adla görecek.</span>
         </div>
         <div className="field">
           <label id="av-l">Simgeni seç</label>
@@ -127,9 +144,65 @@ function Join({ uid }: { uid: string }) {
             ))}
           </div>
         </div>
+        {COLLECT_LOOKS && <LooksFields value={looks} onChange={(l) => { setLooks(l); setErr(""); }} />}
+        {err && <span className="error" role="alert">{err}</span>}
         <button className="btn block" disabled={busy}>
           {busy ? "Katılıyorsun…" : <>Katıl <ArrowRight size={20} /></>}
         </button>
+      </div>
+    </form>
+  );
+}
+
+// ─── Görünüm bilgileri (eşini kalabalıkta bulmak için) ───
+function Opts({ label, list, value, onPick }: { label: string; list: string[]; value?: string; onPick: (v: string) => void }) {
+  const id = "l-" + label.replace(/\W/g, "");
+  return (
+    <div className="field">
+      <label id={id}>{label}</label>
+      <div className="opt-row" role="group" aria-labelledby={id}>
+        {list.map((o) => <button type="button" key={o} className="opt" aria-pressed={value === o} onClick={() => onPick(o)}>{o}</button>)}
+      </div>
+    </div>
+  );
+}
+
+function LooksFields({ value, onChange }: { value: Partial<Looks>; onChange: (l: Partial<Looks>) => void }) {
+  const set = (k: keyof Looks) => (v: string) => onChange({ ...value, [k]: v });
+  return (
+    <div className="stack gap-16">
+      <p className="muted" style={{ margin: 0, fontSize: 14 }}>Eşin seni kalabalıkta bu bilgilerle bulacak.</p>
+      <Opts label="Cinsiyet" list={GENDERS} value={value.gender} onPick={set("gender")} />
+      <div className="field">
+        <label htmlFor="age">Yaş</label>
+        <input id="age" className="input" inputMode="numeric" pattern="[0-9]*" maxLength={2} placeholder="Örn. 24"
+          value={value.age ?? ""} onChange={(e) => set("age")(e.target.value.replace(/\D/g, "").slice(0, 2))} />
+      </div>
+      <Opts label="Yaklaşık boy (cm)" list={HEIGHTS} value={value.height} onPick={set("height")} />
+      <Opts label="Saç rengi" list={HAIRS} value={value.hair} onPick={set("hair")} />
+    </div>
+  );
+}
+
+/** Daha önce katılmış ama bilgileri eksik olanlar için */
+function LooksForm({ p }: { p: P }) {
+  const [looks, setLooks] = useState<Partial<Looks>>(p.looks ?? {});
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!looksComplete(looks)) { setErr("Lütfen hepsini doldur."); return; }
+    setBusy(true);
+    try { await saveLooks(p.uid, looks as Looks); } catch { setErr("Kaydedilemedi, tekrar dene."); setBusy(false); }
+  };
+  return (
+    <form className="stack gap-16" onSubmit={submit} style={{ paddingTop: 16 }}>
+      <span className="eyebrow">Bir adım kaldı</span>
+      <h2 className="display" style={{ fontSize: 30 }}>{p.name}, eşin seni nasıl tanıyacak?</h2>
+      <div className="card stack gap-16">
+        <LooksFields value={looks} onChange={(l) => { setLooks(l); setErr(""); }} />
+        {err && <span className="error" role="alert">{err}</span>}
+        <button className="btn block" disabled={busy}>{busy ? "Kaydediliyor…" : <>Devam <ArrowRight size={20} /></>}</button>
       </div>
     </form>
   );
@@ -240,11 +313,11 @@ function Game({ game, p }: { game: "g1" | "g2"; p: P }) {
       <h2 className="display center" style={{ fontSize: 26 }}>O mu, Bu mu?</h2>
       <div className="duel-cards">
         <AnimatePresence mode="popLayout">
-          <DuelCard key={x.id} item={x} side={-1} chosen={chosen} onPick={() => choose(x, y)} status={audio.id === x.id ? audio.status : "idle"} onPlay={() => playPreview(x.id, x.media.preview)} />
+          <DuelCard key={x.id} item={x} side={-1} chosen={chosen} onPick={() => choose(x, y)} status={audio.id === x.id ? audio.status : "idle"} onPlay={() => playPreview(x.id, x.media.preview, x.start)} />
         </AnimatePresence>
         <div className="vs" aria-hidden="true">VS</div>
         <AnimatePresence mode="popLayout">
-          <DuelCard key={y.id} item={y} side={1} chosen={chosen} onPick={() => choose(y, x)} status={audio.id === y.id ? audio.status : "idle"} onPlay={() => playPreview(y.id, y.media.preview)} />
+          <DuelCard key={y.id} item={y} side={1} chosen={chosen} onPick={() => choose(y, x)} status={audio.id === y.id ? audio.status : "idle"} onPlay={() => playPreview(y.id, y.media.preview, y.start)} />
         </AnimatePresence>
       </div>
       {audio.status === "error" && <p className="error center" role="status" style={{ margin: 0, fontSize: 13 }}>{audio.error} Ses gelmiyorsa telefonun sessiz modunu kapatıp sesi aç.</p>}
@@ -379,6 +452,27 @@ function MyGroup({ g, uid, called }: { g: Group; uid: string; called: boolean })
         </motion.div>
       )}
       <span className="eyebrow">{g.members.length === 2 ? "Frekans eşin bulundu" : "Frekans eşlerin bulundu"}</span>
+      {g.members.filter((m) => m.uid !== uid).map((m, i) => (
+        <motion.div key={m.uid} className="card partner-card stack gap-12" style={{ borderColor: g.color }}
+          initial={{ opacity: 0, y: 20, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.15 + i * 0.1, type: "spring", stiffness: 140, damping: 16 }}>
+          <div className="row gap-12" style={{ alignItems: "center" }}>
+            <Avatar i={m.avatar} size={56} />
+            <div className="stack">
+              <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>{g.members.length === 2 ? "Eşin" : `Eşin ${i + 1}`}</span>
+              <strong className="display partner-name">{m.name}</strong>
+            </div>
+          </div>
+          {m.looks && (
+            <div className="looks-list">
+              {m.looks.gender && m.looks.gender !== "Belirtmek istemiyorum" && <div className="looks-item"><small>Cinsiyet</small><strong>{m.looks.gender}</strong></div>}
+              {m.looks.age && <div className="looks-item"><small>Yaş</small><strong>{m.looks.age}</strong></div>}
+              {m.looks.height && <div className="looks-item"><small>Boy</small><strong>{m.looks.height} cm</strong></div>}
+              {m.looks.hair && <div className="looks-item"><small>Saç</small><strong>{m.looks.hair}</strong></div>}
+            </div>
+          )}
+          <span className="muted" style={{ fontSize: 14 }}>{m.label}</span>
+        </motion.div>
+      ))}
       <motion.div className="card group-hero stack gap-8" initial={{ rotateY: 90, opacity: 0 }} animate={{ rotateY: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 120, damping: 16 }}
         style={{ borderColor: g.color, boxShadow: `0 30px 80px -30px ${g.color}` }}>
         <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>

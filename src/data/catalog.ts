@@ -56,6 +56,8 @@ export interface Song extends Partial<Traits> {
   artistId: string;
   genres?: Partial<Record<Genre, number>>;
   sub?: string;
+  start?: number; // önizlemenin kaçıncı saniyesinden başlasın (nakarata denk getirmek için)
+  q?: string; // iTunes arama metni farklıysa
 }
 
 const a = (
@@ -140,6 +142,11 @@ export const ARTISTS: Artist[] = [
   a("ahmetkaya", "Ahmet Kaya", { turku: 0.8, acoustic: 0.5 }, "Özgün Müzik", 40, 25, 20, 80, 1992, true),
   a("tatlises", "İbrahim Tatlıses", { arabesk: 0.8, turku: 0.5 }, "Arabesk / Türkü", 55, 55, 30, 55, 1996, true),
   a("bergen", "Bergen", { arabesk: 1 }, "Arabesk", 35, 25, 15, 55, 1990, true),
+  a("ahiyan", "Ahiyan", { pop: 0.8, indie: 0.5 }, "Indie Pop", 55, 60, 45, 45, 2023, true),
+  // Yeni nesil rap
+  a("sefo", "Sefo", { rap: 0.8, pop: 0.6 }, "Pop Rap", 72, 82, 55, 15, 2022, true),
+  a("cakal", "Cakal", { rap: 1, pop: 0.3 }, "Melodik Rap", 65, 72, 40, 20, 2022, true),
+  a("ati242", "Ati242", { rap: 1 }, "Yeni Nesil Rap", 75, 78, 40, 12, 2023, true),
 
   // Yabancı (4)
   a("weeknd", "The Weeknd", { rnb: 1, pop: 0.5 }, "Alt-R&B", 72, 75, 40, 12, 2019, false),
@@ -155,7 +162,7 @@ export const SONGS: Song[] = [
   { id: "s-simarik", title: "Şımarık", artistId: "tarkan" },
   { id: "s-kuzukuzu", title: "Kuzu Kuzu", artistId: "tarkan" },
   { id: "s-firuze", title: "Firuze", artistId: "sezen", energy: 50, valence: 55 },
-  { id: "s-gidiyorum", title: "Gidiyorum", artistId: "sezen", energy: 45, valence: 30 },
+  { id: "s-hadibakalim", title: "Hadi Bakalim", artistId: "sezen", energy: 65, dance: 65, valence: 60, year: 1991 },
   { id: "s-antidepresan", title: "Antidepresan", artistId: "mabel" },
   { id: "s-oylekolaysa", title: "Öyle Kolaysa", artistId: "mabel", energy: 65, dance: 75 },
   { id: "s-dumtektek", title: "Düm Tek Tek", artistId: "hadise" },
@@ -169,7 +176,6 @@ export const SONGS: Song[] = [
   { id: "s-aceleetme", title: "Acele Etme", artistId: "handeyener" },
   { id: "s-caninbeni", title: "Canın Beni Çekti", artistId: "melike" },
   // Rap
-  { id: "s-geceler", title: "Geceler", artistId: "ezhel" },
   { id: "s-felaket", title: "Felaket", artistId: "ezhel" },
   { id: "s-kirginim", title: "Kırgınım", artistId: "blok3" },
   { id: "s-kusurabakma", title: "KUSURA BAKMA", artistId: "blok3" },
@@ -192,27 +198,27 @@ export const SONGS: Song[] = [
   // Indie / Akustik
   { id: "s-sarilirim", title: "Sarılırım Birine", artistId: "adamlar" },
   { id: "s-gitme", title: "Gitme", artistId: "dkt" },
-  { id: "s-dinlebeni", title: "Dinle Beni Bi'", artistId: "yyk" },
+  { id: "s-dinlebeni", title: "Dinle Beni Bi'", artistId: "yyk", start: 10 },
   { id: "s-nalan", title: "Nalan", artistId: "emircan" },
-  { id: "s-sadece", title: "Sadece", artistId: "kalben" },
+  { id: "s-sadece", title: "Sadece", artistId: "kalben", start: 12 },
   // Arabesk / Türkü / Elektronik
-  { id: "s-paramparca", title: "Paramparça", artistId: "muslum" },
+  { id: "s-nilufer", title: "Nilüfer", artistId: "muslum", energy: 50, valence: 40 },
   { id: "s-banasor", title: "Bana Sor", artistId: "ferdi" },
   { id: "s-batsin", title: "Batsın Bu Dünya", artistId: "orhan" },
   { id: "s-gonuldagi", title: "Gönül Dağı", artistId: "neset" },
-  { id: "s-yazgazeteci", title: "Yaz Gazeteci Yaz", artistId: "selda" },
+  { id: "s-dikenler", title: "Yürüyorum Dikenlerin Üstünde", artistId: "selda" },
   { id: "s-feel", title: "Feel", artistId: "mahmutorhan" },
   // Ek yerli şarkılar
-  { id: "s-sensiz", title: "Sensiz Yapamıyorum", artistId: "uygar" },
+  { id: "s-gel", title: "Gel", artistId: "uygar" },
   { id: "s-koptum", title: "Koptum Bu Gece", artistId: "uygar", energy: 70, dance: 70 },
   { id: "s-janti", title: "Janti", artistId: "muratboz" },
   { id: "s-uzuleceksin", title: "Üzüleceksin", artistId: "muratboz" },
   { id: "s-olumsuz", title: "Ölümsüz Aşklar", artistId: "ebrugundes" },
   { id: "s-yakgel", title: "Yak Gel", artistId: "fundaarar" },
-  { id: "s-catikati", title: "Çatı Katı", artistId: "gokhanturkmen" },
+  { id: "s-bitmesin", title: "Bitmesin", artistId: "gokhanturkmen" },
   { id: "s-olmazlara", title: "Olmazlara Vuruluyorum", artistId: "mertdemir" },
-  { id: "s-derdimolsun", title: "Derdim Olsun", artistId: "reynmen" },
-  { id: "s-leila", title: "Leila", artistId: "reynmen" },
+  { id: "s-misafir", title: "bu gece misafirinim", artistId: "eraymansur" },
+  { id: "s-alisamadim", title: "Alışamadım", artistId: "eraymansur", q: "MANSUR ERAY067 Alışamadım" },
   { id: "s-aya", title: "AYA", artistId: "murda" },
   { id: "s-bisonraki", title: "Bi Sonraki Hayatımda Gel", artistId: "murda", energy: 55, valence: 30 },
   { id: "s-boylekahpe", title: "Böyle Kahpedir Dünya", artistId: "gripin" },
@@ -224,9 +230,16 @@ export const SONGS: Song[] = [
   { id: "s-bensenicok", title: "Ben Seni Çok Sevdim", artistId: "cemadrian" },
   { id: "s-endamin", title: "Endamın Yeter", artistId: "kirac" },
   { id: "s-tasduvarlar", title: "Taş Duvarlar", artistId: "kirac" },
-  { id: "s-kumgibi", title: "Kum Gibi", artistId: "ahmetkaya" },
+  { id: "s-kumgibi", title: "Kum Gibi", artistId: "ahmetkaya", start: 14 },
   { id: "s-nesevdalar", title: "Ne Sevdalar Yaşadım", artistId: "tatlises" },
-  { id: "s-elimde", title: "Elimde Fotoğrafın", artistId: "bergen" },
+  { id: "s-acilarin", title: "Acıların Kadını", artistId: "bergen" },
+  { id: "s-kralinkizi", title: "Kralın Kızı", artistId: "ahiyan" },
+  // Yeni nesil rap
+  { id: "s-bilmemmi", title: "Bilmem Mi?", artistId: "sefo" },
+  { id: "s-asksolsun", title: "Aşk Olsun", artistId: "cakal" },
+  { id: "s-keske", title: "Keşke", artistId: "ati242", q: "Ati242 BLOK3 Keşke" },
+  { id: "s-sebebiyar", title: "Sebebi Yar", artistId: "blok3" },
+  { id: "s-cennet", title: "Cennet", artistId: "uzi", q: "UZI Motive Cennet" },
   // Yabancı
   { id: "s-blinding", title: "Blinding Lights", artistId: "weeknd", energy: 80, dance: 80, valence: 55 },
   { id: "s-levitating", title: "Levitating", artistId: "dualipa" },

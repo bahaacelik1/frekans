@@ -51,6 +51,7 @@ export interface Item {
   local: boolean;
   media: Media;
   vec: number[];
+  start?: number; // önizlemede başlangıç saniyesi
 }
 
 const artistById = Object.fromEntries(ARTISTS.map((x) => [x.id, x])) as Record<string, Artist>;
@@ -83,7 +84,7 @@ function songItem(s: Song): Item | null {
     year: s.year ?? ar.year,
     local: s.local ?? ar.local,
   };
-  return { id: s.id, kind: "song", title: s.title, subtitle: ar.name, artistId: ar.id, sub: s.sub ?? ar.sub, ...base, media: MEDIA[s.id] ?? { art: MEDIA[ar.id]?.art }, vec: toVec(base) };
+  return { id: s.id, kind: "song", title: s.title, subtitle: ar.name, artistId: ar.id, sub: s.sub ?? ar.sub, ...base, media: MEDIA[s.id] ?? { art: MEDIA[ar.id]?.art }, vec: toVec(base), start: s.start };
 }
 
 export const ARTIST_ITEMS: Item[] = ARTISTS.map(artistItem);
@@ -233,6 +234,27 @@ export function nextDuel(pool: Item[], picks: Pick[], skipped: string[], seed: n
     for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
     return c.slice(0, k);
   };
+
+  // ŞARKI OYUNU: türler 20 tura eşit dağıtılır. Her turda en az gösterilmiş iki farklı tür karşılaşır;
+  // tür içinde ise (keşiften sonra) kişinin profiline yakın şarkı seçilir → hem dengeli hem kişisel.
+  if (pool[0]?.kind === "song") {
+    const byGenre = new Map<Genre, Item[]>();
+    for (const i of avail) { const g = mainGenre(i.genres); byGenre.set(g, [...(byGenre.get(g) ?? []), i]); }
+    const order = [...byGenre.keys()].map((g) => ({ g, k: (shownGenres[g] ?? 0) + r() * 0.9 })).sort((a, b) => a.k - b.k).map((x) => x.g);
+    if (order.length >= 2) {
+      const prof = round >= EXPLORE_ROUNDS ? buildProfile(picks).vec : null;
+      const pickFrom = (g: Genre) => {
+        const list = byGenre.get(g)!;
+        if (!prof) return sample(list, 1)[0];
+        const top = list.map((i) => ({ i, s: cosine(i.vec, prof) + r() * 0.35 })).sort((a, b) => b.s - a.s);
+        return top[0].i;
+      };
+      const x = pickFrom(order[0]);
+      const y = pickFrom(order[1]);
+      return r() < 0.5 ? [x, y] : [y, x];
+    }
+  }
+
 
   if (round < EXPLORE_ROUNDS || r() < 0.15) {
     // KEŞİF: az gösterilmiş türlerden, birbirinden en uzak ikili

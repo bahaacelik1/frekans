@@ -1,3 +1,4 @@
+import { isOutdated } from "../lib/version";
 import { Download, FlaskConical, LogOut, MonitorPlay, Shuffle, Trash2, Upload, Wand2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Avatar } from "../components/Avatar";
@@ -89,7 +90,7 @@ export default function Admin() {
 
   const members: Member[] = useMemo(() => {
     const real = ready.map((p) => ({
-      uid: p.uid, name: p.name, avatar: p.avatar,
+      uid: p.uid, name: p.name, avatar: p.avatar, ...(p.looks ? { looks: p.looks } : {}),
       profile: p.g1?.done && p.g2?.done && p.profile ? p.profile : buildProfile([...(p.g1?.picks ?? []), ...(p.g2?.picks ?? [])]),
     }));
     return sim > 0 ? [...real, ...simulateBots(sim)] : real;
@@ -216,7 +217,7 @@ export default function Admin() {
                   <>
                     <button className="btn ghost" onClick={doMatch}><Shuffle size={18} /> Yeniden</button>
                     <button className="btn violet" disabled={sim > 0 || !!busy}
-                      onClick={() => run("pub", async () => { const n = await publishGroups(preview); setPreview(null); setMsg(`Yayınlandı: ${n} kişiye eşleşmesi gönderildi.`); })}>
+                      onClick={() => run("pub", async () => { if (await isOutdated()) { location.reload(); throw new Error("Bu sekme eski sürümdü, yenileniyor. Eşleştir → Yayınla'ya tekrar bas."); } const n = await publishGroups(preview); setPreview(null); setMsg(`Yayınlandı: ${n} kişiye eşleşmesi gönderildi.`); })}>
                       <Upload size={18} /> {busy === "pub" ? "Yayınlanıyor…" : "Yayınla"}
                     </button>
                   </>
