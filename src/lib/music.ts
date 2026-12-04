@@ -291,3 +291,36 @@ export function nextDuel(pool: Item[], picks: Pick[], skipped: string[], seed: n
     }
   return r() < 0.5 ? best : [best[1], best[0]];
 }
+
+// ─── Komik müzik DNA unvanı ───
+// Profilden kurallarla çıkar; ilk eşleşen kural kazanır.
+export interface FunTitle { title: string; quip: string; emoji: string }
+export function funTitle(p: Pick2<Profile, "genres" | "energy" | "dance" | "valence" | "acoustic" | "year" | "topGenre">): FunTitle {
+  const v = (k: Genre) => p.genres[k] ?? 0;
+  const top = p.topGenre;
+  const second = (Object.entries(p.genres) as [Genre, number][]).filter(([k]) => k !== top).sort((x, y) => y[1] - x[1])[0]?.[0];
+  if (v(top) < 16) return { emoji: "🎛️", title: "Her Telden Çalan Frekans", quip: "Playlist'in bir müzik festivali." };
+  if (top !== "arabesk" && second === "arabesk" && v("arabesk") >= 12) return { emoji: "🤫", title: "Gizli Arabeskçi", quip: "Dışarıdan " + GENRE_META[top].label.toLowerCase() + ", içeriden Müslüm." };
+  switch (top) {
+    case "arabesk": return { emoji: "🚬", title: "Kalbi Kırık Arabesk Ruhu", quip: "Dertlerin bile sana dert yanıyor." };
+    case "turku": return { emoji: "🪕", title: "Bozkırın Bağlama Ustası", quip: "Bir türkü açılsa gözlerin dolar." };
+    case "rap": return p.energy >= 65
+      ? { emoji: "🎤", title: "Mahallenin Trap Efsanesi", quip: "Bas gelmeden yürüyemiyorsun." }
+      : { emoji: "🎧", title: "Kulaklıkta Rap, Kalpte Dert", quip: "Kafiyen hazır, derdin de." };
+    case "rock": case "metal": return p.energy >= 66
+      ? { emoji: "🤘", title: "Kafa Sallama Şampiyonu", quip: "Boyun ağrısı senin için madalya." }
+      : { emoji: "🌧️", title: "Yağmurda Yürüyen Rockçı", quip: "Kapüşon, kulaklık, Teoman." };
+    case "electronic": return { emoji: "🪩", title: "Sabah 5 Festival Ruhu", quip: "Gece bitti sanıyorlar, sen yeni ısındın." };
+    case "jazz": case "latin": return { emoji: "🎷", title: "Kadife Sesli Caz Tutkunu", quip: "Kahven sade, zevkin sofistike." };
+    case "rnb": return { emoji: "🌃", title: "Gece Yarısı R&B Sürücüsü", quip: "Sahil yolu, camlar açık, ses sonuna kadar." };
+    case "indie": case "acoustic": return p.valence < 40
+      ? { emoji: "🪟", title: "Cam Kenarı Hüzün Şairi", quip: "Otobüste cama yaslanıp klip çekersin." }
+      : { emoji: "☕", title: "Kahve Dükkânı Filozofu", quip: "Gitar sesi duyunca derin düşüncelere dalarsın." };
+    default:
+      if (p.year < 2000) return { emoji: "📼", title: "Kasetçalar Nostaljisti", quip: "Kalemle kaset saran son nesil." };
+      if (p.dance >= 66) return { emoji: "💃", title: "Düğün Pistinin Efendisi", quip: "Halay başı mendil senden sorulur." };
+      if (p.valence < 45) return { emoji: "🥲", title: "Gözyaşlı Pop Divası", quip: "Sıla çalınca camdan dışarı bakarsın." };
+      return { emoji: "🚐", title: "Dolmuşun Resmî DJ'i", quip: "Aux kablosu hep sende." };
+  }
+}
+type Pick2<T, K extends keyof T> = { [P in K]: T[P] };

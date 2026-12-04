@@ -239,3 +239,34 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .looks-item { background: rgba(255,255,255,0.05); border-radius: 14px; padding: 10px 12px; }
 .looks-item small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
 .looks-item strong { font-size: 17px; }
+
+/* ── Konfeti / tepkiler ── */
+.confetti { position: fixed; left: 50%; top: 50%; width: 0; height: 0; z-index: 60; pointer-events: none; }
+.confetti-bit { position: absolute; left: 0; top: 0; border-radius: 2px; display: block; }
+.react-overlay { position: fixed; inset: 0; z-index: 55; display: grid; place-items: center; pointer-events: none; }
+.react-bubble { background: rgba(10,10,20,0.88); border: 2px solid var(--green); border-radius: 28px; padding: 22px 28px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.6); max-width: 82vw; }
+.react-bubble.sad { border-color: #f472b6; }
+.react-bubble b { display: block; font-family: Righteous, sans-serif; font-size: 30px; line-height: 1.1; }
+.react-bubble span { display: block; margin-top: 6px; opacity: .8; font-size: 15px; }
+.react-emoji { font-size: 64px; line-height: 1; margin-bottom: 8px; display: block; }
+@keyframes shake { 0%,100% { transform: translateX(0) } 20% { transform: translateX(-10px) rotate(-1deg) } 40% { transform: translateX(9px) rotate(1deg) } 60% { transform: translateX(-6px) } 80% { transform: translateX(4px) } }
+.shake { animation: shake .5s ease-in-out 2; }
+
+/* ── Eşleşme taraması ── */
+.scan { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, rgba(34,197,94,.18), #07070f 65%); }
+.scan-disc { width: 190px; height: 190px; border-radius: 50%; background: repeating-radial-gradient(circle, #111 0 3px, #1b1b26 3px 6px); border: 3px solid #22c55e; display: grid; place-items: center; box-shadow: 0 0 80px rgba(34,197,94,.45); }
+.scan-disc::after { content: ""; width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #22c55e, #a78bfa); }
+.scan-ring { position: absolute; width: 190px; height: 190px; border-radius: 50%; border: 2px solid #22c55e; }
+.scan-text { margin-top: 36px; font-family: Righteous, sans-serif; font-size: 24px; text-align: center; }
+
+/* ── Komik unvan ── */
+.fun-badge { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 18px; background: linear-gradient(135deg, rgba(167,139,250,.22), rgba(34,197,94,.18)); border: 1px solid rgba(167,139,250,.45); }
+.fun-badge .e { font-size: 30px; }
+.fun-badge b { font-family: Righteous, sans-serif; font-size: 20px; display: block; line-height: 1.1; }
+.fun-badge small { font-size: 13px; opacity: .8; }
+
+/* ── Sahne canlı istatistik ── */
+.live-stat { border-radius: 22px; padding: 18px 22px; background: rgba(20,20,34,.85); border: 1px solid rgba(255,255,255,.1); min-height: 112px; }
+.live-stat .k { font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #4ade80; }
+.live-stat .v { font-family: Righteous, sans-serif; font-size: 30px; line-height: 1.15; margin-top: 6px; }
+.helal-chip { display: inline-flex; gap: 10px; align-items: center; padding: 10px 18px; border-radius: 999px; background: rgba(244,114,182,.15); border: 1px solid rgba(244,114,182,.5); font-size: 20px; font-weight: 700; }

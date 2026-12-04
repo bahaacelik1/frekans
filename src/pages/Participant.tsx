@@ -4,6 +4,7 @@ import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type R
 import { playPreview, stopPreview, usePreviewState } from "../lib/audio";
 import { Avatar, AVATARS } from "../components/Avatar";
 import { Brand } from "../components/Brand";
+import { Confetti } from "../components/Confetti";
 import {
   ensureAnon, joinGame, phaseAtLeast, saveGame, saveLooks, useAuthUser, useGameState, useGroup, useGroupByMember, useParticipant,
   type Participant as P, type Phase,
@@ -11,7 +12,7 @@ import {
 import type { Group } from "../lib/grouping";
 import { COLLECT_LOOKS, GENDERS, HAIRS, HEIGHTS, looksComplete, type Looks } from "../lib/looks";
 import {
-  ARTIST_ITEMS, ARTIST_NAME, GENRE_META, ITEM_BY_ID, ROUNDS, SONG_ITEMS, buildProfile, eraWord, mainGenre, nextDuel,
+  ARTIST_ITEMS, ARTIST_NAME, GENRE_META, ITEM_BY_ID, ROUNDS, SONG_ITEMS, buildProfile, eraWord, funTitle, mainGenre, nextDuel,
   type Item, type Pick, type Profile,
 } from "../lib/music";
 
@@ -45,7 +46,7 @@ export default function ParticipantApp() {
     const g = { id: "g07", index: 7, name: "Dengeli Popçular", color: "#22c55e", compat: 88, topGenres: ["pop", "rap"], favArtists: ["tarkan", "sezen"], score: 0,
       traits: { energy: 60, valence: 50, acoustic: 30, dance: 70, year: 2012, local: 90 },
       members: [{ uid: "me", name: "Baha Ç", avatar: 5, label: "Dengeli Popçular" },
-        { uid: "x", name: "Elif K", avatar: 2, label: "Hareketli Popçular", looks: { gender: "Kadın", age: "26", height: "160–170", hair: "Kahverengi" } }] } as Group;
+        { uid: "x", name: "Elif K", avatar: 2, label: "Hareketli Popçular", fun: "🤫 Gizli Arabeskçi", looks: { gender: "Kadın", age: "26", height: "160–170", hair: "Kahverengi" } }] } as Group;
     view = <MyGroup g={g} uid="me" called={false} />; viewKey = "demo"; showVinyl = false;
   }
   else if (authErr) { view = <Center><p className="error">{authErr}</p></Center>; viewKey = "err"; }
@@ -144,7 +145,7 @@ function Join({ uid }: { uid: string }) {
             ))}
           </div>
         </div>
-        {COLLECT_LOOKS && <LooksFields value={looks} onChange={(l) => { setLooks(l); setErr(""); }} />}
+        {COLLECT_LOOKS && <LooksFields value={looks} onChange={(f) => { setLooks(f); setErr(""); }} />}
         {err && <span className="error" role="alert">{err}</span>}
         <button className="btn block" disabled={busy}>
           {busy ? "Katılıyorsun…" : <>Katıl <ArrowRight size={20} /></>}
@@ -167,8 +168,8 @@ function Opts({ label, list, value, onPick }: { label: string; list: string[]; v
   );
 }
 
-function LooksFields({ value, onChange }: { value: Partial<Looks>; onChange: (l: Partial<Looks>) => void }) {
-  const set = (k: keyof Looks) => (v: string) => onChange({ ...value, [k]: v });
+function LooksFields({ value, onChange }: { value: Partial<Looks>; onChange: (f: (l: Partial<Looks>) => Partial<Looks>) => void }) {
+  const set = (k: keyof Looks) => (v: string) => onChange((prev) => ({ ...prev, [k]: v }));
   return (
     <div className="stack gap-16">
       <p className="muted" style={{ margin: 0, fontSize: 14 }}>Eşin seni kalabalıkta bu bilgilerle bulacak.</p>
@@ -200,7 +201,7 @@ function LooksForm({ p }: { p: P }) {
       <span className="eyebrow">Bir adım kaldı</span>
       <h2 className="display" style={{ fontSize: 30 }}>{p.name}, eşin seni nasıl tanıyacak?</h2>
       <div className="card stack gap-16">
-        <LooksFields value={looks} onChange={(l) => { setLooks(l); setErr(""); }} />
+        <LooksFields value={looks} onChange={(f) => { setLooks(f); setErr(""); }} />
         {err && <span className="error" role="alert">{err}</span>}
         <button className="btn block" disabled={busy}>{busy ? "Kaydediliyor…" : <>Devam <ArrowRight size={20} /></>}</button>
       </div>
@@ -230,6 +231,7 @@ function Game({ game, p }: { game: "g1" | "g2"; p: P }) {
   const [picks, setPicks] = useState<Pick[]>(saved?.picks ?? []);
   const [skipped, setSkipped] = useState<string[]>(saved?.skipped ?? []);
   const [chosen, setChosen] = useState<string | null>(null);
+  const [react, setReact] = useState<"win" | "lose" | null>(null);
   const seed = p.seed + (game === "g2" ? 7 : 0);
   const duel = useMemo(() => nextDuel(pool, picks, skipped, seed), [pool, picks, skipped, seed]);
   const audio = usePreviewState();
@@ -260,15 +262,19 @@ function Game({ game, p }: { game: "g1" | "g2"; p: P }) {
     if (lock.current || !cur || !cur.some((c) => c.id === w.id)) return;
     lock.current = true;
     setChosen(w.id);
-    if (navigator.vibrate) navigator.vibrate(18);
+    // Helalfest şaka kartına özel tepki
+    const r = w.id === "helalfest" ? "win" : l.id === "helalfest" ? "lose" : null;
+    setReact(r);
+    if (navigator.vibrate) navigator.vibrate(r === "win" ? [60, 40, 60, 40, 220] : 18);
     setTimeout(() => {
+      setReact(null);
       const np = [...picks, { w: w.id, l: l.id }];
       setPicks(np);
       setChosen(null);
       lock.current = false;
       stop();
       if (np.length < ROUNDS) saveGame(p.uid, game, { picks: np, skipped, done: false }).catch(() => {});
-    }, 520);
+    }, r === "win" ? 1900 : r === "lose" ? 1300 : 520);
   };
   const skip = () => {
     if (!duel || chosen || lock.current) return;
@@ -306,12 +312,24 @@ function Game({ game, p }: { game: "g1" | "g2"; p: P }) {
   const [x, y] = duel;
   return (
     <div className="duel">
+      <AnimatePresence>
+        {react && (
+          <motion.div key={react} className="react-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            {react === "win" && <Confetti count={60} emoji={["🧕", "✨", "🎉", "💚"]} />}
+            <motion.div className={"react-bubble" + (react === "lose" ? " sad" : "")} initial={{ scale: 0.3, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 14 }}>
+              <span className="react-emoji">{react === "win" ? "🧕✨" : "💔"}</span>
+              <b>{react === "win" ? "Cesur seçim!" : "Helalfest'i reddettin…"}</b>
+              <span>{react === "win" ? "Salonda bunu seçen nadir insanlardansın." : "Kızlar bunu duymasın."}</span>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <div className="row gap-12">
         <span className="eyebrow">{game === "g1" ? "Sanatçı" : "Şarkı"} · {picks.length + 1}/{ROUNDS}</span>
         <div className="duel-progress grow"><div style={{ width: `${(picks.length / ROUNDS) * 100}%` }} /></div>
       </div>
       <h2 className="display center" style={{ fontSize: 26 }}>O mu, Bu mu?</h2>
-      <div className="duel-cards">
+      <div className={"duel-cards" + (react === "win" ? " shake" : "")}>
         <AnimatePresence mode="popLayout">
           <DuelCard key={x.id} item={x} side={-1} chosen={chosen} onPick={() => choose(x, y)} status={audio.id === x.id ? audio.status : "idle"} onPlay={() => playPreview(x.id, x.media.preview, x.start)} />
         </AnimatePresence>
@@ -374,6 +392,16 @@ function DuelCard({ item, side, chosen, onPick, status, onPlay }: {
 }
 
 // ─── Müzik DNA kartı ───
+function FunBadge({ profile }: { profile: Profile }) {
+  const f = funTitle(profile);
+  return (
+    <motion.div className="fun-badge" initial={{ scale: 0.6, opacity: 0, rotate: -4 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ delay: 0.5, type: "spring", stiffness: 200, damping: 12 }}>
+      <span className="e">{f.emoji}</span>
+      <div><small>Unvanın</small><b>{f.title}</b><small>{f.quip}</small></div>
+    </motion.div>
+  );
+}
+
 function ProfileCard({ p, profile, phase, unassigned }: { p: P; profile: Profile; phase: string; unassigned: boolean }) {
   const genres = Object.entries(profile.genres).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 4);
   const waitingG2 = !p.g2?.done;
@@ -384,6 +412,7 @@ function ProfileCard({ p, profile, phase, unassigned }: { p: P; profile: Profile
         <h1 className="display dna-title">{profile.label}</h1>
         <span className="muted">{eraWord(profile.year)} ruhu · %{profile.local} yerli, %{100 - profile.local} yabancı</span>
       </div>
+      <FunBadge profile={profile} />
       <div className="card stack gap-12">
         {genres.map(([g, v], i) => (
           <div key={g} className="stack gap-4">
@@ -442,8 +471,39 @@ function Axis({ l, r, v }: { l: string; r: string; v: number }) {
 
 // ─── Grup kartı ───
 function MyGroup({ g, uid, called }: { g: Group; uid: string; called: boolean }) {
+  // İlk açılışta 3 sn "frekans taranıyor" draması, sonra konfetiyle eş açılır (her eşleşmede bir kez)
+  const key = `frekans-reveal-${g.id}-${g.members.map((m) => m.uid).join(",")}`;
+  const [phase, setPhase] = useState<"scan" | "boom" | "done">(() => (sessionStorage.getItem(key) ? "done" : "scan"));
+  useEffect(() => {
+    if (phase !== "scan") return;
+    if (navigator.vibrate) navigator.vibrate([90, 160, 90, 520, 90, 160, 90, 520, 90, 160, 90]);
+    const t = setTimeout(() => {
+      sessionStorage.setItem(key, "1");
+      setPhase("boom");
+      if (navigator.vibrate) navigator.vibrate([40, 30, 300]);
+    }, 3200);
+    return () => clearTimeout(t);
+  }, [phase, key]);
+  useEffect(() => { if (phase === "boom") { const t = setTimeout(() => setPhase("done"), 2400); return () => clearTimeout(t); } }, [phase]);
+  if (phase === "scan") {
+    return (
+      <div className="scan">
+        <div className="stack" style={{ alignItems: "center" }}>
+          <div style={{ position: "relative", display: "grid", placeItems: "center" }}>
+            {[0, 1, 2].map((i) => (
+              <motion.span key={i} className="scan-ring" initial={{ scale: 1, opacity: 0.7 }} animate={{ scale: 2.2, opacity: 0 }} transition={{ repeat: Infinity, duration: 1.8, delay: i * 0.6, ease: "easeOut" }} />
+            ))}
+            <motion.div className="scan-disc" animate={{ rotate: 360, scale: [1, 1.08, 1, 1.08, 1] }} transition={{ rotate: { repeat: Infinity, duration: 1.2, ease: "linear" }, scale: { repeat: Infinity, duration: 1.1 } }} />
+          </div>
+          <motion.div className="scan-text" animate={{ opacity: [0.4, 1, 0.4] }} transition={{ repeat: Infinity, duration: 1.1 }}>Frekans taranıyor…</motion.div>
+          <span className="muted" style={{ marginTop: 8 }}>Salondaki {g.members.length === 2 ? "eşin" : "eşlerin"} aranıyor</span>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="stack gap-16" style={{ paddingTop: 12 }}>
+      {phase === "boom" && <Confetti count={70} emoji={["🎵", "💚", "🎧", "✨"]} />}
       {called && (
         <motion.div className="card center" style={{ borderColor: g.color, background: `${g.color}22` }}
           animate={{ scale: [1, 1.03, 1] }} transition={{ repeat: Infinity, duration: 1.4 }}>
@@ -470,6 +530,7 @@ function MyGroup({ g, uid, called }: { g: Group; uid: string; called: boolean })
               {m.looks.hair && <div className="looks-item"><small>Saç</small><strong>{m.looks.hair}</strong></div>}
             </div>
           )}
+          {m.fun && <div className="fun-badge" style={{ alignSelf: "flex-start", padding: "8px 14px" }}><b style={{ fontSize: 17 }}>{m.fun}</b></div>}
           <span className="muted" style={{ fontSize: 14 }}>{m.label}</span>
         </motion.div>
       ))}

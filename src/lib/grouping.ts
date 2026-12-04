@@ -11,7 +11,7 @@
  */
 import type { Looks } from "./looks";
 import { GENRES, type Genre } from "../data/catalog";
-import { GENRE_META, moodWord, type Profile } from "./music";
+import { GENRE_META, funTitle, moodWord, type Profile } from "./music";
 
 export interface Member {
   uid: string;
@@ -26,7 +26,7 @@ export interface Group {
   index: number;
   name: string;
   color: string;
-  members: { uid: string; name: string; avatar: number; label: string; looks?: Looks }[];
+  members: { uid: string; name: string; avatar: number; label: string; looks?: Looks; fun?: string }[];
   compat: number; // 0–100
   topGenres: Genre[];
   favArtists: string[];
@@ -154,7 +154,7 @@ export function summarize(ms: Member[], vecs?: number[][], index = 0): Group {
     index: index + 1,
     name,
     color: GROUP_COLORS[index % GROUP_COLORS.length],
-    members: ms.map((m) => ({ uid: m.uid, name: m.name, avatar: m.avatar, label: m.profile.label, ...(m.looks ? { looks: m.looks } : {}) })),
+    members: ms.map((m) => ({ uid: m.uid, name: m.name, avatar: m.avatar, label: m.profile.label, fun: `${funTitle(m.profile).emoji} ${funTitle(m.profile).title}`, ...(m.looks ? { looks: m.looks } : {}) })),
     compat,
     topGenres,
     favArtists: Object.entries(fav).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k),

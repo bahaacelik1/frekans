@@ -11,7 +11,9 @@ import QRCode from "qrcode";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "../components/Avatar";
 import { Brand } from "../components/Brand";
-import { setPhase, useGameState, useGroups, useParticipants, useQuizState, type QuizState } from "../lib/firebase";
+import { helalStats, liveStats } from "../lib/stats";
+import { ARTIST_ITEMS, nextDuel, type Pick as MPick } from "../lib/music";
+import { setPhase, useGameState, useGroups, useParticipants, useQuizState, type Participant, type QuizState } from "../lib/firebase";
 import { QUESTION_TIME, callGroup as doCall, currentQid, giveHint, isAwarded, markCorrect, nextQuestion, revealAnswer, timeLeft } from "../lib/quizActions";
 import type { Group } from "../lib/grouping";
 import { ARTIST_NAME, GENRE_META, mainGenre } from "../lib/music";
@@ -25,9 +27,13 @@ export const joinUrl = () => `${location.origin}${location.pathname}`;
 
 export default function Stage() {
   const state = useGameState(true);
-  const participants = useParticipants(true);
+  const live = useParticipants(true);
   const groups = useGroups(true);
-  const phase = state?.phase ?? "lobby";
+  // Yalnızca geliştirmede: ?phase=game1&demo=40 ile sahte katılımcılarla sahne önizlemesi
+  const qs = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
+  const demoN = Number(qs?.get("demo") ?? 0);
+  const participants = useMemo(() => (demoN ? demoParticipants(demoN) : live), [demoN, live]);
+  const phase = (qs?.get("phase") ?? state?.phase ?? "lobby") as NonNullable<typeof state>["phase"];
   const quiz = useQuizState(phase === "quiz");
 
   return (
@@ -59,12 +65,32 @@ export default function Stage() {
   );
 }
 
+function demoParticipants(n: number): Participant[] {
+  const out: Participant[] = [];
+  for (let i = 0; i < n; i++) {
+    const picks: MPick[] = [];
+    for (let r = 0; r < 20; r++) {
+      const d = nextDuel(ARTIST_ITEMS, picks, [], 77 + i * 13);
+      if (!d) break;
+      picks.push(Math.random() < 0.6 ? { w: d[0].id, l: d[1].id } : { w: d[1].id, l: d[0].id });
+    }
+    out.push({ uid: "d" + i, name: "Demo " + i, avatar: i % 8, seed: i, g1: { picks, skipped: [], done: i % 3 === 0 } });
+  }
+  return out;
+}
+
 function LobbyStage({ phase, participants }: { phase: string; participants: ReturnType<typeof useParticipants> }) {
   const [qr, setQr] = useState("");
   useEffect(() => { QRCode.toDataURL(joinUrl(), { width: 520, margin: 1, color: { dark: "#07070f", light: "#ffffff" } }).then(setQr); }, []);
   const done = participants.filter((p) => (phase === "game1" ? p.g1?.done : phase === "game2" ? p.g2?.done : false)).length;
   const title = phase === "lobby" ? "Aynı frekansta kimler var?" : phase === "game1" ? "1. Oyun: Sanatçı Düellosu" : "2. Oyun: Şarkı & Tür Düellosu";
   const recent = [...participants].slice(-14);
+  const game = phase === "game1" ? "g1" : phase === "game2" ? "g2" : null;
+  const stats = useMemo(() => (game ? liveStats(participants, game) : []), [participants, game]);
+  const helal = useMemo(() => helalStats(participants), [participants]);
+  const [si, setSi] = useState(0);
+  useEffect(() => { const t = setInterval(() => setSi((i) => i + 1), 6000); return () => clearInterval(t); }, []);
+  const stat = stats.length ? stats[si % stats.length] : null;
   return (
     <div className="row gap-24 grow" style={{ alignItems: "center" }}>
       <div className="stack gap-24" style={{ maxWidth: "58%" }}>
@@ -91,6 +117,23 @@ function LobbyStage({ phase, participants }: { phase: string; participants: Retu
           </AnimatePresence>
         </div>
       </div>
+      {game && (stat || helal.yes + helal.no > 0) && (
+          <div className="stack gap-12" style={{ flex: 1, alignSelf: "flex-end", marginBottom: 24 }}>
+            {phase === "game1" && helal.yes + helal.no > 0 && (
+              <motion.div key={helal.yes} className="helal-chip" initial={{ scale: 1.25 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 12 }}>
+                🧕 Helalfest: <span style={{ color: "#4ade80" }}>{helal.yes} cesur seçim</span> · <span style={{ color: "#f472b6" }}>{helal.no} ret</span>
+              </motion.div>
+            )}
+            <AnimatePresence mode="wait">
+              {stat && (
+                <motion.div key={stat.k + stat.v} className="live-stat" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} transition={{ duration: 0.45 }}>
+                  <div className="k"><span className="pulse-dot" /> Canlı · {stat.k}</div>
+                  <div className="v">{stat.v}</div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
     </div>
   );
 }
