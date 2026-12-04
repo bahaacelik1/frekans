@@ -1,590 +1,848 @@
 {
  "tarkan": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/36/ce/9e/36ce9e28-4091-ef6f-2536-d39f1e5bfb5d/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/cb/3e/c6cb3e3f-8dbe-e269-4378-583598aa5b08/mzaf_14030004611225758830.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/sevdan%C4%B1n-son-vuru%C5%9Fu/693996305?i=693996306&uo=4",
-  "matched": "Tarkan — Sevdanın Son Vuruşu",
-  "ok": true
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/35/8d/22/358d22cf-8b9c-1e7d-996d-85aad739a255/dj.nixigvoo.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/26/66/a42666ad-e41b-97fe-31fa-44d2e2ce7b0a/mzaf_6737222124035794780.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/kuzu-kuzu/499333901?i=499334149&uo=4",
+  "matched": "Tarkan — Kuzu Kuzu",
+  "ok": true,
+  "explicit": false
  },
  "sezen": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0c/a3/6e/0ca36ec4-ff63-ce56-1363-4a5d866a0206/25UMGIM86605.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8b/60/c2/8b60c290-4cbe-5fec-501f-935151fefbd5/mzaf_8096349247934036095.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/ey-a%C5%9Fk/1822276431?i=1822276438&uo=4",
-  "matched": "Sezen Aksu — Ey Aşk",
-  "ok": true
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e1/81/86/e181863d-8e81-1863-eceb-a7e92662e231/25UMGIM92924.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/53/79/73537989-32d5-6d41-a39c-556bb36b687e/mzaf_4580478903772360105.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/t%C3%BCkenecegiz/1834673993?i=1834674002&uo=4",
+  "matched": "Sezen Aksu — Tükenecegiz",
+  "ok": true,
+  "explicit": false
  },
  "mabel": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/9b/07/149b0748-da05-c2b8-fe06-f8edf97b6006/820233718745.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/6e/c2/b86ec2aa-3ddb-b57b-8a56-17ccdbbb4ca4/mzaf_779418565299230987.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/umrumd%C4%B1%C5%9F%C4%B1/6779138389?i=6779138391&uo=4",
   "matched": "Mabel Matiz — Umrumdışı",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "hadise": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3b/ee/0c/3bee0c05-abbe-fe82-a5b6-f3cfa55e6494/cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a5/63/01/a5630154-ab96-8f8d-b623-1002ee18ff7d/mzaf_17456442402975110342.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/ara-beni/1880775964?i=1880776369&uo=4",
   "matched": "Hadise — Ara Beni",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
- "edis": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/de/99/19/de991963-6e5b-5627-bdc0-f5deeb741631/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/c6/2d/afc62d97-0ead-75c5-2ee1-6c9040af54a2/mzaf_1234513222720358234.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/duman/1829977607?i=1829977620&uo=4",
-  "matched": "EDIS — Duman",
-  "ok": true
+ "simge": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/39/c8/2d/39c82d12-4ac5-169c-2b60-ed85a7ee9268/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/02/2f/f1022f0a-f64a-927c-3181-fb3067f3d1ef/mzaf_12634649886058370865.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yank%C4%B1/1078972970?i=1078972975&uo=4",
+  "matched": "Simge — Yankı",
+  "ok": true,
+  "explicit": false
  },
- "dualipa": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/c1/54/2d/c1542d45-c6c2-12ca-7308-6eacd762c562/190295807870.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/19/d9/6e19d9ca-1321-1eea-e797-51d7ab5b56c2/mzaf_5898999508314966855.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/new-rules/1228739599?i=1228739609&uo=4",
-  "matched": "Dua Lipa — New Rules",
-  "ok": true
+ "zeynepbastik": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3d/44/6d/3d446d1b-2dcf-382f-7641-ceefee9601c7/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/ab/2e/68ab2eaf-c13a-f383-f1e6-2c7a81548e86/mzaf_8001105922667682231.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/k%C3%B6r-sevdam/1813923475?i=1813923585&uo=4",
+  "matched": "Zeynep Bastık — Kör Sevdam",
+  "ok": true,
+  "explicit": false
  },
- "taylor": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a0/dd/fd/a0ddfd72-ee9e-f046-6466-a5dbefc696fa/26UM1IM21436.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/e7/50/dbe750f6-2ca3-d653-06cc-d610343c8ccf/mzaf_2287096821380446766.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/patient-zero/6814997249?i=6814997425&uo=4",
-  "matched": "Taylor Swift — Patient Zero",
-  "ok": true
+ "kenan": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/55/9f/1d/559f1d5e-9fe9-eb81-9edf-9cc95d635c13/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/f8/cc/bef8cc48-cb0c-4ac2-4e7e-0de68b895843/mzaf_1991213358401881019.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ara-beni-l%C3%BCtfen/1594074713?i=1594074723&uo=4",
+  "matched": "Kenan Doğulu — Ara Beni Lütfen",
+  "ok": true,
+  "explicit": false
  },
- "harry": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3d/5e/aa/3d5eaaa3-9a86-c264-5cd5-7fac83f99a59/886446451978.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/58/37/bd5837c2-3b3b-5f32-c292-fc0af38f6ea6/mzaf_10433939766410649853.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/sign-of-the-times/1226034336?i=1226034393&uo=4",
-  "matched": "Harry Styles — Sign of the Times",
-  "ok": true
+ "mustafasandal": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c3/c4/17/c3c417cc-e010-e4af-02f4-2a06823e445c/3614597821619.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/d4/d1/0ed4d1eb-bd3b-9d6c-eeb5-249af2323a86/mzaf_6554679441576646854.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/i-syankar/1847057925?i=1847058106&uo=4",
+  "matched": "Mustafa Sandal — İsyankar",
+  "ok": true,
+  "explicit": false
  },
- "edsheeran": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/15/e6/e8/15e6e8a4-4190-6a8b-86c3-ab4a51b88288/190295851286.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/c7/4f/44c74f0d-72dc-6143-d4d0-ba14d661ca0d/mzaf_9566898362556366703.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/shape-of-you/1193701079?i=1193701392&uo=4",
-  "matched": "Ed Sheeran — Shape of You",
-  "ok": true
+ "sertab": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music60/v4/f8/4b/c5/f84bc5af-6e56-9529-76cd-fb8784922ff6/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/15/72/f4/1572f471-e1e1-523c-dbdf-d2f77a2db5a7/mzaf_7104323832686962782.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/olsun/1112534677?i=1112535194&uo=4",
+  "matched": "Sertab Erener — Olsun",
+  "ok": true,
+  "explicit": false
  },
- "weeknd": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/db/28/e7/db28e7c3-f53a-76c8-eaa4-d92a22e4f160/23UMGIM72115.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/2f/1f/9e2f1f11-20a8-767a-0e33-9029028a7024/mzaf_1603981766065362477.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/one-of-the-girls/1693891133?i=1693891139&uo=4",
-  "matched": "The Weeknd, JENNIE & Lily Rose Depp — One Of The Girls",
-  "ok": true
+ "ajda": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a2/f5/7a/a2f57aef-eb4a-d370-a5b2-21cb750dc88d/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e8/39/fd/e839fdaf-236f-5035-4493-5a9a9d09423c/mzaf_11038541186788899446.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yakar-ge%C3%A7erim/585060779?i=585060804&uo=4",
+  "matched": "Ajda Pekkan — Yakar Geçerim",
+  "ok": true,
+  "explicit": false
  },
- "sza": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/bd/3b/a9/bd3ba9fb-9609-144f-bcfe-ead67b5f6ab3/196589564931.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/45/2b/ea/452bead6-c7f5-82d4-f5f7-ec876014b4cc/mzaf_2905911853279084717.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/kill-bill/1657869377?i=1657869393&uo=4",
-  "matched": "SZA — Kill Bill",
-  "ok": true
+ "sila": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/98/95/9e/98959e1c-b976-0c16-71f5-d5d72711a8d9/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/20/7a/ae207abf-3346-4bcf-d531-6b9488a9110b/mzaf_11304187142824412522.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ac%C4%B1-bal-dedub-sessions-ii/6815156867?i=6815156872&uo=4",
+  "matched": "Dedublüman & Sıla — Acı Bal (Dedub Sessions II)",
+  "ok": true,
+  "explicit": false
  },
- "frankocean": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/11/dc/ba11dccd-16d2-9cd8-13f0-85b73acc0a09/mzaf_1304250511099243436.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/pink-white/1146195596?i=1146195714&uo=4",
-  "matched": "Frank Ocean — Pink + White",
-  "ok": true
+ "handeyener": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/e4/46/b0/e446b077-6ce5-cd46-8f3a-6581ada49d36/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/2a/fb/ca2afb0e-f2aa-32e9-74aa-6e5067d8ea70/mzaf_9711180807234758107.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yalan%C4%B1n-bats%C4%B1n/590278487?i=590278529&uo=4",
+  "matched": "Hande Yener — Yalanın Batsın",
+  "ok": true,
+  "explicit": false
+ },
+ "melike": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7d/da/4c/7dda4c8a-5549-8be3-fe3f-2803b683234d/8683242226951.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/97/ce/ca97cee0-74df-753f-75e6-bb6526ae2b17/mzaf_4071331791175853913.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/can%C4%B1n-beni-%C3%A7ekti/1811597477?i=1811598283&uo=4",
+  "matched": "Melike Şahin — Canın Beni Çekti",
+  "ok": true,
+  "explicit": false
  },
  "ezhel": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5a/80/44/5a80447f-5d5e-0a48-c922-9eaa979b6aef/820233494144.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/a1/9a/96a19a7d-7aa1-8529-2f0a-ca827104ac7c/mzaf_17121384876740941486.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/ba%C5%9Fa-bela/6772992184?i=6772992188&uo=4",
   "matched": "Ezhel — Başa Bela",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
- "ceza": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/d8/dc/ac/d8dcaca6-7eed-0878-e895-516d4c4f5396/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ab/ba/60/abba6013-a530-02c9-5301-e24e545b59fa/mzaf_15890625126684966159.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/yerli-plaka/1189663828?i=1189663937&uo=4",
-  "matched": "Ceza — Yerli Plaka",
-  "ok": true
+ "blok3": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a6/9b/d0/a69bd0ba-76af-bedd-9857-a6e2cb3087e0/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/6f/4e/ea6f4e75-b979-a08b-a397-1bdcf4d0bb81/mzaf_1523361761601390120.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sebebi-yar/6773420726?i=6773421035&uo=4",
+  "matched": "BLOK3 — Sebebi Yar",
+  "ok": true,
+  "explicit": false
  },
- "sagopa": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/7f/41/64/7f4164c4-8486-64b2-3023-b953aa575eda/889176635960.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/17/c7/6317c791-90d0-6829-dc1f-2bbe59dea7e3/mzaf_9241328951621860905.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/ate%C5%9Ften-g%C3%B6mlek/971152371?i=971152372&uo=4",
-  "matched": "Sagopa Kajmer — Ateşten Gömlek",
-  "ok": true
+ "eraymansur": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e9/cb/b6/e9cbb64a-bac8-af6f-a1f6-cdc37336dccd/789556863849.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/1e/64/901e6423-dcb3-8fe1-c8ac-2ec5d2472fec/mzaf_1075455830162636928.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/nafi-le/1888525933?i=1888525941&uo=4",
+  "matched": "ERAY067 & MANSUR — NAFİLE",
+  "ok": true,
+  "explicit": false
  },
- "eminem": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/08/23/fc/0823fcd9-cb44-695b-32bf-b3bf51d9f800/00606949351229.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/5a/61/135a6154-8ca2-0523-1fa2-f4ac0ea9e1e7/mzaf_13242749689945681184.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/lose-yourself/1440903339?i=1440903439&uo=4",
-  "matched": "Eminem — Lose Yourself",
-  "ok": true
+ "lvbel": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/25/d1/51/25d15126-a8d0-498d-89e6-e36dfd6307ba/5021732871732.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/ae/0c/b9ae0c01-1ea7-fe13-e291-fccce93b1380/mzaf_1418799564691261739.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/tak-tak-tak/1826628079?i=1826628083&uo=4",
+  "matched": "Lvbel C5 — TAK TAK TAK",
+  "ok": true,
+  "explicit": false
  },
- "kendrick": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/50/c2/cc/50c2cc95-3658-9417-0d4b-831abde44ba1/24UM1IM28978.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/1d/98/e01d9881-0953-f0ed-b03d-3a4bd6f3c769/mzaf_8283505998481315852.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/luther/1781270319?i=1781270323&uo=4",
-  "matched": "Kendrick Lamar — luther",
-  "ok": true
+ "uzi": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/b1/aa/43b1aafe-ed3a-b44f-c627-c8d6eaec70cc/0.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/ca/ac/e4caace0-ed64-a7e1-e54e-7c7a05ca31ab/mzaf_1149255860475076195.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/paparazzi/6772954003?i=6772954005&uo=4",
+  "matched": "UZI — PAPARAZZI",
+  "ok": true,
+  "explicit": false
  },
- "travis": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/30/66/90/306690d4-2a29-402e-e406-6b319ce7731a/886447227169.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/46/c7/32/46c7320a-5a79-5edd-a447-4be6246dfa76/mzaf_15930848296096645653.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/butterfly-effect/1421241217?i=1421243623&uo=4",
-  "matched": "Travis Scott — BUTTERFLY EFFECT",
-  "ok": true
+ "motive": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a3/b9/af/a3b9af1d-b176-5364-05e1-8874bbc1a2af/0.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/25/75/b1/2575b177-0093-5c0e-3c9c-858f591a9a71/mzaf_10516601609944421987.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yin-yang/1876468076?i=1876468077&uo=4",
+  "matched": "Motive — YIN YANG",
+  "ok": true,
+  "explicit": false
+ },
+ "semicenk": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/49/bf/7c/49bf7c3f-ba04-f425-2766-a0d310fb7182/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/e3/e5/66e3e5a3-4eaa-47fb-fc57-d50dd9d20357/mzaf_1239386386333477281.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/%C3%A7%C4%B1kmaz-bir-sokakta/1845905394?i=1845905638&uo=4",
+  "matched": "Semicenk — Çıkmaz Bir Sokakta",
+  "ok": true,
+  "explicit": false
  },
  "duman": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ba/22/76/ba2276a9-e829-2a71-1ed8-43495f0d0a11/00602567788485.rgb.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/f5/06/acf50621-4c93-d870-366c-89de71cad682/mzaf_7446128208399347931.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/her-%C5%9Feyi-yak/1411707145?i=1411707793&uo=4",
   "matched": "Duman — Her Şeyi Yak",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "manga": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/af/d3/07/afd3070c-b2a3-38af-7e3b-cc368e34c3d5/828768938621.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/97/69/0c/97690c1a-c3db-8f2d-2759-204ca88c4271/mzaf_7745140029444750726.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/dursun-zaman/258513393?i=258513832&uo=4",
-  "matched": "maNga — Dursun Zaman",
-  "ok": true
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/27/50/c8/2750c829-0e06-1652-3853-671109de5f90/884977157642.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/60/cc/3a/60cc3ad9-99c0-33da-9905-56b264a8946d/mzaf_13150370832646420810.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/d%C3%BCnyan%C4%B1n-sonuna-do%C4%9Fmu%C5%9Fum/341307854?i=341307887&uo=4",
+  "matched": "maNga — Dünyanın Sonuna Doğmuşum",
+  "ok": true,
+  "explicit": false
  },
- "barismanco": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/96/b5/6f/96b56f34-4bb9-3aa5-add2-5a2504e74562/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/42/1a/9d421ada-402a-8a55-cfaf-d80cab5758db/mzaf_2219306841369120275.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/d%C3%B6nence/590644563?i=590644598&uo=4",
-  "matched": "Barış Manço — Dönence",
-  "ok": true
- },
- "cemkaraca": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/85/20/ae/8520ae1f-63fc-ab56-6467-67e5a381bd27/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/39/8a/d3/398ad3a6-2d65-7c08-94fe-04004c509e70/mzaf_12582990614670416404.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/tamirci-%C3%A7%C4%B1ra%C4%9F%C4%B1/655395759?i=655396036&uo=4",
-  "matched": "Cem Karaca — Tamirci Çırağı",
-  "ok": true
+ "morveotesi": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/96/e5/e796e52e-030e-fd01-096a-0264fcaa3f9a/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/da/d3/33dad302-c771-3459-d42e-9b3f688a0fec/mzaf_14484681529289379423.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bir-derdim-var/860519725?i=860519783&uo=4",
+  "matched": "mor ve ötesi — Bir Derdim Var",
+  "ok": true,
+  "explicit": false
  },
  "teoman": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b2/0e/2d/b20e2d8f-6953-60da-9322-1f29f2a5806b/cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/c0/da/eac0da7a-a9ed-3ae3-cec4-cbe2be468940/mzaf_17500631837165047671.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/kupa-k%C4%B1z%C4%B1-ve-sinek-valesi/587153482?i=587153509&uo=4",
   "matched": "Teoman — Kupa Kızı Ve Sinek Valesi",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
- "queen": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/ca/05/b0ca05aa-29c9-4e01-5a16-f6fa06bce05c/602527594347.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/62/99/22629918-bc73-ac75-4751-7bc3bb2bf322/mzaf_3646528785331925443.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/bohemian-rhapsody/6781080300?i=6781080302&uo=4",
-  "matched": "Queen — Bohemian Rhapsody",
-  "ok": true
+ "barismanco": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bd/48/f4/bd48f448-82a3-818b-9575-f974e30f9e00/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/d1/b4/d8d1b4e4-674d-06df-3576-1952b2c0db84/mzaf_5419572448409236325.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sar%C4%B1-%C3%A7izmeli-mehmet-a%C4%9Fa/585078838?i=585078844&uo=4",
+  "matched": "Barış Manço — Sarı Çizmeli Mehmet Ağa",
+  "ok": true,
+  "explicit": false
  },
- "arcticmonkeys": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/9c/b5/699cb5d6-115c-ff73-9d26-e57ea4350d72/887828031795.png/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/cb/ba/71cbbaa1-016b-0e73-dfc2-9f4ede9ddfc0/mzaf_16266777024198047150.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/do-i-wanna-know/663097964?i=663097965&uo=4",
-  "matched": "Arctic Monkeys — Do I Wanna Know?",
-  "ok": true
+ "cemkaraca": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/85/20/ae/8520ae1f-63fc-ab56-6467-67e5a381bd27/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/39/8a/d3/398ad3a6-2d65-7c08-94fe-04004c509e70/mzaf_12582990614670416404.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/tamirci-%C3%A7%C4%B1ra%C4%9F%C4%B1/655395759?i=655396036&uo=4",
+  "matched": "Cem Karaca — Tamirci Çırağı",
+  "ok": true,
+  "explicit": false
  },
- "nirvana": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/95/fd/b9/95fdb9b2-6d2b-92a6-97f2-51c1a6d77f1a/00602527874609.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/49/4e/65494e02-b6d3-26d8-6b0c-9bd98dcf4d5d/mzaf_7665413316386155700.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/smells-like-teen-spirit/1440783617?i=1440783625&uo=4",
-  "matched": "Nirvana — Smells Like Teen Spirit",
-  "ok": true
+ "athena": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/c2/1b/64/c21b6411-c94e-319b-5190-e972bb2c9ebb/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/d8/7a/a8d87aa6-82e0-9152-088c-dbc257b038ba/mzaf_18087967634813851352.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/kafama-g%C3%B6re/938230792?i=938230796&uo=4",
+  "matched": "Athena — Kafama Göre",
+  "ok": true,
+  "explicit": false
  },
- "coldplay": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c8/0a/6d/c80a6df9-e55a-fb83-0311-f4776984ac67/mzm.lasidxkv.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/ea/e5/88eae5a0-e6b7-f7bf-c764-3264fa64041f/mzaf_7367784822013036863.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/hymn-for-the-weekend/1053933969?i=1053934844&uo=4",
-  "matched": "Coldplay — Hymn for the Weekend",
-  "ok": true
- },
- "metallica": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c6/9b/1d/c69b1ddb-f873-53b4-9fc9-87ca49af2062/21UMGIM48676.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/a1/37/9ba137ed-330d-09e6-7449-e0557dfbe85d/mzaf_14863385354373294620.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/nothing-else-matters/1571968136?i=1571969050&uo=4",
-  "matched": "Metallica — Nothing Else Matters",
-  "ok": true
- },
- "linkinpark": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f0/31/b2/f031b2b2-bcf0-6102-426f-e0b2c7437415/dj.vrgpwamf.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/ad/c0/0cadc05e-846a-b090-c7e9-6017df2e0ab5/mzaf_1775739195432502696.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/in-the-end/528436018?i=528437613&uo=4",
-  "matched": "LINKIN PARK — In the End",
-  "ok": true
+ "model": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/85/9f/9c/859f9c76-8344-0c18-88f5-34fbfc1c5988/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/be/a4/82/bea482ef-abe6-6eee-3712-849f8dad0679/mzaf_11557970548335037874.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/de%C4%9Fmesin-ellerimiz/585071049?i=585071190&uo=4",
+  "matched": "Model — Değmesin Ellerimiz",
+  "ok": true,
+  "explicit": false
  },
  "adamlar": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e3/b0/69/e3b06988-f610-2694-58a6-62f646818a5e/cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/18/32/cc18322d-4925-334b-e2ca-e34025a06bb3/mzaf_3983140229866595684.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/sar%C4%B1l%C4%B1r%C4%B1m-birine/1457567408?i=1457567625&uo=4",
   "matched": "Adamlar — Sarılırım Birine",
-  "ok": true
- },
- "yyk": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/17/72/90/1772902d-b8ea-43b5-de88-af17fd3ff438/886449401871.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7e/a9/7c/7ea97c6d-a27c-75fc-c570-812050206599/mzaf_15676027063759062407.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/sen-vars%C4%B1n-diye/1573462010?i=1573462011&uo=4",
-  "matched": "Yüzyüzeyken Konuşuruz — Sen Varsın Diye",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "dkt": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/52/a2/ac/52a2ac66-719a-51e5-af6a-401f2048c932/197190693102.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/78/c1/5b78c1af-e970-6938-6871-54ed1420ed3b/mzaf_8549596527471799865.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/dilerim-ki/1722943974?i=1722943984&uo=4",
   "matched": "Dolu Kadehi Ters Tut — Dilerim Ki",
-  "ok": true
+  "ok": true,
+  "explicit": false
+ },
+ "yyk": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/17/72/90/1772902d-b8ea-43b5-de88-af17fd3ff438/886449401871.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7e/a9/7c/7ea97c6d-a27c-75fc-c570-812050206599/mzaf_15676027063759062407.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sen-vars%C4%B1n-diye/1573462010?i=1573462011&uo=4",
+  "matched": "Yüzyüzeyken Konuşuruz — Sen Varsın Diye",
+  "ok": true,
+  "explicit": false
+ },
+ "emircan": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8e/52/28/8e5228e2-cfc5-5906-9b0a-d1cd4c62f5e9/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/12/31/c2/1231c2ce-aabb-d3e3-2a0a-4c0ea79bccb0/mzaf_958326919263765280.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ge%C3%A7mi%C5%9F-ge%C3%A7mi%C5%9Fte/6771524214?i=6771524550&uo=4",
+  "matched": "Emir Can İğrek — Geçmiş Geçmişte",
+  "ok": true,
+  "explicit": false
+ },
+ "kalben": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2c/cf/21/2ccf2146-cc41-d802-22cf-439a0f4201fa/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/42/3b/16423bc8-549f-d6b3-9262-7f202c463002/mzaf_6437113716286069904.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yara/1298055466?i=1298057064&uo=4",
+  "matched": "Kalben — Yara",
+  "ok": true,
+  "explicit": false
  },
  "muslum": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/27/74/3f/27743f85-f36e-1ed7-0aa5-f0f3794d3451/8696754018341_Cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/5a/cc/ad5acc5f-cca3-0fb7-4ca4-9653719ca678/mzaf_17840310094288194628.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/seni-yazd%C4%B1m/1819944097?i=1819944341&uo=4",
   "matched": "Müslüm Gürses — Seni Yazdım",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "ferdi": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/60/d2/6460d2fe-5305-8562-7124-7ebda2b5dfa9/1405031932136_Cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/27/16/1b/27161b6c-248c-7e91-6d6f-86c8bc214bf3/mzaf_1521612691924944452.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/sabah%C3%A7%C4%B1-kahvesi/1822994732?i=1822995052&uo=4",
   "matched": "Ferdi Tayfur — Sabahçı Kahvesi",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "orhan": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/fc/74/05/fc7405be-bbb8-f243-791b-e78053882706/887845486400.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c5/6c/79/c56c79d2-e473-baa0-8662-be86634423e0/mzaf_7630763028020836271.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/kaderimin-oyunu/597187184?i=597188374&uo=4",
   "matched": "Orhan Gencebay — Kaderimin Oyunu",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "neset": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/0e/3d/c1/0e3dc181-de41-528c-9bae-96536e5d5407/cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/c5/31/12c53125-a078-a5dd-711c-c7d8cdc3946f/mzaf_18011607570794144249.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/yolcu/1630379630?i=1630380092&uo=4",
   "matched": "Neşet Ertaş — Yolcu",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "selda": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f4/f3/cf/f4f3cf07-2a80-03d4-b601-85efc5ac9a79/0.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/24/53/1324530a-44e7-147e-9cb4-be664818048f/mzaf_10513190457249843816.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/s%C3%BCrg%C3%BCn/1567072412?i=1567072540&uo=4",
   "matched": "Selda Bağcan — Sürgün",
-  "ok": true
- },
- "daftpunk": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/1e/c2/dc1ec21b-96a0-470c-ee89-2b09346fa847/mzaf_7827098614541126525.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/instant-crush/617154241?i=617154362&uo=4",
-  "matched": "Daft Punk & Julian Casablancas — Instant Crush",
-  "ok": true
- },
- "avicii": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/18/5b/1e/185b1ef5-5d97-19d8-aebf-8e29e41874ef/13UAAIM59255.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/1e/60/681e601f-e1f2-4ebb-37de-adf00bdf57b6/mzaf_8266263075137964740.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/wake-me-up/1440872730?i=1440872929&uo=4",
-  "matched": "Avicii — Wake Me Up",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "mahmutorhan": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/2d/c3/eb2dc374-c431-9cf3-cd48-bcb2279f406c/8721215730576.png/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/2f/85/672f857d-b728-dbcb-8645-f486a8157a56/mzaf_16974274865122044608.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/%C5%9Fa%C8%99k%C4%B1n/1823208785?i=1823208786&uo=4",
   "matched": "Ilkay Sencan & Mahmut Orhan — Şașkın",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
- "norah": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/a0/a0/8d/a0a08df2-390b-ad05-0d32-6673bcf7a2a9/13UABIM02784.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/40/1b/ec401b94-f065-e718-5594-ba454534e9fb/mzaf_5073922107001451440.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/dont-know-why/1624173298?i=1624173757&uo=4",
-  "matched": "Norah Jones — Don't Know Why",
-  "ok": true
+ "weeknd": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/db/28/e7/db28e7c3-f53a-76c8-eaa4-d92a22e4f160/23UMGIM72115.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/2f/1f/9e2f1f11-20a8-767a-0e33-9029028a7024/mzaf_1603981766065362477.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/one-of-the-girls/1693891133?i=1693891139&uo=4",
+  "matched": "The Weeknd, JENNIE & Lily Rose Depp — One Of The Girls",
+  "ok": true,
+  "explicit": false
  },
- "amy": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/cf/3f/09/cf3f0994-980d-d8ed-088d-ae89af256b73/15UMGIM24224.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/d7/bf/e2d7bffb-affd-eae0-dcb8-a47ba2bba259/mzaf_4498279717793174345.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/back-to-black/1440856219?i=1440856228&uo=4",
-  "matched": "Amy Winehouse — Back to Black",
-  "ok": true
+ "dualipa": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ed/e8/1c/ede81c4b-593d-913a-cfe4-3b12496f67e5/5021732254870.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/ab/1c/2eab1c09-f4dd-0dc5-233d-703ee7414921/mzaf_9466644253478289893.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/training-season/1734980417?i=1734980428&uo=4",
+  "matched": "Dua Lipa — Training Season",
+  "ok": true,
+  "explicit": false
  },
- "badbunny": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/90/5e/7e/905e7ed5-a8fa-a8f3-cd06-0028fdf3afaa/199066342442.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/97/55/2e97555a-1ed3-9e07-de57-07e1213186c9/mzaf_7594924455925081680.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/nuevayol/1787022393?i=1787022572&uo=4",
-  "matched": "Bad Bunny — NUEVAYoL",
-  "ok": true
+ "billie": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/9f/69/929f69f1-9977-3a44-d674-11f70c852d1b/24UMGIM36186.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/c3/e8/dec3e884-7237-9622-718a-12c5f48c5ca2/mzaf_3134455671785145822.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/wildflower/1739659134?i=1739659144&uo=4",
+  "matched": "Billie Eilish — WILDFLOWER",
+  "ok": true,
+  "explicit": false
  },
- "shakira": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0d/b5/8a/0db58a8b-7b17-dd53-3464-116a415d0f49/196872648836.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/c7/61/acc7619f-c1e3-e0a5-df9b-0329a35af062/mzaf_13106936727189536738.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/hips-dont-lie-feat-wyclef-jean/1817217057?i=1817217063&uo=4",
-  "matched": "Shakira — Hips Don't Lie (feat. Wyclef Jean)",
-  "ok": true
+ "edsheeran": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/15/e6/e8/15e6e8a4-4190-6a8b-86c3-ab4a51b88288/190295851286.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/c7/4f/44c74f0d-72dc-6143-d4d0-ba14d661ca0d/mzaf_9566898362556366703.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/shape-of-you/1193701079?i=1193701392&uo=4",
+  "matched": "Ed Sheeran — Shape of You",
+  "ok": true,
+  "explicit": false
+ },
+ "coldplay": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c8/0a/6d/c80a6df9-e55a-fb83-0311-f4776984ac67/mzm.lasidxkv.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/ea/e5/88eae5a0-e6b7-f7bf-c764-3264fa64041f/mzaf_7367784822013036863.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/hymn-for-the-weekend/1053933969?i=1053934844&uo=4",
+  "matched": "Coldplay — Hymn for the Weekend",
+  "ok": true,
+  "explicit": false
+ },
+ "queen": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/ca/05/b0ca05aa-29c9-4e01-5a16-f6fa06bce05c/602527594347.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/62/99/22629918-bc73-ac75-4751-7bc3bb2bf322/mzaf_3646528785331925443.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bohemian-rhapsody/6781080300?i=6781080302&uo=4",
+  "matched": "Queen — Bohemian Rhapsody",
+  "ok": true,
+  "explicit": false
+ },
+ "arcticmonkeys": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/9c/b5/699cb5d6-115c-ff73-9d26-e57ea4350d72/887828031795.png/600x600bb.jpg",
+  "url": "https://music.apple.com/tr/album/do-i-wanna-know/663097964?i=663097965&uo=4",
+  "matched": "Arctic Monkeys — Do I Wanna Know?",
+  "ok": true,
+  "explicit": false
+ },
+ "eminem": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/08/23/fc/0823fcd9-cb44-695b-32bf-b3bf51d9f800/00606949351229.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/13/5a/61/135a6154-8ca2-0523-1fa2-f4ac0ea9e1e7/mzaf_13242749689945681184.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/lose-yourself/1440903339?i=1440903439&uo=4",
+  "matched": "Eminem — Lose Yourself",
+  "ok": true,
+  "explicit": false
+ },
+ "linkinpark": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f0/31/b2/f031b2b2-bcf0-6102-426f-e0b2c7437415/dj.vrgpwamf.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/ad/c0/0cadc05e-846a-b090-c7e9-6017df2e0ab5/mzaf_1775739195432502696.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/in-the-end/528436018?i=528437613&uo=4",
+  "matched": "LINKIN PARK — In the End",
+  "ok": true,
+  "explicit": false
+ },
+ "daftpunk": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dc/1e/c2/dc1ec21b-96a0-470c-ee89-2b09346fa847/mzaf_7827098614541126525.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/instant-crush/617154241?i=617154362&uo=4",
+  "matched": "Daft Punk & Julian Casablancas — Instant Crush",
+  "ok": true,
+  "explicit": false
  },
  "s-simarik": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/f1/95/04/f1950424-2ae5-55ff-580d-d52e8300ec1b/dj.iedkotfi.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/e5/be/9de5beb5-088d-7351-4937-088b44b53bc0/mzaf_9876759312100643997.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/%C5%9F%C4%B1mar%C4%B1k/499332675?i=499332705&uo=4",
   "matched": "Tarkan — Şımarık",
-  "ok": true
+  "ok": true,
+  "explicit": false
+ },
+ "s-kuzukuzu": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/35/8d/22/358d22cf-8b9c-1e7d-996d-85aad739a255/dj.nixigvoo.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/26/66/a42666ad-e41b-97fe-31fa-44d2e2ce7b0a/mzaf_6737222124035794780.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/kuzu-kuzu/499333901?i=499334149&uo=4",
+  "matched": "Tarkan — Kuzu Kuzu",
+  "ok": true,
+  "explicit": false
+ },
+ "s-firuze": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f4/b6/63/f4b6633a-2d10-f639-6ffb-bc4f1e996a66/25UMGIM92906.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/08/49/380849ff-42f0-2cd1-b496-f1c3b7d33048/mzaf_5364200104593052367.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/firuze/1834674042?i=1834674045&uo=4",
+  "matched": "Sezen Aksu — Firuze",
+  "ok": true,
+  "explicit": false
  },
  "s-gidiyorum": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/a8/7e/bea87e31-5676-353c-aceb-2b908b715e10/25UMGIM92898.rgb.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/be/e8/cebee8d7-ba7a-328c-f744-ca39ebeeb3fc/mzaf_4538537091340646083.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/gidiyorum/1834673129?i=1834673284&uo=4",
   "matched": "Sezen Aksu — Gidiyorum",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "s-antidepresan": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/cd/6a/fb/cd6afb23-3442-e7ab-3b39-46f458bcad40/196922249655_Cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c2/13/ea/c213ea0a-a5c8-aa52-11e6-e1849d42c2d2/mzaf_4628113402509577688.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/antidepresan/1651938426?i=1651938428&uo=4",
   "matched": "Mert Demir & Mabel Matiz — Antidepresan",
-  "ok": true
+  "ok": true,
+  "explicit": false
+ },
+ "s-oylekolaysa": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fb/f9/a8/fbf9a85a-6a1f-03f3-a324-1404f66c8e32/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/f6/c0/e2f6c0f0-b1b7-4d98-bd7a-c2e683b948db/mzaf_13866249127393957024.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/%C3%B6yle-kolaysa/1843163269?i=1843163280&uo=4",
+  "matched": "Mabel Matiz — Öyle Kolaysa",
+  "ok": true,
+  "explicit": false
  },
  "s-dumtektek": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bf/7b/5f/bf7b5f27-3a4e-0b2f-6c0d-98d69250fd2b/cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d3/6f/56/d36f560c-dcb9-9cf7-ea53-3818b736aaef/mzaf_17464172405493633428.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/d%C3%BCm-tek-tek/661236264?i=661236619&uo=4",
   "matched": "Hadise — Düm Tek Tek",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
- "s-cokcok": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/03/7d/9e/037d9e69-453d-1558-9e69-f915848d5bb4/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4f/d4/88/4fd48871-2cbb-4c17-9f59-8c4f61d2aa99/mzaf_14920833023215517321.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/%C3%A7ok-%C3%A7ok/1248877172?i=1248877251&uo=4",
-  "matched": "EDIS — Çok Çok",
-  "ok": true
+ "s-yanki": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/39/c8/2d/39c82d12-4ac5-169c-2b60-ed85a7ee9268/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f1/02/2f/f1022f0a-f64a-927c-3181-fb3067f3d1ef/mzaf_12634649886058370865.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yank%C4%B1/1078972970?i=1078972975&uo=4",
+  "matched": "Simge — Yankı",
+  "ok": true,
+  "explicit": false
  },
- "s-levitating": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/25/cd/d4/25cdd423-4a23-1913-04ed-921a58cccb7d/190295000639.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/94/9b/62949b03-9781-6390-b92b-cc0b1028d4aa/mzaf_12215438708882988206.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/levitating/1552269067?i=1552269073&uo=4",
-  "matched": "Dua Lipa — Levitating",
-  "ok": true
+ "s-uslanmiyor": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/5f/74/b7/5f74b7e6-7b95-1017-cbe9-4604086c5e9a/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/85/e1/2285e18e-e3c8-324c-f950-6867918aa2a6/mzaf_13584145475524644128.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/uslanm%C4%B1yor-bu/1492477255?i=1492477466&uo=4",
+  "matched": "Zeynep Bastık — Uslanmıyor Bu",
+  "ok": true,
+  "explicit": false
  },
- "s-shakeitoff": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/8e/35/6c/8e356cc2-0be4-b83b-d29e-b578623df2ac/23UM1IM34052.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/63/4a/fa634ad2-7da9-52f7-93d2-5c9cab3df710/mzaf_2910957013016109748.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/shake-it-off-taylors-version/1713845538?i=1713845786&uo=4",
-  "matched": "Taylor Swift — Shake It Off (Taylor's Version)",
-  "ok": true
+ "s-cakkidi": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/55/9f/1d/559f1d5e-9fe9-eb81-9edf-9cc95d635c13/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f9/39/91/f93991c0-1aae-68ff-3926-7d45f471881e/mzaf_10487822405561154420.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/%C3%A7akk%C4%B1d%C4%B1/1594074713?i=1594074717&uo=4",
+  "matched": "Kenan Doğulu — Çakkıdı",
+  "ok": true,
+  "explicit": false
  },
- "s-asitwas": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2a/19/fb/2a19fb85-2f70-9e44-f2a9-82abe679b88e/886449990061.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/10/16/67101606-3869-ca44-6c03-e13d6322cb51/mzaf_1135399237022217274.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/as-it-was/1615584999?i=1615585008&uo=4",
-  "matched": "Harry Styles — As It Was",
-  "ok": true
+ "s-ayabenzer": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/91/ef/37/91ef3718-d087-cfd8-5149-1df177b3ea33/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/3d/26/433d26ce-0cc4-3f2d-1bb1-3e6a992d0822/mzaf_3135726489182621265.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/aya-benzer-mustafa-sandal-sayg%C4%B1-1/6784326719?i=6784326726&uo=4",
+  "matched": "Ece Seçkin & Mustafa Sandal — Aya Benzer (Mustafa Sandal Saygı 1)",
+  "ok": true,
+  "explicit": false
  },
- "s-perfect": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/2d/1c/4f/2d1c4fd7-018c-0529-693b-c67fea53b698/190295851286.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/bf/41/9ebf4149-44e5-09d0-85f4-cd54784c26f3/mzaf_2777415777264952516.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/perfect/1193700601?i=1193700769&uo=4",
-  "matched": "Ed Sheeran — Perfect",
-  "ok": true
+ "s-everyway": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/be/6f/29/be6f29a5-084e-5c77-9fdf-3fac760800e2/886970894920.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/01/db/4701db8f-51b0-3d59-a30b-0756137e7edc/mzaf_12791599883467839771.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/everyway-that-i-can-special-bubbling-mix/803591002?i=803591109&uo=4",
+  "matched": "Sertab Erener — Everyway That I Can (Special Bubbling Mix)",
+  "ok": true,
+  "explicit": false
  },
- "s-blinding": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/03/e1/67/03e167d6-ee05-eb32-55e9-c5040f55a8bf/20UMGIM21166.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/44/0d/1d440dbc-9832-08e6-080d-aa1e1bacf40c/mzaf_3600642016947675074.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/blinding-lights/1505683705?i=1505683988&uo=4",
-  "matched": "The Weeknd — Blinding Lights",
-  "ok": true
+ "s-bambaska": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/be/84/10be84bf-3dc6-bc36-8e64-c8f626e3847a/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/1b/1d/871b1d99-652a-23cd-1367-9b7bb37f7dc8/mzaf_13239997029961891131.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bamba%C5%9Fka-biri/613669425?i=613669625&uo=4",
+  "matched": "Ajda Pekkan — Bambaşka Biri",
+  "ok": true,
+  "explicit": false
  },
- "s-killbill": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/62/93/13/6293132e-20ff-67ab-3d1f-96bb6797a6ba/196589564955.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b7/53/eb/b753ebcf-0425-c27e-f008-69ad8708fd1a/mzaf_10828589607655945282.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/kill-bill/1658650093?i=1658650488&uo=4",
-  "matched": "SZA — Kill Bill",
-  "ok": true
+ "s-yanbenimle": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music18/v4/bb/b9/49/bbb94913-915f-c926-b2f6-8168da7d7c03/886445869613.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/49/8b/6d498b82-0e8c-a5ac-0fcd-19d55bc0e310/mzaf_1192416403189049910.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yan-benimle/1104210823?i=1104210839&uo=4",
+  "matched": "Sıla — Yan Benimle",
+  "ok": true,
+  "explicit": false
  },
- "s-thinkin": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/04/f8/63/04f863fc-2852-604f-c910-a97ac069506b/12UMGIM40339.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7e/a3/11/7ea311f5-790a-84ec-3cae-940f89599e62/mzaf_14067239133136508975.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/thinkin-bout-you/1440765580?i=1440766128&uo=4",
-  "matched": "Frank Ocean — Thinkin Bout You",
-  "ok": true
+ "s-aceleetme": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/2c/b3/e6/2cb3e6b7-6d0f-a551-5254-4152fb25bcc6/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/03/49/6a034968-da90-ea14-719b-3c8504a9a9f6/mzaf_6508165231245250934.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/acele-etme/885887723?i=885887852&uo=4",
+  "matched": "Hande Yener — Acele Etme",
+  "ok": true,
+  "explicit": false
+ },
+ "s-caninbeni": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/db/a6/7a/dba67ae6-ae6b-8e97-271a-204e0de3d026/198704106361.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/9b/6a/679b6a7e-970f-2b32-c78b-628352ebdb89/mzaf_974909913864467896.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/can%C4%B1n-beni-%C3%A7ekti/1811596370?i=1811596373&uo=4",
+  "matched": "Melike Şahin — Canın Beni Çekti",
+  "ok": true,
+  "explicit": false
  },
  "s-geceler": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/96/86/82/9686822d-217d-001a-3dac-51cecf19ff4a/8721056278268.png/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/d7/be/dcd7be61-0a55-9235-6083-1800a07e9d81/mzaf_8249695980127918596.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/ezhel-x-motive-geceler-x-romantik/1766712193?i=1766712194&uo=4",
   "matched": "rash & canyiz — Ezhel x Motive - Geceler X Romantik",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
- "s-galiba": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1d/53/d4/1d53d460-5f04-f3a6-02c9-40ca6e4d3c2d/889176627071.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/84/a4/f784a41d-cace-aba8-92d0-dfd5edd5c10b/mzaf_729276873745377563.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/galiba-rap-versiyon/969243708?i=969243713&uo=4",
-  "matched": "Sagopa Kajmer — Galiba (Rap Versiyon)",
-  "ok": true
+ "s-felaket": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/26/33/aa2633a9-ac0b-435e-369e-8524517cedc5/193483410593.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/28/88/54/288854d9-6701-d068-63ed-9f8a2d1a1bea/mzaf_2470713972463492704.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/felaket/1450234047?i=1450234048&uo=4",
+  "matched": "Ezhel — Felaket",
+  "ok": true,
+  "explicit": false
  },
- "s-loseyourself": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/60/6d/47/606d47e4-fc4e-eee7-eebf-b1db921b1b9d/22UMGIM82604.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/71/06/677106d0-6405-b2a9-1428-a891a04ca6c5/mzaf_10546769302334222049.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/lose-yourself-instrumental/1649858043?i=1649859279&uo=4",
-  "matched": "Eminem — Lose Yourself (Instrumental)",
-  "ok": true
+ "s-kirginim": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a6/9b/d0/a69bd0ba-76af-bedd-9857-a6e2cb3087e0/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/0a/af/f80aaf5f-9c6a-7646-53d4-7f7040a3d147/mzaf_2057949102116602323.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/k%C4%B1rg%C4%B1n%C4%B1m/6773420726?i=6773421046&uo=4",
+  "matched": "BLOK3 — Kırgınım",
+  "ok": true,
+  "explicit": false
  },
- "s-humble": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/94/28/36/94283609-93bb-db1c-e997-44e82c157e90/00602567261216.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2d/f5/c7/2df5c74f-bda4-a0e1-82f6-c2960a76edd9/mzaf_1647179774139046115.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/humble/1440907513?i=1440907873&uo=4",
-  "matched": "Kendrick Lamar — HUMBLE.",
-  "ok": true
+ "s-kusurabakma": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/22/68/34/2268349d-ab8d-2ec8-3932-b4e915d1bcb1/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/d7/b9/d7d7b92d-4059-d4d1-d7a1-09982a7f8915/mzaf_5098768035202706834.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/kusura-bakma/1855504623?i=1855504629&uo=4",
+  "matched": "BLOK3 — KUSURA BAKMA",
+  "ok": true,
+  "explicit": false
  },
- "s-sickomode": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/30/66/90/306690d4-2a29-402e-e406-6b319ce7731a/886447227169.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/01/e4/9c01e4d1-08eb-2988-717b-89216a6491f9/mzaf_1401007185924005358.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/yosemite/1421241217?i=1421243212&uo=4",
-  "matched": "Travis Scott — YOSEMITE",
-  "ok": false
+ "s-cokagladim": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a3/9b/83/a39b8361-dcd8-c988-a65b-fffba94137bd/760666708381.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/a8/9a/79a89a31-14d9-53a4-c963-00a68ce8fd2e/mzaf_16748309198048144978.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/c-ok-ag-ladim/1888529850?i=1888529852&uo=4",
+  "matched": "ERAY067 & MANSUR — ÇOK AĞLADIM",
+  "ok": true,
+  "explicit": false
+ },
+ "s-taktaktak": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/25/d1/51/25d15126-a8d0-498d-89e6-e36dfd6307ba/5021732871732.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/ae/0c/b9ae0c01-1ea7-fe13-e291-fccce93b1380/mzaf_1418799564691261739.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/tak-tak-tak/1826628079?i=1826628083&uo=4",
+  "matched": "Lvbel C5 — TAK TAK TAK",
+  "ok": true,
+  "explicit": false
+ },
+ "s-paparazzi": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/b1/aa/43b1aafe-ed3a-b44f-c627-c8d6eaec70cc/0.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/ca/ac/e4caace0-ed64-a7e1-e54e-7c7a05ca31ab/mzaf_1149255860475076195.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/paparazzi/6772954003?i=6772954005&uo=4",
+  "matched": "UZI — PAPARAZZI",
+  "ok": true,
+  "explicit": false
+ },
+ "s-yuceask": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/e9/6c/0b/e96c0b45-fe35-c53d-ff8f-9ba34bf6b73e/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ab/2d/7d/ab2d7d96-5e1b-b641-cd59-c2996c7fb329/mzaf_2781298804473860801.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/y%C3%BCce-a%C5%9Fk/1508412166?i=1508412253&uo=4",
+  "matched": "Motive — Yüce Aşk",
+  "ok": true,
+  "explicit": false
+ },
+ "s-batikgemi": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/8d/5a/cb/8d5acba9-77bc-f83e-d310-636c549ca4f6/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/ad/e9/52ade940-66ae-921f-fe58-841cdfb68bab/mzaf_76049400034667386.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bat%C4%B1k-gemi/1722517086?i=1722517087&uo=4",
+  "matched": "Semicenk — Batık Gemi",
+  "ok": true,
+  "explicit": false
+ },
+ "s-cikmaz": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/49/bf/7c/49bf7c3f-ba04-f425-2766-a0d310fb7182/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/e3/e5/66e3e5a3-4eaa-47fb-fc57-d50dd9d20357/mzaf_1239386386333477281.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/%C3%A7%C4%B1kmaz-bir-sokakta/1845905394?i=1845905638&uo=4",
+  "matched": "Semicenk — Çıkmaz Bir Sokakta",
+  "ok": true,
+  "explicit": false
  },
  "s-buaksam": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f4/23/0a/f4230a8e-c2ec-17ac-c3a3-bd089e910503/18UMGIM39777.rgb.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/18/3d/36183d81-cf90-a4ca-f401-9ae63e8b0081/mzaf_1845307351425029825.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/bu-ak%C5%9Fam/1411730714?i=1411730722&uo=4",
   "matched": "Duman — Bu Akşam",
-  "ok": true
+  "ok": true,
+  "explicit": false
+ },
+ "s-sendendaha": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e3/6a/03/e36a0347-7191-da04-7d53-32569e5904fd/884977122039.jpg/600x600bb.jpg",
+  "url": "https://music.apple.com/tr/album/senden-daha-g%C3%BCzel/400312651?i=400312675&uo=4",
+  "matched": "Duman — Senden Daha Güzel",
+  "ok": true,
+  "explicit": false
  },
  "s-birkadin": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/af/d3/07/afd3070c-b2a3-38af-7e3b-cc368e34c3d5/828768938621.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/d5/4b/91d54b92-a586-9025-9072-918c2af27782/mzaf_10049762099839162059.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/bir-kad%C4%B1n-%C3%A7izeceksin/258513393?i=258513610&uo=4",
   "matched": "maNga — Bir Kadın Çizeceksin",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
- "s-gulpembe": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/96/b5/6f/96b56f34-4bb9-3aa5-add2-5a2504e74562/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/aa/9f/a6aa9f56-e4a9-3d44-3721-261f08f84746/mzaf_12380959067272603691.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/g%C3%BClpembe/590644563?i=590644607&uo=4",
-  "matched": "Barış Manço — Gülpembe",
-  "ok": true
- },
- "s-resimdeki": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/96/75/5f/96755f31-ca69-8c0b-72a8-1f0fa16a6bc6/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2f/bb/19/2fbb1926-844d-7ac8-610c-208cf7c040f0/mzaf_8826413638257480080.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/resimdeki-g%C3%B6zya%C5%9Flar%C4%B1/1160814615?i=1160815513&uo=4",
-  "matched": "Cem Karaca — Resimdeki Gözyaşları",
-  "ok": true
+ "s-birderdim": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/96/e5/e796e52e-030e-fd01-096a-0264fcaa3f9a/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/da/d3/33dad302-c771-3459-d42e-9b3f688a0fec/mzaf_14484681529289379423.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bir-derdim-var/860519725?i=860519783&uo=4",
+  "matched": "mor ve ötesi — Bir Derdim Var",
+  "ok": true,
+  "explicit": false
  },
  "s-istanbulda": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/9d/b7/f7/9db7f706-9c6f-5061-d785-052ca2dca606/cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/ef/21/66ef2168-648a-bad1-9bee-1246c8c4200d/mzaf_3470902384886942774.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/i-stanbulda-sonbahar/1327335382?i=1327335703&uo=4",
   "matched": "Teoman — İstanbul'da Sonbahar",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
- "s-bohemian": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/2e/97/622e97c4-d620-2ae1-2a47-a32e16a01492/602567988847.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/10/de/4410de9b-4b10-c763-baf8-c4911c032248/mzaf_3700911105004619705.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/bohemian-rhapsody/6781027361?i=6781027645&uo=4",
-  "matched": "Queen — Bohemian Rhapsody",
-  "ok": true
+ "s-gulpembe": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/96/b5/6f/96b56f34-4bb9-3aa5-add2-5a2504e74562/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/aa/9f/a6aa9f56-e4a9-3d44-3721-261f08f84746/mzaf_12380959067272603691.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/g%C3%BClpembe/590644563?i=590644607&uo=4",
+  "matched": "Barış Manço — Gülpembe",
+  "ok": true,
+  "explicit": false
  },
- "s-doiwanna": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/9c/b5/699cb5d6-115c-ff73-9d26-e57ea4350d72/887828031795.png/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/cb/ba/71cbbaa1-016b-0e73-dfc2-9f4ede9ddfc0/mzaf_16266777024198047150.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/do-i-wanna-know/663097964?i=663097965&uo=4",
-  "matched": "Arctic Monkeys — Do I Wanna Know?",
-  "ok": true
+ "s-resimdeki": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/96/75/5f/96755f31-ca69-8c0b-72a8-1f0fa16a6bc6/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2f/bb/19/2fbb1926-844d-7ac8-610c-208cf7c040f0/mzaf_8826413638257480080.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/resimdeki-g%C3%B6zya%C5%9Flar%C4%B1/1160814615?i=1160815513&uo=4",
+  "matched": "Cem Karaca — Resimdeki Gözyaşları",
+  "ok": true,
+  "explicit": false
  },
- "s-teenspirit": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/03/d2/3203d294-c0a0-a016-ddcb-508a093aa0b0/11UMGIM26899.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f3/44/8e/f3448ec9-0637-5596-0591-64967a1b91e0/mzaf_48309923359714877.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/smells-like-teen-spirit/1586895441?i=1586895442&uo=4",
-  "matched": "Nirvana — Smells Like Teen Spirit",
-  "ok": true
+ "s-arsizgonul": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/12/ca/75/12ca75ac-93a4-3cbd-42e5-f2adb700b875/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/03/bd/7603bd90-bb18-fb8a-cd82-d1bd13079923/mzaf_10414804115673469639.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ars%C4%B1z-g%C3%B6n%C3%BCl/659574751?i=659575262&uo=4",
+  "matched": "Athena — Arsız Gönül",
+  "ok": true,
+  "explicit": false
  },
- "s-yellow": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/93/8c/f5938c49-964c-31d1-4b33-78b634f71fb7/190295978075.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/f3/1a/66f31a76-a6ed-cb4c-f353-23310a7ae9a8/mzaf_10593596652344378873.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/yellow/1122782080?i=1122782283&uo=4",
-  "matched": "Coldplay — Yellow",
-  "ok": true
+ "s-degmesin": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/85/9f/9c/859f9c76-8344-0c18-88f5-34fbfc1c5988/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/02/ec/aa02ec76-da2b-b885-a19d-30f313b2d440/mzaf_5207410328835214926.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/de%C4%9Fmesin-ellerimiz-akustik/585071049?i=585071203&uo=4",
+  "matched": "Model — Değmesin Ellerimiz (Akustik)",
+  "ok": true,
+  "explicit": false
  },
- "s-nothingelse": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d4/d2/e1/d4d2e187-0d4b-a32c-b7e8-913af8afba2b/21UMGIM48676.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/54/fa/db/54fadbee-8974-62b6-4c75-4616174011c1/mzaf_14998279393651999262.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/nothing-else-matters/1571983938?i=1571984673&uo=4",
-  "matched": "Metallica — Nothing Else Matters",
-  "ok": true
+ "s-sarilirim": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e3/b0/69/e3b06988-f610-2694-58a6-62f646818a5e/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/18/32/cc18322d-4925-334b-e2ca-e34025a06bb3/mzaf_3983140229866595684.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sar%C4%B1l%C4%B1r%C4%B1m-birine/1457567408?i=1457567625&uo=4",
+  "matched": "Adamlar — Sarılırım Birine",
+  "ok": true,
+  "explicit": false
  },
- "s-intheend": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f0/31/b2/f031b2b2-bcf0-6102-426f-e0b2c7437415/dj.vrgpwamf.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/ad/c0/0cadc05e-846a-b090-c7e9-6017df2e0ab5/mzaf_1775739195432502696.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/in-the-end/528436018?i=528437613&uo=4",
-  "matched": "LINKIN PARK — In the End",
-  "ok": true
+ "s-gitme": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/42/d7/20/42d72012-6ba7-ba89-8283-f121b4336fb1/885014239895.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/ed/22/13ed22fc-c266-607c-1042-c095540ce4a4/mzaf_4035713118895301756.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/gitme/1874562585?i=1874562774&uo=4",
+  "matched": "Dolu Kadehi Ters Tut & Sedef Sebüktekin — Gitme",
+  "ok": true,
+  "explicit": false
  },
- "s-ruyamda": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music62/v4/cb/f8/3b/cbf83b71-716f-46c8-f181-62512fffc8bf/5057302786809_cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/88/5d/74/885d7413-2260-fcca-100e-7206fd01bc1e/mzaf_8185562915263040179.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/30-ku%C5%9F/1151915467?i=1151915548&uo=4",
-  "matched": "Dursun Ali Erzincanlı — 30 Kuş",
-  "ok": false
+ "s-dinlebeni": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1e/52/d0/1e52d01f-fdd1-1361-bd67-8fd1da34c909/886446961521.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/53/1e/aa531e91-8689-2483-2103-8bf7412cc5fe/mzaf_2433770036690029739.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/dinle-beni-bi/1341731569?i=1341731583&uo=4",
+  "matched": "Yüzyüzeyken Konuşuruz — Dinle Beni Bi'",
+  "ok": true,
+  "explicit": false
+ },
+ "s-nalan": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/83/7f/bb/837fbb54-36bb-c14d-6ed1-16f97c319d14/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3c/ab/09/3cab0939-3033-80da-0808-b45fe023a6ae/mzaf_11367464436198056630.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/nalan/1478724911?i=1478724912&uo=4",
+  "matched": "Emir Can İğrek — Nalan",
+  "ok": true,
+  "explicit": false
+ },
+ "s-sadece": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ec/6d/8a/ec6d8a57-4a0d-5161-153c-40cc186fec54/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/19/79/b5197990-758b-5404-847e-62c7b7c724ba/mzaf_15754888202576637743.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sadece/1078283663?i=1078283676&uo=4",
+  "matched": "Kalben — Sadece",
+  "ok": true,
+  "explicit": false
  },
  "s-paramparca": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/80/8f/04/808f0453-20ab-7e5e-a2d0-69fd6e7813f8/cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/2a/9d/7a2a9d2e-a06f-bcc5-ec00-a8f24f7aec86/mzaf_14809502891298273465.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/parampar%C3%A7a/1442916319?i=1442916485&uo=4",
   "matched": "Müslüm Gürses — Paramparça",
-  "ok": true
+  "ok": true,
+  "explicit": false
+ },
+ "s-banasor": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f2/6e/08/f26e08f2-eef1-62d6-b8e4-c0b17aba7893/1405031937322_Cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/61/11/b8611130-ebb5-d25e-942c-ae11753025ca/mzaf_11252476919289356849.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bana-sor/1822975250?i=1822975268&uo=4",
+  "matched": "Ferdi Tayfur — Bana Sor",
+  "ok": true,
+  "explicit": false
  },
  "s-batsin": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music2/v4/45/46/0b/45460b4a-303d-f18c-276b-4341313d8680/887845418104.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/04/b5/4a/04b54a4a-6633-e489-7376-5de9c064b1bd/mzaf_18337128408134852118.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/bats%C4%B1n-bu-d%C3%BCnya/646989212?i=646989305&uo=4",
   "matched": "Orhan Gencebay — Batsın Bu Dünya",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "s-gonuldagi": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music117/v4/b6/2b/ab/b62bab9b-60ff-c63e-cd7c-7d821324429e/803680889251.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/9f/9b/539f9b91-e3a0-fe34-1187-44f062dc8d59/mzaf_15714707385112237589.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/g%C3%B6n%C3%BCl-da%C4%9F%C4%B1/256949343?i=256949388&uo=4",
   "matched": "Neşet Ertaş — Gönül Dağı",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "s-yazgazeteci": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/62/4a/9a/624a9aa1-00f1-8c67-4950-d8db3f06b463/0.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/17/4f/2d/174f2d49-7137-06fa-ce2d-bf6fb6acb388/mzaf_7097523420556363546.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/yaz-gazeteci-yaz/1592533733?i=1592533735&uo=4",
   "matched": "Selda Bağcan & Ramiz — Yaz Gazeteci Yaz",
-  "ok": true
- },
- "s-getlucky": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1c/da/5a/1cda5a7d-90ad-8643-efb2-7641afb13418/886443973442.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/33/9c/29/339c2970-e296-b109-c11a-878534d40067/mzaf_12572643936196072909.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/get-lucky-feat-pharrell-williams-radio-edit/636967993?i=636968288&uo=4",
-  "matched": "Daft Punk — Get Lucky (feat. Pharrell Williams) [Radio Edit]",
-  "ok": true
- },
- "s-wakemeup": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4d/50/b8/4d50b864-b336-7616-a422-50e18f04022c/25UMGIM53730.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/b9/b0/65b9b0a0-530c-0137-9462-b6672e944b53/mzaf_1369429484595404848.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/wake-me-up/1807714113?i=1807714114&uo=4",
-  "matched": "Avicii — Wake Me Up",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
  "s-feel": {
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/39/74/45/39744589-0cad-5e4a-13f1-889bc5ce3285/0617465693052.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/46/f7/7f/46f77f69-bb7f-7c7b-5d1d-767549d05c3e/mzaf_6073272505815587942.plus.aac.p.m4a",
   "url": "https://music.apple.com/tr/album/feel-feat-sena-sener-radio-edit/1085458652?i=1085458803&uo=4",
   "matched": "Mahmut Orhan — Feel (feat. Sena Sener) [Radio Edit]",
-  "ok": true
+  "ok": true,
+  "explicit": false
  },
- "s-dontknow": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/a0/a0/8d/a0a08df2-390b-ad05-0d32-6673bcf7a2a9/13UABIM02784.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/40/1b/ec401b94-f065-e718-5594-ba454534e9fb/mzaf_5073922107001451440.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/dont-know-why/1624173298?i=1624173757&uo=4",
-  "matched": "Norah Jones — Don't Know Why",
-  "ok": true
+ "s-blinding": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/03/e1/67/03e167d6-ee05-eb32-55e9-c5040f55a8bf/20UMGIM21166.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/44/0d/1d440dbc-9832-08e6-080d-aa1e1bacf40c/mzaf_3600642016947675074.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/blinding-lights/1505683705?i=1505683988&uo=4",
+  "matched": "The Weeknd — Blinding Lights",
+  "ok": true,
+  "explicit": false
  },
- "s-backtoblack": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/cd/6c/11/cd6c11b3-6300-0a29-d211-855847ed2c8c/00602547505040.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/71/0b/1f/710b1fcd-6670-0334-462b-cc69aa1bdaa0/mzaf_11461186367480841655.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/back-to-black-vodafone-live-at-tba/1445278541?i=1445278570&uo=4",
-  "matched": "Amy Winehouse — Back To Black (Vodafone Live At TBA)",
-  "ok": true
+ "s-levitating": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/25/cd/d4/25cdd423-4a23-1913-04ed-921a58cccb7d/190295000639.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/94/9b/62949b03-9781-6390-b92b-cc0b1028d4aa/mzaf_12215438708882988206.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/levitating/1552269067?i=1552269073&uo=4",
+  "matched": "Dua Lipa — Levitating",
+  "ok": true,
+  "explicit": false
  },
- "s-titi": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e7/7d/47/e77d4736-b0d4-e2ee-5f81-fe8407f69eb8/1801.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/84/e8/cc84e804-8814-dff0-e129-49b8a8627b77/mzaf_3107483268773557637.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/tit%C3%AD-me-pregunt%C3%B3/1789238446?i=1789238545&uo=4",
-  "matched": "Rockabye Baby! — Tití Me Preguntó",
-  "ok": true
+ "s-badguy": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1a/37/d1/1a37d1b1-8508-54f2-f541-bf4e437dda76/19UMGIM05028.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/87/1f/c3871f7e-3260-d615-1c66-5fdca2c3a48f/mzaf_10721331211699880949.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bad-guy/1450695723?i=1450695739&uo=4",
+  "matched": "Billie Eilish — bad guy",
+  "ok": true,
+  "explicit": false
  },
- "s-hips": {
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/b8/cf/e3/b8cfe36c-bcd9-79c9-3a86-ce6ebff3f7b0/dj.lwdfjtpz.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/b5/40/e8b5406a-87c4-6338-a07f-1239cf88b20c/mzaf_5223833334474778680.plus.aac.p.m4a",
-  "url": "https://music.apple.com/tr/album/hips-dont-lie-live/482267401?i=482267480&uo=4",
-  "matched": "Shakira — Hips Don't Lie (Live)",
-  "ok": true
+ "s-perfect": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/2d/1c/4f/2d1c4fd7-018c-0529-693b-c67fea53b698/190295851286.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/bf/41/9ebf4149-44e5-09d0-85f4-cd54784c26f3/mzaf_2777415777264952516.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/perfect/1193700601?i=1193700769&uo=4",
+  "matched": "Ed Sheeran — Perfect",
+  "ok": true,
+  "explicit": false
+ },
+ "s-yellow": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f5/93/8c/f5938c49-964c-31d1-4b33-78b634f71fb7/190295978075.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/f3/1a/66f31a76-a6ed-cb4c-f353-23310a7ae9a8/mzaf_10593596652344378873.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yellow/1122782080?i=1122782283&uo=4",
+  "matched": "Coldplay — Yellow",
+  "ok": true,
+  "explicit": false
+ },
+ "s-bohemian": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/2e/97/622e97c4-d620-2ae1-2a47-a32e16a01492/602567988847.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/10/de/4410de9b-4b10-c763-baf8-c4911c032248/mzaf_3700911105004619705.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bohemian-rhapsody/6781027361?i=6781027645&uo=4",
+  "matched": "Queen — Bohemian Rhapsody",
+  "ok": true,
+  "explicit": false
+ },
+ "s-doiwanna": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/69/9c/b5/699cb5d6-115c-ff73-9d26-e57ea4350d72/887828031795.png/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/cb/ba/71cbbaa1-016b-0e73-dfc2-9f4ede9ddfc0/mzaf_16266777024198047150.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/do-i-wanna-know/663097964?i=663097965&uo=4",
+  "matched": "Arctic Monkeys — Do I Wanna Know?",
+  "ok": true,
+  "explicit": false
+ },
+ "s-loseyourself": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/60/6d/47/606d47e4-fc4e-eee7-eebf-b1db921b1b9d/22UMGIM82604.rgb.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/67/71/06/677106d0-6405-b2a9-1428-a891a04ca6c5/mzaf_10546769302334222049.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/lose-yourself-instrumental/1649858043?i=1649859279&uo=4",
+  "matched": "Eminem — Lose Yourself (Instrumental)",
+  "ok": true,
+  "explicit": false
+ },
+ "s-intheend": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/f0/31/b2/f031b2b2-bcf0-6102-426f-e0b2c7437415/dj.vrgpwamf.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/ad/c0/0cadc05e-846a-b090-c7e9-6017df2e0ab5/mzaf_1775739195432502696.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/in-the-end/528436018?i=528437613&uo=4",
+  "matched": "LINKIN PARK — In the End",
+  "ok": true,
+  "explicit": false
+ },
+ "s-getlucky": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1c/da/5a/1cda5a7d-90ad-8643-efb2-7641afb13418/886443973442.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/33/9c/29/339c2970-e296-b109-c11a-878534d40067/mzaf_12572643936196072909.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/get-lucky-feat-pharrell-williams-radio-edit/636967993?i=636968288&uo=4",
+  "matched": "Daft Punk — Get Lucky (feat. Pharrell Williams) [Radio Edit]",
+  "ok": true,
+  "explicit": false
+ },
+ "s-nafile": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e9/cb/b6/e9cbb64a-bac8-af6f-a1f6-cdc37336dccd/789556863849.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/1e/64/901e6423-dcb3-8fe1-c8ac-2ec5d2472fec/mzaf_1075455830162636928.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/nafi-le/1888525933?i=1888525941&uo=4",
+  "matched": "ERAY067 & MANSUR — NAFİLE",
+  "ok": true,
+  "explicit": false
  }
 }

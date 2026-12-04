@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { ARTISTS, SONGS } from "../src/data/catalog.ts";
 
-type Media = { art?: string; preview?: string; url?: string; matched?: string; ok: boolean };
+type Media = { art?: string; preview?: string; url?: string; matched?: string; ok: boolean; explicit?: boolean };
 const OUT = new URL("../src/data/media.json", import.meta.url);
 const media: Record<string, Media> = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const all = process.argv.includes("--all");
@@ -30,14 +30,16 @@ async function search(term: string, entity = "song", limit = 10) {
 const big = (u?: string) => u?.replace(/\/\d+x\d+bb\./, "/600x600bb.");
 
 async function main() {
-  const artistName = Object.fromEntries(ARTISTS.map((x) => [x.id, x.name]));
+  const artistName = Object.fromEntries(ARTISTS.map((x) => [x.id, x.q ?? x.name]));
   let n = 0;
   for (const ar of ARTISTS) {
     if (!all && media[ar.id]?.ok) continue;
-    const res = await search(ar.name, "song", 15);
-    const hit = res.find((r) => norm(r.artistName).includes(norm(ar.name))) ?? res[0];
+    const qn = ar.q ?? ar.name;
+    const res = await search(qn, "song", 25);
+    const mine = res.filter((r) => norm(r.artistName).includes(norm(qn)));
+    const hit = mine.find((r) => r.trackExplicitness !== "explicit") ?? mine[0] ?? res[0];
     media[ar.id] = hit
-      ? { art: big(hit.artworkUrl100), preview: hit.previewUrl, url: hit.trackViewUrl, matched: `${hit.artistName} — ${hit.trackName}`, ok: norm(hit.artistName).includes(norm(ar.name)) }
+      ? { art: big(hit.artworkUrl100), preview: hit.previewUrl, url: hit.trackViewUrl, matched: `${hit.artistName} — ${hit.trackName}`, ok: norm(hit.artistName).includes(norm(qn)), explicit: hit.trackExplicitness === "explicit" }
       : { ok: false };
     console.log(media[ar.id].ok ? "✓" : "✗", ar.name, "→", media[ar.id].matched ?? "bulunamadı");
     writeFileSync(OUT, JSON.stringify(media, null, 1));
@@ -46,17 +48,19 @@ async function main() {
   for (const s of SONGS) {
     if (!all && media[s.id]?.ok) continue;
     const an = artistName[s.artistId] ?? "";
-    const res = await search(`${s.title} ${an}`, "song", 10);
+    const res = await search(`${s.title} ${an}`, "song", 15);
     const want = norm(s.title);
     const hit =
+      res.find((r) => norm(r.trackName) === want && norm(r.artistName).includes(norm(an)) && r.trackExplicitness !== "explicit") ??
+      res.find((r) => norm(r.trackName).startsWith(want) && norm(r.artistName).includes(norm(an)) && r.trackExplicitness !== "explicit") ??
       res.find((r) => norm(r.trackName).startsWith(want) && norm(r.artistName).includes(norm(an))) ??
       res.find((r) => norm(r.trackName).includes(want)) ??
       res[0];
     const ok = !!hit && norm(hit.trackName).includes(want);
     media[s.id] = hit
-      ? { art: big(hit.artworkUrl100), preview: hit.previewUrl, url: hit.trackViewUrl, matched: `${hit.artistName} — ${hit.trackName}`, ok }
+      ? { art: big(hit.artworkUrl100), preview: hit.previewUrl, url: hit.trackViewUrl, matched: `${hit.artistName} — ${hit.trackName}`, ok, explicit: hit.trackExplicitness === "explicit" }
       : { ok: false };
-    console.log(ok ? "✓" : "✗", s.title, "/", an, "→", media[s.id].matched ?? "bulunamadı");
+    console.log(ok ? "✓" : "✗", media[s.id].explicit ? "[E]" : "", s.title, "/", an, "→", media[s.id].matched ?? "bulunamadı");
     writeFileSync(OUT, JSON.stringify(media, null, 1));
     await sleep(3200); n++;
   }

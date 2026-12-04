@@ -120,7 +120,7 @@ function Join({ uid }: { uid: string }) {
           <label htmlFor="name">Adın</label>
           <input id="name" className="input" value={name} maxLength={40} autoComplete="given-name"
             placeholder="Örn. Baha Ç" onChange={(e) => { setName(e.target.value); setErr(""); }} />
-          {err ? <span className="error" role="alert">{err}</span> : <span className="helper">Grup arkadaşların seni bu adla görecek.</span>}
+          {err ? <span className="error" role="alert">{err}</span> : <span className="helper">Eşleştiğin kişi seni bu adla görecek.</span>}
         </div>
         <div className="field">
           <label id="av-l">Simgeni seç</label>

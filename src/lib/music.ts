@@ -9,10 +9,15 @@
 import { ARTISTS, GENRES, SONGS, type Artist, type Genre, type Song } from "../data/catalog";
 import mediaJson from "../data/media.json";
 
-export type Media = { art?: string; preview?: string; url?: string; matched?: string; ok?: boolean };
+export type Media = { art?: string; preview?: string; url?: string; matched?: string; ok?: boolean; explicit?: boolean };
 const RAW_MEDIA = mediaJson as Record<string, Media>;
 // Yalnızca doğrulanmış eşleşmeler kullanılır; yanlış kapak göstermektense hiç göstermemek daha iyi.
-const MEDIA: Record<string, Media> = Object.fromEntries(Object.entries(RAW_MEDIA).filter(([, m]) => m.ok));
+// Küfürlü (explicit) sürümlerin önizlemesi çalınmaz; yalnızca kapak gösterilir.
+const MEDIA: Record<string, Media> = Object.fromEntries(
+  Object.entries(RAW_MEDIA)
+    .filter(([, m]) => m.ok)
+    .map(([k, m]) => [k, m.explicit ? { ...m, preview: undefined } : m]),
+);
 
 export const GENRE_META: Record<Genre, { label: string; plural: string; color: string }> = {
   pop: { label: "Pop", plural: "Popçular", color: "#f472b6" },
