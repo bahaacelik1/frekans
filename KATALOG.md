@@ -1,6 +1,6 @@
 # Frekans Kataloğu
 
-Toplam: **49 sanatçı**, **57 şarkı**.
+Toplam: **50 sanatçı**, **57 şarkı**.
 
 ## Sanatçılar (1. oyun)
 
@@ -18,43 +18,44 @@ Toplam: **49 sanatçı**, **57 şarkı**.
 | 10 | Ajda Pekkan | Pop | Klasik Türk Pop | Orta | Orta | Düşük | 90'lar | Yerli |
 | 11 | Sıla | Pop | Türkçe Pop | Orta | Düşük | Orta | 2010'lar | Yerli |
 | 12 | Hande Yener | Pop | Dance-Pop | Yüksek | Orta | Düşük | 2000'ler | Yerli |
-| 13 | Melike Şahin | Pop | Alternatif Pop | Orta | Orta | Orta | Yeni Nesil | Yerli |
-| 14 | Ezhel | Rap / Hip-Hop | Türkçe Rap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
-| 15 | Blok3 | Rap / Hip-Hop | Melodik Rap | Orta | Düşük | Düşük | Yeni Nesil | Yerli |
-| 16 | Eray067 & Mansur607 | Rap / Hip-Hop | Arabesk Rap | Orta | Düşük | Düşük | Yeni Nesil | Yerli |
-| 17 | Lvbel C5 | Rap / Hip-Hop | Trap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
-| 18 | Uzi | Rap / Hip-Hop | Trap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
-| 19 | Motive | Rap / Hip-Hop | Türkçe Rap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
-| 20 | Semicenk | Arabesk / Fantezi | Arabesk Rap | Orta | Düşük | Orta | Yeni Nesil | Yerli |
-| 21 | Duman | Rock | Türkçe Rock | Yüksek | Orta | Düşük | 2000'ler | Yerli |
-| 22 | maNga | Rock | Nu-Metal | Yüksek | Orta | Düşük | 2000'ler | Yerli |
-| 23 | Mor ve Ötesi | Rock | Alternatif Rock | Yüksek | Orta | Düşük | 2000'ler | Yerli |
-| 24 | Teoman | Rock | Soft Rock | Orta | Düşük | Orta | 2000'ler | Yerli |
-| 25 | Barış Manço | Rock | Anadolu Rock | Orta | Yüksek | Orta | 70'ler-80'ler | Yerli |
-| 26 | Cem Karaca | Rock | Anadolu Rock | Orta | Düşük | Orta | 70'ler-80'ler | Yerli |
-| 27 | Athena | Rock | Ska Punk | Yüksek | Yüksek | Düşük | 2000'ler | Yerli |
-| 28 | Model | Rock | Alternatif Rock | Orta | Düşük | Düşük | 2010'lar | Yerli |
-| 29 | Adamlar | Indie / Alternatif | Indie Rock | Orta | Orta | Orta | 2010'lar | Yerli |
-| 30 | Dolu Kadehi Ters Tut | Indie / Alternatif | Indie Pop | Orta | Orta | Orta | Yeni Nesil | Yerli |
-| 31 | Yüzyüzeyken Konuşuruz | Indie / Alternatif | Indie Pop | Orta | Orta | Orta | Yeni Nesil | Yerli |
-| 32 | Emir Can İğrek | Indie / Alternatif | Akustik Indie | Orta | Düşük | Yüksek | Yeni Nesil | Yerli |
-| 33 | Kalben | Akustik / Lo-fi | Akustik / Folk | Düşük | Orta | Yüksek | 2010'lar | Yerli |
-| 34 | Müslüm Gürses | Arabesk / Fantezi | Arabesk | Düşük | Düşük | Orta | 90'lar | Yerli |
-| 35 | Ferdi Tayfur | Arabesk / Fantezi | Arabesk | Orta | Düşük | Orta | 90'lar | Yerli |
-| 36 | Orhan Gencebay | Arabesk / Fantezi | Arabesk | Orta | Düşük | Orta | 70'ler-80'ler | Yerli |
-| 37 | Neşet Ertaş | Türkü / Halk | Bozlak / Türkü | Düşük | Düşük | Yüksek | 70'ler-80'ler | Yerli |
-| 38 | Selda Bağcan | Türkü / Halk | Özgün Müzik | Orta | Düşük | Yüksek | 70'ler-80'ler | Yerli |
-| 39 | Mahmut Orhan | Elektronik | Deep House | Orta | Orta | Düşük | 2010'lar | Yerli |
-| 40 | The Weeknd | R&B / Soul | Alt-R&B | Yüksek | Orta | Düşük | Yeni Nesil | Yabancı |
-| 41 | Dua Lipa | Pop | Dance-Pop | Yüksek | Yüksek | Düşük | Yeni Nesil | Yabancı |
-| 42 | Billie Eilish | Pop | Alternatif Pop | Orta | Düşük | Düşük | Yeni Nesil | Yabancı |
-| 43 | Ed Sheeran | Pop | Akustik Pop | Orta | Orta | Yüksek | 2010'lar | Yabancı |
-| 44 | Coldplay | Rock | Alternatif Rock | Orta | Orta | Orta | 2000'ler | Yabancı |
-| 45 | Queen | Rock | Klasik Rock | Yüksek | Orta | Düşük | 70'ler-80'ler | Yabancı |
-| 46 | Arctic Monkeys | Rock | Indie Rock | Yüksek | Orta | Düşük | 2010'lar | Yabancı |
-| 47 | Eminem | Rap / Hip-Hop | Hip-Hop | Yüksek | Düşük | Düşük | 2000'ler | Yabancı |
-| 48 | Linkin Park | Rock | Nu-Metal | Yüksek | Düşük | Düşük | 2000'ler | Yabancı |
-| 49 | Daft Punk | Elektronik | French House | Yüksek | Yüksek | Düşük | 2000'ler | Yabancı |
+| 13 | Helalfest | Pop | Kız Grubu · Helal Versiyon | Yüksek | Yüksek | Düşük | Yeni Nesil | Yerli |
+| 14 | Melike Şahin | Pop | Alternatif Pop | Orta | Orta | Orta | Yeni Nesil | Yerli |
+| 15 | Ezhel | Rap / Hip-Hop | Türkçe Rap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
+| 16 | Blok3 | Rap / Hip-Hop | Melodik Rap | Orta | Düşük | Düşük | Yeni Nesil | Yerli |
+| 17 | Eray067 & Mansur607 | Rap / Hip-Hop | Arabesk Rap | Orta | Düşük | Düşük | Yeni Nesil | Yerli |
+| 18 | Lvbel C5 | Rap / Hip-Hop | Trap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
+| 19 | Uzi | Rap / Hip-Hop | Trap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
+| 20 | Motive | Rap / Hip-Hop | Türkçe Rap | Yüksek | Orta | Düşük | Yeni Nesil | Yerli |
+| 21 | Semicenk | Arabesk / Fantezi | Arabesk Rap | Orta | Düşük | Orta | Yeni Nesil | Yerli |
+| 22 | Duman | Rock | Türkçe Rock | Yüksek | Orta | Düşük | 2000'ler | Yerli |
+| 23 | maNga | Rock | Nu-Metal | Yüksek | Orta | Düşük | 2000'ler | Yerli |
+| 24 | Mor ve Ötesi | Rock | Alternatif Rock | Yüksek | Orta | Düşük | 2000'ler | Yerli |
+| 25 | Teoman | Rock | Soft Rock | Orta | Düşük | Orta | 2000'ler | Yerli |
+| 26 | Barış Manço | Rock | Anadolu Rock | Orta | Yüksek | Orta | 70'ler-80'ler | Yerli |
+| 27 | Cem Karaca | Rock | Anadolu Rock | Orta | Düşük | Orta | 70'ler-80'ler | Yerli |
+| 28 | Athena | Rock | Ska Punk | Yüksek | Yüksek | Düşük | 2000'ler | Yerli |
+| 29 | Model | Rock | Alternatif Rock | Orta | Düşük | Düşük | 2010'lar | Yerli |
+| 30 | Adamlar | Indie / Alternatif | Indie Rock | Orta | Orta | Orta | 2010'lar | Yerli |
+| 31 | Dolu Kadehi Ters Tut | Indie / Alternatif | Indie Pop | Orta | Orta | Orta | Yeni Nesil | Yerli |
+| 32 | Yüzyüzeyken Konuşuruz | Indie / Alternatif | Indie Pop | Orta | Orta | Orta | Yeni Nesil | Yerli |
+| 33 | Emir Can İğrek | Indie / Alternatif | Akustik Indie | Orta | Düşük | Yüksek | Yeni Nesil | Yerli |
+| 34 | Kalben | Akustik / Lo-fi | Akustik / Folk | Düşük | Orta | Yüksek | 2010'lar | Yerli |
+| 35 | Müslüm Gürses | Arabesk / Fantezi | Arabesk | Düşük | Düşük | Orta | 90'lar | Yerli |
+| 36 | Ferdi Tayfur | Arabesk / Fantezi | Arabesk | Orta | Düşük | Orta | 90'lar | Yerli |
+| 37 | Orhan Gencebay | Arabesk / Fantezi | Arabesk | Orta | Düşük | Orta | 70'ler-80'ler | Yerli |
+| 38 | Neşet Ertaş | Türkü / Halk | Bozlak / Türkü | Düşük | Düşük | Yüksek | 70'ler-80'ler | Yerli |
+| 39 | Selda Bağcan | Türkü / Halk | Özgün Müzik | Orta | Düşük | Yüksek | 70'ler-80'ler | Yerli |
+| 40 | Mahmut Orhan | Elektronik | Deep House | Orta | Orta | Düşük | 2010'lar | Yerli |
+| 41 | The Weeknd | R&B / Soul | Alt-R&B | Yüksek | Orta | Düşük | Yeni Nesil | Yabancı |
+| 42 | Dua Lipa | Pop | Dance-Pop | Yüksek | Yüksek | Düşük | Yeni Nesil | Yabancı |
+| 43 | Billie Eilish | Pop | Alternatif Pop | Orta | Düşük | Düşük | Yeni Nesil | Yabancı |
+| 44 | Ed Sheeran | Pop | Akustik Pop | Orta | Orta | Yüksek | 2010'lar | Yabancı |
+| 45 | Coldplay | Rock | Alternatif Rock | Orta | Orta | Orta | 2000'ler | Yabancı |
+| 46 | Queen | Rock | Klasik Rock | Yüksek | Orta | Düşük | 70'ler-80'ler | Yabancı |
+| 47 | Arctic Monkeys | Rock | Indie Rock | Yüksek | Orta | Düşük | 2010'lar | Yabancı |
+| 48 | Eminem | Rap / Hip-Hop | Hip-Hop | Yüksek | Düşük | Düşük | 2000'ler | Yabancı |
+| 49 | Linkin Park | Rock | Nu-Metal | Yüksek | Düşük | Düşük | 2000'ler | Yabancı |
+| 50 | Daft Punk | Elektronik | French House | Yüksek | Yüksek | Düşük | 2000'ler | Yabancı |
 
 ## Şarkılar (2. oyun ve İntro'dan Tahmin)
 

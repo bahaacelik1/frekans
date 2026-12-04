@@ -88,6 +88,8 @@ export const ARTISTS: Artist[] = [
   a("ajda", "Ajda Pekkan", { pop: 1 }, "Klasik Türk Pop", 60, 65, 65, 30, 1985, true),
   a("sila", "Sıla", { pop: 0.9, acoustic: 0.3 }, "Türkçe Pop", 50, 50, 35, 45, 2012, true),
   a("handeyener", "Hande Yener", { pop: 0.9, electronic: 0.3 }, "Dance-Pop", 80, 85, 65, 12, 2006, true),
+  // Şaka kartı: iTunes'ta yok, önizlemesi yok, özel kapak public/helalfest.svg
+  a("helalfest", "Helalfest", { pop: 1 }, "Kız Grubu · Helal Versiyon", 78, 80, 85, 25, 2025, true),
   a("melike", "Melike Şahin", { pop: 0.7, indie: 0.5 }, "Alternatif Pop", 55, 55, 40, 50, 2022, true),
   // Rap — yerli
   a("ezhel", "Ezhel", { rap: 1 }, "Türkçe Rap", 70, 80, 55, 20, 2018, true),

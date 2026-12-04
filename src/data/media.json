@@ -844,5 +844,11 @@
   "matched": "ERAY067 & MANSUR — NAFİLE",
   "ok": true,
   "explicit": false
+ },
+ "helalfest": {
+  "art": "./helalfest.svg",
+  "ok": true,
+  "custom": true,
+  "matched": "Özel kart (önizleme yok)"
  }
 }

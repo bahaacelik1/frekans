@@ -15,6 +15,8 @@ import { addScore, setPhase, setQuiz, useGameState, useGroups, useParticipants, 
 import type { Group } from "../lib/grouping";
 import { ARTIST_NAME, GENRE_META, mainGenre } from "../lib/music";
 import { getQuestion, pickQuestions } from "../lib/quiz";
+import { playPreview, stopPreview, usePreviewState } from "../lib/audio";
+import { SafeScene } from "./Participant";
 
 const Scene3D = lazy(() => import("../components/Scene3D"));
 const QUESTION_TIME = 30;
@@ -31,14 +33,14 @@ export default function Stage() {
   return (
     <>
       <div className="bg-glow" />
-      <Suspense fallback={null}>
+      <SafeScene>
         <Scene3D
           vinyl={phase !== "quiz"}
           vinylPos={phase === "groups" || phase === "end" ? [4.2, 2.2, -3] : [2.6, 0, 0]}
           vinylScale={phase === "groups" || phase === "end" ? 0.6 : 1.25}
           particles={900}
         />
-      </Suspense>
+      </SafeScene>
       <div className="stage">
         <div className="row" style={{ justifyContent: "space-between" }}>
           <Brand size={44} />
@@ -94,19 +96,21 @@ function LobbyStage({ phase, participants }: { phase: string; participants: Retu
 }
 
 function GroupsStage({ groups }: { groups: Group[] }) {
+  // 40+ ikili eşleşme tek ekrana sığsın diye kalabalıkta kompakt görünüm
+  const compact = groups.length > 18;
   return (
-    <div className="stack gap-24" style={{ marginTop: 24 }}>
-      <h1 className="display">Frekans eşleri bulundu!</h1>
-      <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, minmax(${groups.length > 16 ? 230 : 290}px, 1fr))`, gap: 14 }}>
+    <div className="stack gap-16" style={{ marginTop: 16 }}>
+      <h1 className="display" style={compact ? { fontSize: "clamp(36px, 4vw, 64px)" } : undefined}>Frekans eşleri bulundu!</h1>
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fill, minmax(${compact ? 210 : 290}px, 1fr))`, gap: compact ? 8 : 14 }}>
         {groups.map((g, i) => (
-          <motion.div key={g.id} className="gcard" style={{ borderColor: g.color, background: `linear-gradient(160deg, ${g.color}22, rgba(21,21,42,.9))` }}
-            initial={{ opacity: 0, rotateY: 80, y: 30 }} animate={{ opacity: 1, rotateY: 0, y: 0 }} transition={{ delay: i * 0.06, type: "spring", stiffness: 120, damping: 16 }}>
-            <div className="row" style={{ justifyContent: "space-between" }}>
-              <span className="display" style={{ fontSize: 40, color: g.color }}>#{g.index}</span>
-              <span className="display" style={{ fontSize: 26 }}>%{g.compat}</span>
+          <motion.div key={g.id} className="gcard" style={{ borderColor: g.color, background: `linear-gradient(160deg, ${g.color}22, rgba(21,21,42,.9))`, padding: compact ? "8px 12px" : 14, gap: compact ? 2 : 8 }}
+            initial={{ opacity: 0, rotateY: 80, y: 30 }} animate={{ opacity: 1, rotateY: 0, y: 0 }} transition={{ delay: Math.min(i * 0.04, 1.6), type: "spring", stiffness: 120, damping: 16 }}>
+            <div className="row gap-8" style={{ justifyContent: "space-between" }}>
+              <span className="display" style={{ fontSize: compact ? 22 : 40, color: g.color }}>#{g.index}</span>
+              {!compact && <strong style={{ fontSize: 18 }} className="grow">{g.name}</strong>}
+              <span className="display" style={{ fontSize: compact ? 18 : 26 }}>%{g.compat}</span>
             </div>
-            <strong style={{ fontSize: 18 }}>{g.name}</strong>
-            <span className="muted" style={{ fontSize: 15 }}>{g.members.map((m) => m.name).join(" · ")}</span>
+            <span style={{ fontSize: compact ? 14 : 16, fontWeight: 600 }}>{g.members.map((m) => m.name).join(" & ")}</span>
           </motion.div>
         ))}
       </div>
@@ -133,24 +137,18 @@ function Leaderboard({ groups, big, highlight }: { groups: Group[]; big?: boolea
 }
 
 // ─── Söz Düellosu ───
-const stageAudio = typeof Audio !== "undefined" ? new Audio() : null;
 
 function QuizStage({ groups, quiz }: { groups: Group[]; quiz?: QuizState | null }) {
   const active = groups.find((g) => g.id === quiz?.groupId) ?? null;
   const qid = quiz?.questionIds?.[quiz.index] ?? null;
   const q = useMemo(() => (qid ? getQuestion(qid) : null), [qid]);
   const [now, setNow] = useState(Date.now());
-  const [playing, setPlaying] = useState(false);
+  const audio = usePreviewState();
+  const playing = audio.status === "playing" && audio.id === qid;
   const awarded = useRef<string | null>(null);
 
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(t); }, []);
-  useEffect(() => { stageAudio?.pause(); setPlaying(false); }, [qid]);
-  useEffect(() => {
-    if (!stageAudio) return;
-    const off = () => setPlaying(false);
-    stageAudio.addEventListener("pause", off); stageAudio.addEventListener("ended", off);
-    return () => { stageAudio.removeEventListener("pause", off); stageAudio.removeEventListener("ended", off); };
-  }, []);
+  useEffect(() => { stopPreview(); }, [qid]);
 
   const left = quiz?.startedAt ? Math.max(0, QUESTION_TIME - Math.floor((now - quiz.startedAt) / 1000)) : QUESTION_TIME;
   const used = quiz?.used ?? [];
@@ -175,14 +173,7 @@ function QuizStage({ groups, quiz }: { groups: Group[]; quiz?: QuizState | null 
     await addScore(active.id, pts);
     setQuiz({ ...quiz, revealed: true });
   };
-  const togglePlay = () => {
-    if (!stageAudio || !q) return;
-    if (playing) { stageAudio.pause(); return; }
-    const url = q.song.media.preview;
-    if (!url) return;
-    if (stageAudio.src !== url) stageAudio.src = url;
-    stageAudio.play().then(() => setPlaying(true)).catch(() => {});
-  };
+  const togglePlay = () => { if (q && qid) playPreview(qid, q.song.media.preview); };
 
   // Klavye kısayolları
   useEffect(() => {

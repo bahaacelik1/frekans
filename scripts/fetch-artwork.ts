@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { ARTISTS, SONGS } from "../src/data/catalog.ts";
 
-type Media = { art?: string; preview?: string; url?: string; matched?: string; ok: boolean; explicit?: boolean };
+type Media = { art?: string; preview?: string; url?: string; matched?: string; ok: boolean; explicit?: boolean; custom?: boolean };
 const OUT = new URL("../src/data/media.json", import.meta.url);
 const media: Record<string, Media> = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const all = process.argv.includes("--all");
@@ -33,7 +33,7 @@ async function main() {
   const artistName = Object.fromEntries(ARTISTS.map((x) => [x.id, x.q ?? x.name]));
   let n = 0;
   for (const ar of ARTISTS) {
-    if (!all && media[ar.id]?.ok) continue;
+    if (media[ar.id]?.custom || (!all && media[ar.id]?.ok)) continue;
     const qn = ar.q ?? ar.name;
     const res = await search(qn, "song", 25);
     const mine = res.filter((r) => norm(r.artistName).includes(norm(qn)));

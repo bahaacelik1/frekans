@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Pause, Play, RotateCcw, SkipForward, Sparkles, Users } from "lucide-react";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { playPreview, stopPreview, usePreviewState } from "../lib/audio";
 import { Avatar, AVATARS } from "../components/Avatar";
 import { Brand } from "../components/Brand";
 import {
@@ -14,28 +15,6 @@ import {
 } from "../lib/music";
 
 const Scene3D = lazy(() => import("../components/Scene3D"));
-
-// ─── Tek bir önizleme sesi ───
-const audio = typeof Audio !== "undefined" ? new Audio() : null;
-function usePreview() {
-  const [playing, setPlaying] = useState<string | null>(null);
-  useEffect(() => {
-    if (!audio) return;
-    const end = () => setPlaying(null);
-    audio.addEventListener("ended", end);
-    audio.addEventListener("pause", end);
-    return () => { audio.removeEventListener("ended", end); audio.removeEventListener("pause", end); };
-  }, []);
-  const toggle = (id: string, url?: string) => {
-    if (!audio || !url) return;
-    if (playing === id) { audio.pause(); return; }
-    audio.src = url;
-    audio.volume = 0.8;
-    audio.play().then(() => setPlaying(id)).catch(() => setPlaying(null));
-  };
-  const stop = () => audio?.pause();
-  return { playing, toggle, stop };
-}
 
 export default function ParticipantApp() {
   const user = useAuthUser();
@@ -65,9 +44,9 @@ export default function ParticipantApp() {
   return (
     <>
       <div className="bg-glow" />
-      <Suspense fallback={null}>
+      <SafeScene>
         <Scene3D vinyl={showVinyl} vinylPos={[0, 2.2, -1.5]} vinylScale={0.62} particles={showVinyl ? 600 : 350} />
-      </Suspense>
+      </SafeScene>
       <main className="shell">
         <div className="topbar">
           <Brand size={30} />
@@ -88,6 +67,17 @@ export default function ParticipantApp() {
       </main>
     </>
   );
+}
+
+/** WebGL desteklemeyen/zayıf cihazlarda 3D sahne çökerse sayfa yine çalışsın */
+export class SafeScene extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() { /* yoksay */ }
+  render() {
+    if (this.state.failed) return null;
+    return <Suspense fallback={null}>{this.props.children}</Suspense>;
+  }
 }
 
 function Center({ children }: { children: React.ReactNode }) {
@@ -164,7 +154,9 @@ function Game({ game, p }: { game: "g1" | "g2"; p: P }) {
   const [chosen, setChosen] = useState<string | null>(null);
   const seed = p.seed + (game === "g2" ? 7 : 0);
   const duel = useMemo(() => nextDuel(pool, picks, skipped, seed), [pool, picks, skipped, seed]);
-  const { playing, toggle, stop } = usePreview();
+  const audio = usePreviewState();
+  const stop = stopPreview;
+  useEffect(() => () => stopPreview(), []);
   const doneRef = useRef(false);
   const duelRef = useRef(duel);
   duelRef.current = duel;
@@ -243,13 +235,14 @@ function Game({ game, p }: { game: "g1" | "g2"; p: P }) {
       <h2 className="display center" style={{ fontSize: 26 }}>O mu, Bu mu?</h2>
       <div className="duel-cards">
         <AnimatePresence mode="popLayout">
-          <DuelCard key={x.id} item={x} side={-1} chosen={chosen} onPick={() => choose(x, y)} playing={playing === x.id} onPlay={() => toggle(x.id, x.media.preview)} />
+          <DuelCard key={x.id} item={x} side={-1} chosen={chosen} onPick={() => choose(x, y)} status={audio.id === x.id ? audio.status : "idle"} onPlay={() => playPreview(x.id, x.media.preview)} />
         </AnimatePresence>
         <div className="vs" aria-hidden="true">VS</div>
         <AnimatePresence mode="popLayout">
-          <DuelCard key={y.id} item={y} side={1} chosen={chosen} onPick={() => choose(y, x)} playing={playing === y.id} onPlay={() => toggle(y.id, y.media.preview)} />
+          <DuelCard key={y.id} item={y} side={1} chosen={chosen} onPick={() => choose(y, x)} status={audio.id === y.id ? audio.status : "idle"} onPlay={() => playPreview(y.id, y.media.preview)} />
         </AnimatePresence>
       </div>
+      {audio.status === "error" && <p className="error center" role="status" style={{ margin: 0, fontSize: 13 }}>{audio.error} Ses gelmiyorsa telefonun sessiz modunu kapatıp sesi aç.</p>}
       <button className="btn ghost sm" style={{ alignSelf: "center" }} onClick={skip} disabled={!!chosen}>
         <SkipForward size={16} /> İkisini de tanımıyorum, geç
       </button>
@@ -257,9 +250,10 @@ function Game({ game, p }: { game: "g1" | "g2"; p: P }) {
   );
 }
 
-function DuelCard({ item, side, chosen, onPick, playing, onPlay }: {
-  item: Item; side: number; chosen: string | null; onPick: () => void; playing: boolean; onPlay: () => void;
+function DuelCard({ item, side, chosen, onPick, status, onPlay }: {
+  item: Item; side: number; chosen: string | null; onPick: () => void; status: string; onPlay: () => void;
 }) {
+  const playing = status === "playing";
   const g = GENRE_META[mainGenre(item.genres)];
   const isChosen = chosen === item.id;
   const isLoser = !!chosen && !isChosen;
@@ -294,7 +288,7 @@ function DuelCard({ item, side, chosen, onPick, playing, onPlay }: {
       </button>
       {item.media.preview && (
         <button className={`play-chip ${playing ? "on" : ""}`} onClick={(e) => { e.stopPropagation(); onPlay(); }} aria-label={playing ? "Durdur" : "Önizlemeyi dinle"}>
-          {playing ? <Pause size={18} /> : <Play size={18} />}
+          {status === "loading" ? <span className="spinner sm" /> : playing ? <Pause size={18} /> : <Play size={18} />}
         </button>
       )}
     </motion.div>

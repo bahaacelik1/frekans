@@ -197,6 +197,8 @@ export function personaLabel(p: Omit<Profile, "label">): string {
 // enerji/dönem/köken/duygu farkı en büyük olan ikilileri sorar.
 export const ROUNDS = 12;
 const EXPLORE_ROUNDS = 5;
+// Herkese mutlaka bir kez gösterilecek özel kartlar: [id, hangi turda]
+const FEATURED: [string, number][] = [["helalfest", 3]];
 
 function rng(seed: number) {
   let s = seed >>> 0 || 1;
@@ -215,6 +217,15 @@ export function nextDuel(pool: Item[], picks: Pick[], skipped: string[], seed: n
   for (const id of used) {
     const it = ITEM_BY_ID[id];
     if (it) shownGenres[mainGenre(it.genres)] = (shownGenres[mainGenre(it.genres)] ?? 0) + 1;
+  }
+
+  // Özel kart: belirlenen turda, ona en benzeyen kartla eşleştirilir
+  for (const [fid, at] of FEATURED) {
+    const f = avail.find((i) => i.id === fid);
+    if (f && round >= at) {
+      const rival = avail.filter((i) => i.id !== fid).sort((p, q) => cosine(q.vec, f.vec) - cosine(p.vec, f.vec))[Math.floor(r() * 3)];
+      if (rival) return r() < 0.5 ? [f, rival] : [rival, f];
+    }
   }
 
   const sample = (arr: Item[], k: number) => {
