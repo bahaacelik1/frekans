@@ -7,7 +7,8 @@ import {
   useAuthUser, useGameState, useGroups, useParticipants, type Phase,
 } from "../lib/firebase";
 import { makeGroups, overallCompat, summarize, type Group, type Member } from "../lib/grouping";
-import { GENRE_META } from "../lib/music";
+import { GENRE_META, buildProfile } from "../lib/music";
+import { AnswerKey } from "./AnswerKey";
 import { simulateBots } from "../lib/simulate";
 
 export function AdminGate({ children }: { children: React.ReactNode }) {
@@ -74,25 +75,31 @@ export default function Admin() {
   const [msg, setMsg] = useState("");
 
   const phase = state?.phase ?? "lobby";
-  const ready = participants.filter((p) => p.profile && (p.g1?.done || p.g2?.done));
+  // Herkes eşleştirmeye dahil: oyunu yarım kalanın profili o ana kadarki seçimlerinden hesaplanır
+  const ready = participants;
+  const unfinished = participants.filter((p) => !p.g1?.done).length;
   const stats = {
     total: participants.length,
     g1: participants.filter((p) => p.g1?.done).length,
     g2: participants.filter((p) => p.g2?.done).length,
   };
 
-  const publishedUids = new Set(published.flatMap((g) => g.members.map((m) => m.uid)));
-  const unassigned = ready.filter((p) => !publishedUids.has(p.uid));
+  const assign = state?.assign ?? {};
+  const unassigned = published.length ? participants.filter((p) => !assign[p.uid]) : [];
 
   const members: Member[] = useMemo(() => {
-    const real = ready.map((p) => ({ uid: p.uid, name: p.name, avatar: p.avatar, profile: p.profile! }));
+    const real = ready.map((p) => ({
+      uid: p.uid, name: p.name, avatar: p.avatar,
+      profile: p.g1?.done && p.g2?.done && p.profile ? p.profile : buildProfile([...(p.g1?.picks ?? []), ...(p.g2?.picks ?? [])]),
+    }));
     return sim > 0 ? [...real, ...simulateBots(sim)] : real;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready.length, sim, participants]);
 
+  const [err, setErr] = useState("");
   const run = async (label: string, fn: () => Promise<unknown>) => {
-    setBusy(label); setMsg("");
-    try { await fn(); } catch (e) { setMsg(`Hata: ${(e as Error).message}`); }
+    setBusy(label); setMsg(""); setErr("");
+    try { await fn(); } catch (e) { setErr(`İşlem başarısız: ${(e as Error).message}. İnternet bağlantını kontrol edip tekrar dene.`); }
     setBusy("");
   };
 
@@ -189,6 +196,7 @@ export default function Admin() {
 
           {/* Sağ sütun: eşleştirme */}
           <div className="stack gap-16">
+            {phase === "quiz" && <AnswerKey groups={published} />}
             <section className="card stack gap-16">
               <div className="row gap-16 wrap" style={{ justifyContent: "space-between" }}>
                 <div className="stack gap-8">
@@ -208,23 +216,25 @@ export default function Admin() {
                   <>
                     <button className="btn ghost" onClick={doMatch}><Shuffle size={18} /> Yeniden</button>
                     <button className="btn violet" disabled={sim > 0 || !!busy}
-                      title={sim > 0 ? "Sanal katılımcılar açıkken yayınlanamaz" : ""}
-                      onClick={() => run("pub", async () => { await publishGroups(preview, participants.map((p) => p.uid)); await setPhase("groups"); setPreview(null); setMsg("Eşleşmeler yayınlandı, telefonlarda görünüyor."); })}>
-                      <Upload size={18} /> Yayınla
+                      onClick={() => run("pub", async () => { const n = await publishGroups(preview); setPreview(null); setMsg(`Yayınlandı: ${n} kişiye eşleşmesi gönderildi.`); })}>
+                      <Upload size={18} /> {busy === "pub" ? "Yayınlanıyor…" : "Yayınla"}
                     </button>
                   </>
                 )}
                 {!preview && published.length > 0 && (
                   <>
                     <button className="btn ghost" onClick={() => exportCsv(published)}><Download size={18} /> CSV</button>
-                    <button className="btn danger" onClick={() => confirm("Yayındaki gruplar kaldırılsın mı?") && run("clr", () => clearGroups(participants.map((p) => p.uid)))}><Trash2 size={16} /> Grupları kaldır</button>
+                    <button className="btn danger" onClick={() => confirm("Yayındaki gruplar kaldırılsın mı?") && run("clr", clearGroups)}><Trash2 size={16} /> Grupları kaldır</button>
                   </>
                 )}
               </div>
-              {msg && <p className="helper" style={{ margin: 0, color: "#4ade80" }}>{msg}</p>}
+              {preview && sim > 0 && <p className="error" style={{ margin: 0 }}>Sanal katılımcılar açıkken yayınlanamaz. Yukarıdan “Kapalı”yı seçip tekrar Eşleştir.</p>}
+              {msg && <p style={{ margin: 0, color: "#4ade80", fontWeight: 700 }}>{msg}</p>}
+              {err && <p className="error" role="alert" style={{ margin: 0, fontWeight: 700 }}>{err}</p>}
+              {unfinished > 0 && !preview && <p className="helper" style={{ margin: 0 }}>{unfinished} kişi 1. oyunu henüz bitirmedi; eşleştirmeye o ana kadarki seçimleriyle dahil edilir.</p>}
               {!preview && published.length > 0 && unassigned.length > 0 && (
                 <p className="error" style={{ margin: 0 }}>
-                  {unassigned.length} kişi oyunu bitirdi ama eşleşmesi yok ({unassigned.map((p) => p.name).join(", ")}). Tekrar “Eşleştir” → “Yayınla” yap.
+                  {unassigned.length} kişi sonradan katıldı ve eşleşmesi yok ({unassigned.map((p) => p.name).join(", ")}). Tekrar “Eşleştir” → “Yayınla” yap.
                 </p>
               )}
               {members.length < 2 && <p className="helper" style={{ margin: 0 }}>Eşleştirme için en az bir oyunu bitirmiş 2 kişi gerekir. Denemek için sanal katılımcı ekleyebilirsin.</p>}

@@ -13,7 +13,8 @@ import type { Group } from "./grouping";
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 // Bellek önbelleği: iOS Safari'de IndexedDB gecikmelerini önler, her açılışta sunucudan taze veri gelir.
-export const db = initializeFirestore(app, { localCache: memoryLocalCache() });
+// ignoreUndefinedProperties: tanımsız bir alan yüzünden yazma işleminin tamamen reddedilmesini önler.
+export const db = initializeFirestore(app, { localCache: memoryLocalCache(), ignoreUndefinedProperties: true });
 
 // Telefon kilitlenip/arka plana atılıp geri gelince bağlantıyı hemen tazele
 if (typeof document !== "undefined") {
@@ -39,11 +40,15 @@ export interface QuizState {
   hint: number;
   startedAt: number | null;
   used: string[];
+  awarded?: string[]; // puan verilmiş soru id'leri (çift puanı önler)
 }
 
+/** Herkesin dinlediği tek küçük belge (state/main). Yarışma ayrıntıları ayrı belgede tutulur ki
+ *  her soru değişiminde 100 telefon gereksiz yere güncellenmesin (okuma kotası). */
 export interface GameState {
   phase: Phase;
-  quiz?: QuizState;
+  assign?: Record<string, string> | null; // uid → grup id (yayınlanan eşleşme)
+  called?: string | null; // söz düellosuna çağrılan grup
   updatedAt?: unknown;
 }
 
@@ -72,6 +77,16 @@ export const isAdminUser = (u?: User | null) => !!u && u.uid === ADMIN_UID;
 
 // ─── Canlı abonelikler ───
 const stateRef = doc(db, "state", "main");
+const quizRef = doc(db, "state", "quiz");
+
+export function useQuizState(enabled = true) {
+  const [q, setQ] = useState<QuizState | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    return onSnapshot(quizRef, (d) => setQ((d.data() as QuizState) ?? null), () => setQ(null));
+  }, [enabled]);
+  return q;
+}
 
 export function useGameState(enabled = true) {
   const [s, setS] = useState<GameState | null>(null);
@@ -127,36 +142,35 @@ export const saveGame = (uid: string, key: "g1" | "g2", data: Participant["g1"],
   updateDoc(doc(db, "participants", uid), { [key]: data, ...(profile ? { profile } : {}), ...(name ? { name } : {}) });
 
 export const setPhase = (phase: Phase) => setDoc(stateRef, { phase, updatedAt: serverTimestamp() }, { merge: true });
-export const setQuiz = (quiz: Partial<QuizState>) =>
-  setDoc(stateRef, { quiz, updatedAt: serverTimestamp() }, { merge: true });
-
-type Op = (b: ReturnType<typeof writeBatch>) => void;
-async function commitOps(ops: Op[]) {
-  for (let i = 0; i < ops.length; i += 400) {
-    const b = writeBatch(db);
-    ops.slice(i, i + 400).forEach((op) => op(b));
-    await b.commit();
-  }
+export async function setQuiz(quiz: QuizState) {
+  await setDoc(quizRef, quiz);
+  // katılımcılara yalnızca hangi grubun çağrıldığı gider
+  await setDoc(stateRef, { called: quiz.groupId ?? null }, { merge: true });
 }
 
-/** Grupları yazar ve her katılımcının kaydına grup numarasını işler */
-export async function publishGroups(groups: Group[], allUids: string[]) {
+/**
+ * Eşleşmeleri TEK atomik işlemle yayınlar: grup belgeleri + herkesin dinlediği state/main
+ * içindeki uid→grup haritası + aşama "groups". Ya hepsi yazılır ya hiçbiri.
+ */
+export async function publishGroups(groups: Group[]) {
+  const clean = JSON.parse(JSON.stringify(groups)) as Group[]; // tanımsız/NaN alanları temizle
   const old = await getDocs(collection(db, "groups"));
-  const newIds = new Set(groups.map((g) => g.id));
-  const assigned = new Map<string, string>();
-  groups.forEach((g) => g.members.forEach((m) => assigned.set(m.uid, g.id)));
-  const ops: Op[] = [];
-  groups.forEach((g) => ops.push((b) => b.set(doc(db, "groups", g.id), g)));
-  old.docs.filter((d) => !newIds.has(d.id)).forEach((d) => ops.push((b) => b.delete(d.ref)));
-  allUids.forEach((uid) => ops.push((b) => b.update(doc(db, "participants", uid), { groupId: assigned.get(uid) ?? null })));
-  await commitOps(ops);
+  const newIds = new Set(clean.map((g) => g.id));
+  const assign: Record<string, string> = {};
+  clean.forEach((g) => g.members.forEach((m) => (assign[m.uid] = g.id)));
+  const b = writeBatch(db);
+  clean.forEach((g) => b.set(doc(db, "groups", g.id), g));
+  old.docs.filter((d) => !newIds.has(d.id)).forEach((d) => b.delete(d.ref));
+  b.set(stateRef, { phase: "groups", assign, called: null, updatedAt: serverTimestamp() }, { merge: true });
+  await b.commit();
+  return Object.keys(assign).length;
 }
-export async function clearGroups(allUids: string[]) {
+export async function clearGroups() {
   const old = await getDocs(collection(db, "groups"));
-  const ops: Op[] = [];
-  allUids.forEach((uid) => ops.push((b) => b.update(doc(db, "participants", uid), { groupId: null })));
-  old.docs.forEach((d) => ops.push((b) => b.delete(d.ref)));
-  await commitOps(ops);
+  const b = writeBatch(db);
+  old.docs.forEach((d) => b.delete(d.ref));
+  b.set(stateRef, { assign: null, called: null }, { merge: true });
+  await b.commit();
 }
 export const addScore = (gid: string, pts: number) => updateDoc(doc(db, "groups", gid), { score: increment(pts) });
 export const removeParticipant = (uid: string) => deleteDoc(doc(db, "participants", uid));
@@ -168,5 +182,6 @@ export async function resetAll() {
     chunks.slice(i, i + 400).forEach((d) => b.delete(d.ref));
     await b.commit();
   }
-  await setDoc(stateRef, { phase: "lobby", quiz: null, updatedAt: serverTimestamp() });
+  await setDoc(stateRef, { phase: "lobby", assign: null, called: null, updatedAt: serverTimestamp() });
+  await setDoc(quizRef, { groupId: null, questionIds: [], index: 0, revealed: false, hint: 0, startedAt: null, used: [], awarded: [] });
 }

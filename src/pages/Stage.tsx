@@ -11,16 +11,15 @@ import QRCode from "qrcode";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "../components/Avatar";
 import { Brand } from "../components/Brand";
-import { addScore, setPhase, setQuiz, useGameState, useGroups, useParticipants, type QuizState } from "../lib/firebase";
+import { setPhase, useGameState, useGroups, useParticipants, useQuizState, type QuizState } from "../lib/firebase";
+import { QUESTION_TIME, callGroup as doCall, currentQid, giveHint, isAwarded, markCorrect, nextQuestion, revealAnswer, timeLeft } from "../lib/quizActions";
 import type { Group } from "../lib/grouping";
 import { ARTIST_NAME, GENRE_META, mainGenre } from "../lib/music";
-import { getQuestion, pickQuestions } from "../lib/quiz";
+import { getQuestion } from "../lib/quiz";
 import { playPreview, stopPreview, usePreviewState } from "../lib/audio";
 import { SafeScene } from "./Participant";
 
 const Scene3D = lazy(() => import("../components/Scene3D"));
-const QUESTION_TIME = 30;
-const QUESTIONS_PER_GROUP = 4;
 
 export const joinUrl = () => `${location.origin}${location.pathname}`;
 
@@ -29,6 +28,7 @@ export default function Stage() {
   const participants = useParticipants(true);
   const groups = useGroups(true);
   const phase = state?.phase ?? "lobby";
+  const quiz = useQuizState(phase === "quiz");
 
   return (
     <>
@@ -50,7 +50,7 @@ export default function Stage() {
           <motion.div key={phase} className="stack grow" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
             {(phase === "lobby" || phase === "game1" || phase === "game2") && <LobbyStage phase={phase} participants={participants} />}
             {phase === "groups" && <GroupsStage groups={groups} />}
-            {phase === "quiz" && <QuizStage groups={groups} quiz={state?.quiz} />}
+            {phase === "quiz" && <QuizStage groups={groups} quiz={quiz} />}
             {phase === "end" && <Leaderboard groups={groups} big />}
           </motion.div>
         </AnimatePresence>
@@ -140,39 +140,22 @@ function Leaderboard({ groups, big, highlight }: { groups: Group[]; big?: boolea
 
 function QuizStage({ groups, quiz }: { groups: Group[]; quiz?: QuizState | null }) {
   const active = groups.find((g) => g.id === quiz?.groupId) ?? null;
-  const qid = quiz?.questionIds?.[quiz.index] ?? null;
+  const qid = currentQid(quiz);
   const q = useMemo(() => (qid ? getQuestion(qid) : null), [qid]);
   const [now, setNow] = useState(Date.now());
   const audio = usePreviewState();
   const playing = audio.status === "playing" && audio.id === qid;
-  const awarded = useRef<string | null>(null);
 
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(t); }, []);
   useEffect(() => { stopPreview(); }, [qid]);
 
-  const left = quiz?.startedAt ? Math.max(0, QUESTION_TIME - Math.floor((now - quiz.startedAt) / 1000)) : QUESTION_TIME;
-  const used = quiz?.used ?? [];
-
-  const callGroup = (g: Group) => {
-    const ids = pickQuestions(g, used, QUESTIONS_PER_GROUP);
-    awarded.current = null;
-    setQuiz({ groupId: g.id, questionIds: ids, index: 0, revealed: false, hint: 0, startedAt: Date.now(), used: [...used, ...ids] });
-  };
-  const next = () => {
-    if (!quiz) return;
-    awarded.current = null;
-    if (quiz.index + 1 >= quiz.questionIds.length) setQuiz({ ...quiz, groupId: null, questionIds: [], index: 0, revealed: false, hint: 0, startedAt: null });
-    else setQuiz({ ...quiz, index: quiz.index + 1, revealed: false, hint: 0, startedAt: Date.now() });
-  };
-  const reveal = () => quiz && setQuiz({ ...quiz, revealed: true });
-  const hint = () => quiz && setQuiz({ ...quiz, hint: (quiz.hint ?? 0) + 1 });
-  const correct = async () => {
-    if (!active || !quiz || awarded.current === qid) return;
-    awarded.current = qid;
-    const pts = Math.max(4, 10 - (quiz.hint ?? 0) * 3) + (left > 15 ? 2 : 0);
-    await addScore(active.id, pts);
-    setQuiz({ ...quiz, revealed: true });
-  };
+  const left = timeLeft(quiz, now);
+  const awardedNow = isAwarded(quiz);
+  const callGroup = (g: Group) => doCall(g, quiz);
+  const next = () => quiz && nextQuestion(quiz);
+  const reveal = () => quiz && revealAnswer(quiz);
+  const hint = () => quiz && giveHint(quiz);
+  const correct = () => quiz && markCorrect(quiz, Date.now());
   const togglePlay = () => { if (q && qid) playPreview(qid, q.song.media.preview); };
 
   // Klavye kısayolları
@@ -256,7 +239,7 @@ function QuizStage({ groups, quiz }: { groups: Group[]; quiz?: QuizState | null 
             <div className="row gap-8 wrap">
               <button className="btn ghost" onClick={hint}><Lightbulb size={18} /> İpucu <span className="kbd">H</span></button>
               <button className="btn ghost" onClick={reveal}><Eye size={18} /> Göster <span className="kbd">G</span></button>
-              <button className="btn" onClick={correct} disabled={awarded.current === qid}><Check size={18} /> Doğru <span className="kbd">D</span></button>
+              <button className="btn" onClick={correct} disabled={awardedNow}><Check size={18} /> Doğru <span className="kbd">D</span></button>
               <button className="btn danger" onClick={() => { reveal(); }}><X size={18} /> Yanlış</button>
               <button className="btn violet" onClick={next}>Sonraki <ChevronRight size={18} /> <span className="kbd">→</span></button>
             </div>

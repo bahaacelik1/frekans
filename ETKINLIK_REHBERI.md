@@ -15,10 +15,11 @@ Yönetici ve sahne sayfalarına Firebase'de oluşturduğun e-posta/şifre ile gi
 
 1. **Başlamadan önce:** Admin → *Her şeyi sıfırla* (test kayıtlarını temizler).
 2. **Lobi:** Sahnede QR kod görünür. Herkes okutur, adını yazar, simgesini seçer. Katılanlar sahnede canlı belirir.
-3. **1. Oyun:** Sanatçı Düellosu (12 tur, yaklaşık 2 dakika). Sahnede "bitirdi" sayacı görünür.
-4. **2. Oyun:** Şarkı & Tür Düellosu (12 tur). İsteyen önizleme dinleyebilir.
-5. **Eşleştir:** Grup büyüklüğünü seç (2/3/4/5) → *Eşleştir*. Gerekirse bir kişinin adına, sonra hedef gruba dokunarak taşı → *Yayınla*. Herkesin telefonunda grup kartı açılır, sahnede tüm gruplar görünür.
-6. **Söz Düellosu:** Sahnede bir grubu çağır. O grubun telefonlarında "sahneye çağrıldınız" uyarısı çıkar.
+3. **1. Oyun:** Sanatçı Düellosu (20 tur, yaklaşık 3 dakika). Sahnede "bitirdi" sayacı görünür.
+4. **2. Oyun:** Şarkı & Tür Düellosu (20 tur). İsteyen önizleme dinleyebilir.
+5. **Eşleştir:** *Eşleştir* (herkes ikili eşleşir; tek sayıda kişide bir grup 3 kişi olur). Gerekirse bir kişinin adına, sonra hedef gruba dokunarak taşı → *Yayınla*. Herkesin telefonunda eşleşme kartı açılır (oyunu yarım kalanlar dahil), sahnede tüm eşleşmeler görünür.
+6. **Söz Düellosu:** Bir grubu çağır (sahneden ya da admin panelindeki **Cevap anahtarı** kartından). O grubun telefonlarında "sahneye çağrıldınız" uyarısı çıkar.
+   - **Cevap anahtarı** yalnızca admin panelinde görünür: o grubun tüm soruları ve doğru cevapları. Telefonundan admin panelini açıp soruları oradan da yönetebilirsin.
    - Sorular grubun ortak zevkine göre seçilir (grup başına 4 soru, her biri 30 saniye).
    - Kısayollar: `Boşluk` önizlemeyi çal/durdur · `H` ipucu · `G` cevabı göster · `D` doğru (puan ver) · `→` sonraki soru.
    - Puan: 10 + hızlı cevap bonusu 2, her ipucu −3 (en az 4).

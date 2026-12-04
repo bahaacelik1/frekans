@@ -195,8 +195,8 @@ export function personaLabel(p: Omit<Profile, "label">): string {
 // İlk turlar keşif: farklı türleri karşılaştırır.
 // Sonraki turlar derinleşme: kişinin yöneldiği türlerin içinde
 // enerji/dönem/köken/duygu farkı en büyük olan ikilileri sorar.
-export const ROUNDS = 12;
-const EXPLORE_ROUNDS = 5;
+export const ROUNDS = 20;
+const EXPLORE_ROUNDS = 7;
 // Herkese mutlaka bir kez gösterilecek özel kartlar: [id, hangi turda]
 const FEATURED: [string, number][] = [["helalfest", 3]];
 

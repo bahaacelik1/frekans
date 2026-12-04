@@ -27,7 +27,9 @@ export default function ParticipantApp() {
   // Yalnızca geliştirme ortamında: ?phase=game1 ile aşama simülasyonu (canlı sitede çalışmaz)
   const devPhase = import.meta.env.DEV ? (new URLSearchParams(location.search).get("phase") as Phase | null) : null;
   const phase = devPhase ?? state?.phase ?? "lobby";
-  const myGroup = useGroup(p?.groupId);
+  // Eşleşme, herkesin zaten dinlediği state/main içindeki haritadan gelir → yayınla dendiği an ekrana düşer
+  const gid = (user && phaseAtLeast(phase, "groups") ? state?.assign?.[user.uid] : null) ?? null;
+  const myGroup = useGroup(gid);
 
   let view: React.ReactNode;
   let viewKey = "load";
@@ -35,9 +37,12 @@ export default function ParticipantApp() {
   if (authErr) { view = <Center><p className="error">{authErr}</p></Center>; viewKey = "err"; }
   else if (!user || p === undefined || !state) view = <Center><div className="muted">Frekans ayarlanıyor…</div></Center>;
   else if (p === null) { view = <Join uid={user.uid} />; viewKey = "join"; }
+  // 1) Eşleşmesi yayınlandıysa her şeyden önce grup kartı (oyunu yarım kalsa bile)
+  else if (gid && myGroup) { view = <MyGroup g={myGroup} uid={p.uid} called={state.called === gid && phase === "quiz"} />; viewKey = "group-" + gid; showVinyl = false; }
+  else if (gid) { view = <Center><div className="stack gap-12" style={{ alignItems: "center" }}><div className="spinner" /><span className="muted">Eşin yükleniyor…</span></div></Center>; viewKey = "group-load"; }
+  // 2) Oyunlar — yalnızca ilgili aşama açıldıysa
   else if (phaseAtLeast(phase, "game1") && !p.g1?.done) { view = <Game key="g1" game="g1" p={p} />; viewKey = "g1"; showVinyl = false; }
-  else if (phaseAtLeast(phase, "game2") && !p.g2?.done) { view = <Game key="g2" game="g2" p={p} />; viewKey = "g2"; showVinyl = false; }
-  else if (myGroup && phaseAtLeast(phase, "groups")) { view = <MyGroup g={myGroup} uid={p.uid} called={state.quiz?.groupId === myGroup.id && phase === "quiz"} />; viewKey = "group-" + myGroup.id; showVinyl = false; }
+  else if (phaseAtLeast(phase, "game2") && !p.g2?.done && !!p.g1?.done) { view = <Game key="g2" game="g2" p={p} />; viewKey = "g2"; showVinyl = false; }
   else if (p.profile) { view = <ProfileCard p={p} profile={p.profile} phase={phase} unassigned={phaseAtLeast(phase, "groups")} />; viewKey = "profile"; showVinyl = false; }
   else { view = <Lobby p={p} />; viewKey = "lobby"; }
 

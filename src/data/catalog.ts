@@ -73,7 +73,7 @@ const a = (
 ): Artist => ({ id, name, genres, sub, energy, dance, valence, acoustic, year, local, q });
 
 // ───────────────────────────── SANATÇILAR ─────────────────────────────
-// Yerli ağırlıklı: 39 yerli, 10 yabancı
+// Yerli ağırlıklı: 54 yerli (Helalfest dahil), 4 yabancı
 export const ARTISTS: Artist[] = [
   // Pop — yerli
   a("tarkan", "Tarkan", { pop: 1 }, "Türkçe Pop", 75, 85, 75, 20, 1997, true),
@@ -95,7 +95,6 @@ export const ARTISTS: Artist[] = [
   a("ezhel", "Ezhel", { rap: 1 }, "Türkçe Rap", 70, 80, 55, 20, 2018, true),
   a("blok3", "Blok3", { rap: 1, pop: 0.3 }, "Melodik Rap", 62, 70, 35, 20, 2024, true),
   a("eraymansur", "Eray067 & Mansur607", { rap: 1, arabesk: 0.3 }, "Arabesk Rap", 60, 65, 30, 25, 2025, true, "ERAY067 & MANSUR"),
-  a("lvbel", "Lvbel C5", { rap: 1, electronic: 0.2 }, "Trap", 85, 85, 55, 8, 2025, true),
   a("uzi", "Uzi", { rap: 1 }, "Trap", 85, 80, 45, 10, 2021, true),
   a("motive", "Motive", { rap: 1 }, "Türkçe Rap", 75, 78, 45, 15, 2021, true),
   a("semicenk", "Semicenk", { rap: 0.6, arabesk: 0.7 }, "Arabesk Rap", 50, 50, 20, 40, 2023, true),
@@ -124,17 +123,29 @@ export const ARTISTS: Artist[] = [
   // Elektronik — yerli
   a("mahmutorhan", "Mahmut Orhan", { electronic: 1 }, "Deep House", 60, 80, 50, 15, 2017, true),
 
-  // Yabancı (10)
+  // Ek yerli sanatçılar
+  a("uygar", "Uygar Doğanay", { arabesk: 0.7, pop: 0.5 }, "Fantezi Pop", 55, 55, 25, 45, 2020, true),
+  a("muratboz", "Murat Boz", { pop: 1 }, "Türkçe Pop", 78, 85, 68, 15, 2012, true),
+  a("ebrugundes", "Ebru Gündeş", { pop: 0.7, arabesk: 0.5 }, "Pop / Fantezi", 50, 45, 25, 45, 2005, true),
+  a("fundaarar", "Funda Arar", { pop: 0.7, turku: 0.4 }, "Türkçe Pop", 40, 40, 40, 60, 2012, true),
+  a("gokhanturkmen", "Gökhan Türkmen", { pop: 0.8, acoustic: 0.4 }, "Akustik Pop", 45, 45, 40, 60, 2018, true),
+  a("mertdemir", "Mert Demir", { pop: 0.8, indie: 0.4 }, "Alternatif Pop", 60, 65, 35, 30, 2024, true),
+  a("reynmen", "Reynmen", { pop: 0.7, rap: 0.4 }, "Pop Rap", 75, 82, 55, 15, 2020, true),
+  a("murda", "Murda", { rap: 1, pop: 0.3 }, "Melodik Rap", 72, 80, 45, 15, 2020, true),
+  a("gripin", "Gripin", { rock: 1 }, "Pop Rock", 65, 50, 35, 40, 2010, true),
+  a("sebnemferah", "Şebnem Ferah", { rock: 1 }, "Türkçe Rock", 75, 45, 30, 35, 2001, true),
+  a("pinhani", "Pinhani", { indie: 0.8, acoustic: 0.5 }, "Indie / Akustik", 45, 45, 45, 70, 2010, true),
+  a("cemadrian", "Cem Adrian", { indie: 0.7, acoustic: 0.6 }, "Alternatif", 30, 25, 15, 70, 2014, true),
+  a("kirac", "Kıraç", { rock: 0.6, turku: 0.6 }, "Anadolu Rock", 55, 40, 30, 60, 2001, true),
+  a("ahmetkaya", "Ahmet Kaya", { turku: 0.8, acoustic: 0.5 }, "Özgün Müzik", 40, 25, 20, 80, 1992, true),
+  a("tatlises", "İbrahim Tatlıses", { arabesk: 0.8, turku: 0.5 }, "Arabesk / Türkü", 55, 55, 30, 55, 1996, true),
+  a("bergen", "Bergen", { arabesk: 1 }, "Arabesk", 35, 25, 15, 55, 1990, true),
+
+  // Yabancı (4)
   a("weeknd", "The Weeknd", { rnb: 1, pop: 0.5 }, "Alt-R&B", 72, 75, 40, 12, 2019, false),
   a("dualipa", "Dua Lipa", { pop: 1, electronic: 0.3 }, "Dance-Pop", 85, 90, 75, 8, 2020, false),
-  a("billie", "Billie Eilish", { pop: 0.7, indie: 0.5 }, "Alternatif Pop", 45, 60, 30, 35, 2019, false),
-  a("edsheeran", "Ed Sheeran", { pop: 0.8, acoustic: 0.6 }, "Akustik Pop", 50, 65, 60, 70, 2016, false),
-  a("coldplay", "Coldplay", { rock: 0.7, pop: 0.5 }, "Alternatif Rock", 60, 50, 50, 45, 2008, false),
   a("queen", "Queen", { rock: 1 }, "Klasik Rock", 78, 62, 65, 35, 1980, false),
-  a("arcticmonkeys", "Arctic Monkeys", { rock: 0.8, indie: 0.8 }, "Indie Rock", 70, 65, 45, 30, 2013, false),
   a("eminem", "Eminem", { rap: 1 }, "Hip-Hop", 88, 68, 35, 12, 2002, false),
-  a("linkinpark", "Linkin Park", { rock: 0.7, metal: 0.6 }, "Nu-Metal", 88, 45, 30, 12, 2003, false),
-  a("daftpunk", "Daft Punk", { electronic: 1 }, "French House", 80, 90, 72, 5, 2005, false),
 ];
 
 // ───────────────────────────── ŞARKILAR ─────────────────────────────
@@ -164,7 +175,6 @@ export const SONGS: Song[] = [
   { id: "s-kusurabakma", title: "KUSURA BAKMA", artistId: "blok3" },
   { id: "s-nafile", title: "NAFİLE", artistId: "eraymansur" },
   { id: "s-cokagladim", title: "ÇOK AĞLADIM", artistId: "eraymansur" },
-  { id: "s-taktaktak", title: "TAK TAK TAK", artistId: "lvbel" },
   { id: "s-paparazzi", title: "PAPARAZZI", artistId: "uzi" },
   { id: "s-yuceask", title: "Yüce Aşk", artistId: "motive" },
   { id: "s-batikgemi", title: "Batık Gemi", artistId: "semicenk" },
@@ -192,15 +202,34 @@ export const SONGS: Song[] = [
   { id: "s-gonuldagi", title: "Gönül Dağı", artistId: "neset" },
   { id: "s-yazgazeteci", title: "Yaz Gazeteci Yaz", artistId: "selda" },
   { id: "s-feel", title: "Feel", artistId: "mahmutorhan" },
+  // Ek yerli şarkılar
+  { id: "s-sensiz", title: "Sensiz Yapamıyorum", artistId: "uygar" },
+  { id: "s-koptum", title: "Koptum Bu Gece", artistId: "uygar", energy: 70, dance: 70 },
+  { id: "s-janti", title: "Janti", artistId: "muratboz" },
+  { id: "s-uzuleceksin", title: "Üzüleceksin", artistId: "muratboz" },
+  { id: "s-olumsuz", title: "Ölümsüz Aşklar", artistId: "ebrugundes" },
+  { id: "s-yakgel", title: "Yak Gel", artistId: "fundaarar" },
+  { id: "s-catikati", title: "Çatı Katı", artistId: "gokhanturkmen" },
+  { id: "s-olmazlara", title: "Olmazlara Vuruluyorum", artistId: "mertdemir" },
+  { id: "s-derdimolsun", title: "Derdim Olsun", artistId: "reynmen" },
+  { id: "s-leila", title: "Leila", artistId: "reynmen" },
+  { id: "s-aya", title: "AYA", artistId: "murda" },
+  { id: "s-bisonraki", title: "Bi Sonraki Hayatımda Gel", artistId: "murda", energy: 55, valence: 30 },
+  { id: "s-boylekahpe", title: "Böyle Kahpedir Dünya", artistId: "gripin" },
+  { id: "s-durmayagmur", title: "Durma Yağmur Durma", artistId: "gripin" },
+  { id: "s-mayin", title: "Mayın Tarlası", artistId: "sebnemferah" },
+  { id: "s-buaskfazla", title: "Bu Aşk Fazla Sana", artistId: "sebnemferah" },
+  { id: "s-benisen", title: "Beni Sen İnandır", artistId: "pinhani" },
+  { id: "s-dunyaya", title: "Dön Bak Dünyaya", artistId: "pinhani" },
+  { id: "s-bensenicok", title: "Ben Seni Çok Sevdim", artistId: "cemadrian" },
+  { id: "s-endamin", title: "Endamın Yeter", artistId: "kirac" },
+  { id: "s-tasduvarlar", title: "Taş Duvarlar", artistId: "kirac" },
+  { id: "s-kumgibi", title: "Kum Gibi", artistId: "ahmetkaya" },
+  { id: "s-nesevdalar", title: "Ne Sevdalar Yaşadım", artistId: "tatlises" },
+  { id: "s-elimde", title: "Elimde Fotoğrafın", artistId: "bergen" },
   // Yabancı
   { id: "s-blinding", title: "Blinding Lights", artistId: "weeknd", energy: 80, dance: 80, valence: 55 },
   { id: "s-levitating", title: "Levitating", artistId: "dualipa" },
-  { id: "s-badguy", title: "bad guy", artistId: "billie" },
-  { id: "s-perfect", title: "Perfect", artistId: "edsheeran", energy: 35, dance: 45 },
-  { id: "s-yellow", title: "Yellow", artistId: "coldplay" },
   { id: "s-bohemian", title: "Bohemian Rhapsody", artistId: "queen" },
-  { id: "s-doiwanna", title: "Do I Wanna Know?", artistId: "arcticmonkeys", energy: 60 },
   { id: "s-loseyourself", title: "Lose Yourself", artistId: "eminem" },
-  { id: "s-intheend", title: "In the End", artistId: "linkinpark" },
-  { id: "s-getlucky", title: "Get Lucky", artistId: "daftpunk" },
 ];

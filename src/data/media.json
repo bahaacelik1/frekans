@@ -850,5 +850,325 @@
   "ok": true,
   "custom": true,
   "matched": "Özel kart (önizleme yok)"
+ },
+ "uygar": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/76/0b/1d/760b1d05-27e0-796d-619b-6cee96f05112/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/cd/b1/d0cdb149-cecf-cbb0-c3cf-0dfd6d9e477e/mzaf_3572070023728324454.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sensiz-yapam%C4%B1yorum/1627713748?i=1627714223&uo=4",
+  "matched": "Uygar Doğanay — Sensiz Yapamıyorum",
+  "ok": true,
+  "explicit": false
+ },
+ "muratboz": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/54/f5/82/54f582c9-ae47-2a0e-bf85-36680c154c54/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/fe/71/e0fe71c1-9cb1-6902-bb4e-bbb904c92cdd/mzaf_3653174331029637921.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/janti/1097786071?i=1097786505&uo=4",
+  "matched": "Murat Boz — Janti",
+  "ok": true,
+  "explicit": false
+ },
+ "ebrugundes": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/4b/07/ef/4b07ef94-6e27-6117-208f-f3052d7c96d0/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/70/94/0a7094e6-c186-4680-f867-158960144d90/mzaf_15342197574835184652.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/%C3%B6l%C3%BCms%C3%BCz-a%C5%9Fklar/585064742?i=585064796&uo=4",
+  "matched": "Ebru Gündeş — Ölümsüz Aşklar",
+  "ok": true,
+  "explicit": false
+ },
+ "fundaarar": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/8e/f3/95/8ef39542-bcc0-05bf-bdca-902042eacfa9/884385855482.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dd/98/f2/dd98f204-fe2d-a0fd-1038-70a3c62885f0/mzaf_18337390215702014229.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yak-gel/332915920?i=332916966&uo=4",
+  "matched": "Funda Arar — Yak Gel",
+  "ok": true,
+  "explicit": false
+ },
+ "gokhanturkmen": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/71/97/ef/7197efb4-997f-1748-4e8e-564f66da96ec/192562197592.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/b6/09/93b60967-3593-3bbf-c12e-b235ee098b9c/mzaf_8517445022271351298.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/laf%C3%BCg%C3%BCzaf/1347883424?i=1347883534&uo=4",
+  "matched": "Gökhan Türkmen — Lafügüzaf",
+  "ok": true,
+  "explicit": false
+ },
+ "mertdemir": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/17/2b/9d/172b9d55-99f9-675c-37f8-59edeb98c647/198704105210_Cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/b5/c8/82b5c86b-b9cd-8715-b7e0-89a1e844f872/mzaf_18216956466676007979.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/olmazlara-vuruluyorum/1762581508?i=1762581514&uo=4",
+  "matched": "Mert Demir & Duygu Edis — Olmazlara Vuruluyorum",
+  "ok": true,
+  "explicit": false
+ },
+ "reynmen": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/29/86/f5/2986f511-6476-a36c-c954-dac71ef36200/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3d/4a/73/3d4a73a2-eba0-9328-d2c9-be5eede339d8/mzaf_830554441717046763.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sen-var-ya/6779324612?i=6779324624&uo=4",
+  "matched": "Reynmen — Sen Var Ya",
+  "ok": true,
+  "explicit": false
+ },
+ "murda": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/52/06/fd/5206fdab-b34e-89a3-17ba-99eb7ec0682e/194491334376.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/58/b3/ff58b3cd-d858-89c5-004a-2194c1641916/mzaf_15101383313638595846.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/aya/1479689700?i=1479689706&uo=4",
+  "matched": "Murda & Ezhel — AYA",
+  "ok": true,
+  "explicit": false
+ },
+ "gripin": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f4/86/68/f4866809-7005-0ccc-ddb1-f8ec07fbcb84/886448259640.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/c7/37/53c73739-06e9-2023-0b30-defeb4771805/mzaf_10800243401601506130.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/b%C3%B6yle-kahpedir-d%C3%BCnya/1496007634?i=1496007756&uo=4",
+  "matched": "gripin — Böyle Kahpedir Dünya",
+  "ok": true,
+  "explicit": false
+ },
+ "sebnemferah": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/4a/e1/0d/4ae10d27-df0e-d211-2ddd-88186fe00ab2/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/50/43/b8/5043b89d-6cc7-7ff3-9380-b7cbad9d5bbd/mzaf_1393973162681977694.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/may%C4%B1n-tarlas%C4%B1/659539521?i=659539541&uo=4",
+  "matched": "Şebnem Ferah — Mayın Tarlası",
+  "ok": true,
+  "explicit": false
+ },
+ "pinhani": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/54/fb/e6/54fbe69e-6488-6126-1328-2317f9c31e32/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d5/33/16/d533169f-c288-7577-bbf8-cd807c96573f/mzaf_6312325281230956475.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/beni-sen-i-nand%C4%B1r/1068411627?i=1068411992&uo=4",
+  "matched": "Pinhani — Beni Sen İnandır",
+  "ok": true,
+  "explicit": false
+ },
+ "cemadrian": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e5/44/86/e544860f-deaf-8d9f-191f-6702e028bf7a/886449018079.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c0/76/3f/c0763ff0-44e3-18b7-8c20-7f36e6d3a901/mzaf_17273972447241010884.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/k%C3%BCl/1547857411?i=1547857414&uo=4",
+  "matched": "Mark Eliyahu & Cem Adrian — Kül",
+  "ok": true,
+  "explicit": false
+ },
+ "kirac": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a5/c4/bf/a5c4bf84-ddee-9ce4-fe6f-23ff5afebc18/803680840153.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/85/65/24856589-088b-63d7-32f4-9256d4c48a23/mzaf_13789286349493234389.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/endam%C4%B1n-yeter/217215074?i=217215082&uo=4",
+  "matched": "Kıraç — Endamın Yeter",
+  "ok": true,
+  "explicit": false
+ },
+ "ahmetkaya": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1d/a5/bb/1da5bb2a-35c4-f45b-e52a-8a819a96323d/8697980740556_Cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/9b/bd/9d9bbd50-5c9c-79c5-d819-8d9ba45fcf04/mzaf_7434303208788124018.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/%C5%9Fiire-gazele/1856177647?i=1856178031&uo=4",
+  "matched": "Ahmet Kaya — Şiire Gazele",
+  "ok": true,
+  "explicit": false
+ },
+ "tatlises": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music117/v4/ba/fc/26/bafc2680-250e-c3ea-cea9-741d120054fb/191773134396.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/b7/f2/94b7f2e0-d22c-4efb-e356-36a5e7304e0d/mzaf_16836553860638783111.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/senden-insaf-diler-yar%C4%B1n/1236227237?i=1236228579&uo=4",
+  "matched": "İbrahim Tatlıses — Senden Insaf Diler Yarın",
+  "ok": true,
+  "explicit": false
+ },
+ "bergen": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c8/5d/33/c85d334e-9693-602b-9fee-9b28f4696f0f/mzm.nzbkogin.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/96/ad/57/96ad57bb-6e1c-8e83-3382-1d79a77f779a/mzaf_8298912048038154352.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/elimde-foto%C4%9Fraf%C4%B1n/1029076644?i=1029076715&uo=4",
+  "matched": "Bergen — Elimde Fotoğrafın",
+  "ok": true,
+  "explicit": false
+ },
+ "s-sensiz": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/76/0b/1d/760b1d05-27e0-796d-619b-6cee96f05112/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/cd/b1/d0cdb149-cecf-cbb0-c3cf-0dfd6d9e477e/mzaf_3572070023728324454.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/sensiz-yapam%C4%B1yorum/1627713748?i=1627714223&uo=4",
+  "matched": "Uygar Doğanay — Sensiz Yapamıyorum",
+  "ok": true,
+  "explicit": false
+ },
+ "s-koptum": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/7a/46/08/7a460856-df2e-e2f4-6cde-1832c3483003/197189817809.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/a8/4e/a2/a84ea25f-a5f4-53ff-7107-a391f6c3b5d7/mzaf_1552002558798515735.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/koptum-bu-gece/1705856925?i=1705857109&uo=4",
+  "matched": "Uygar Doğanay — Koptum Bu Gece",
+  "ok": true,
+  "explicit": false
+ },
+ "s-janti": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/54/f5/82/54f582c9-ae47-2a0e-bf85-36680c154c54/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/fe/71/e0fe71c1-9cb1-6902-bb4e-bbb904c92cdd/mzaf_3653174331029637921.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/janti/1097786071?i=1097786505&uo=4",
+  "matched": "Murat Boz — Janti",
+  "ok": true,
+  "explicit": false
+ },
+ "s-uzuleceksin": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/1b/82/451b829e-848c-fa5e-52d3-a32712eda29a/8696073003233.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/26/1c/80/261c8024-f0c4-c324-5fc6-fb2bba5a8659/mzaf_4063989057982015116.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/%C3%BCz%C3%BCleceksin/1804131058?i=1804131694&uo=4",
+  "matched": "Murat Boz — Üzüleceksin",
+  "ok": true,
+  "explicit": false
+ },
+ "s-olumsuz": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/4b/07/ef/4b07ef94-6e27-6117-208f-f3052d7c96d0/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/70/94/0a7094e6-c186-4680-f867-158960144d90/mzaf_15342197574835184652.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/%C3%B6l%C3%BCms%C3%BCz-a%C5%9Fklar/585064742?i=585064796&uo=4",
+  "matched": "Ebru Gündeş — Ölümsüz Aşklar",
+  "ok": true,
+  "explicit": false
+ },
+ "s-yakgel": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/8e/f3/95/8ef39542-bcc0-05bf-bdca-902042eacfa9/884385855482.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dd/98/f2/dd98f204-fe2d-a0fd-1038-70a3c62885f0/mzaf_18337390215702014229.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/yak-gel/332915920?i=332916966&uo=4",
+  "matched": "Funda Arar — Yak Gel",
+  "ok": true,
+  "explicit": false
+ },
+ "s-catikati": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c7/80/09/c7800938-b209-7a1d-b96b-c99716de1715/192562596456.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bf/88/13/bf8813d0-1ec6-46b8-eb95-e505b1fe490d/mzaf_17586378391490027676.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/%C3%A7at%C4%B1-kat%C4%B1/1389969760?i=1389970003&uo=4",
+  "matched": "Gökhan Türkmen — Çatı Katı",
+  "ok": true,
+  "explicit": false
+ },
+ "s-olmazlara": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/17/2b/9d/172b9d55-99f9-675c-37f8-59edeb98c647/198704105210_Cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/b5/c8/82b5c86b-b9cd-8715-b7e0-89a1e844f872/mzaf_18216956466676007979.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/olmazlara-vuruluyorum/1762581508?i=1762581514&uo=4",
+  "matched": "Mert Demir & Duygu Edis — Olmazlara Vuruluyorum",
+  "ok": true,
+  "explicit": false
+ },
+ "s-derdimolsun": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/2a/ab/b3/2aabb329-e911-f213-56d1-dee7530cd073/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/8b/08/3d/8b083dea-6673-628c-70b8-22cf4b0a5cf1/mzaf_8695281396719119287.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/derdim-olsun/1450381142?i=1450381152&uo=4",
+  "matched": "Reynmen — Derdim Olsun",
+  "ok": true,
+  "explicit": false
+ },
+ "s-leila": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/14/78/8e/14788e53-1fa1-6def-24c6-8bc41fbd0e0e/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/e6/9d/19e69d66-df58-c387-0968-07a17aa83f67/mzaf_7781168964350266011.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/leila/1496960800?i=1496960808&uo=4",
+  "matched": "Reynmen — Leila",
+  "ok": true,
+  "explicit": false
+ },
+ "s-aya": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/52/06/fd/5206fdab-b34e-89a3-17ba-99eb7ec0682e/194491334376.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/58/b3/ff58b3cd-d858-89c5-004a-2194c1641916/mzaf_15101383313638595846.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/aya/1479689700?i=1479689706&uo=4",
+  "matched": "Murda & Ezhel — AYA",
+  "ok": true,
+  "explicit": false
+ },
+ "s-bisonraki": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/70/59/f9/7059f9a3-ca4e-e3d6-43f0-2f863057c860/602508737794.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/27/b6/8227b658-241b-4517-8f2f-a433ac20b8df/mzaf_14422806802788797046.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bi-sonraki-hayat%C4%B1mda-gel/1495709052?i=1495709053&uo=4",
+  "matched": "Murda & Ezhel — Bi Sonraki Hayatımda Gel",
+  "ok": true,
+  "explicit": false
+ },
+ "s-boylekahpe": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f4/86/68/f4866809-7005-0ccc-ddb1-f8ec07fbcb84/886448259640.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/c7/37/53c73739-06e9-2023-0b30-defeb4771805/mzaf_10800243401601506130.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/b%C3%B6yle-kahpedir-d%C3%BCnya/1496007634?i=1496007756&uo=4",
+  "matched": "gripin — Böyle Kahpedir Dünya",
+  "ok": true,
+  "explicit": false
+ },
+ "s-durmayagmur": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d6/d0/a9/d6d0a95b-0d82-a5aa-68d1-787d76c13a3a/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/9c/59/db9c5927-8141-6e97-290b-ba5c9d88aa1a/mzaf_3814526345283718543.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/durma-ya%C4%9Fmur-durma/585132793?i=585132999&uo=4",
+  "matched": "gripin — Durma Yağmur Durma",
+  "ok": true,
+  "explicit": false
+ },
+ "s-mayin": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/56/74/7f/56747fd8-0277-02f1-0a86-630f8bf210f1/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/46/a8/6c46a841-1efe-4fc8-c878-2adf37fa2e34/mzaf_3230775240334938338.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/may%C4%B1n-tarlas%C4%B1/659586184?i=659586265&uo=4",
+  "matched": "Şebnem Ferah — Mayın Tarlası",
+  "ok": true,
+  "explicit": false
+ },
+ "s-buaskfazla": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1a/a7/52/1aa752a9-0d58-18ff-7bef-30e1b77c431f/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/b6/89/5bb6890b-5895-d45d-6ef6-584348af69fc/mzaf_8960730759609095870.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/bu-a%C5%9Fk-fazla-sana/659539079?i=659539555&uo=4",
+  "matched": "Şebnem Ferah — Bu Aşk Fazla Sana",
+  "ok": true,
+  "explicit": false
+ },
+ "s-benisen": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/54/fb/e6/54fbe69e-6488-6126-1328-2317f9c31e32/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d5/33/16/d533169f-c288-7577-bbf8-cd807c96573f/mzaf_6312325281230956475.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/beni-sen-i-nand%C4%B1r/1068411627?i=1068411992&uo=4",
+  "matched": "Pinhani — Beni Sen İnandır",
+  "ok": true,
+  "explicit": false
+ },
+ "s-dunyaya": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music/6a/f6/2b/mzi.gbswrzqh.tif/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/8d/8b/43/8d8b43d9-9ce9-f549-3163-5a9ce867b75a/mzaf_15113529953401900839.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/d%C3%B6n-bak-d%C3%BCnyaya/392120680?i=392120746&uo=4",
+  "matched": "Pinhani — Dön Bak Dünyaya",
+  "ok": true,
+  "explicit": false
+ },
+ "s-bensenicok": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/c4/ba/d4/c4bad4e5-2217-2da9-681f-85e169745fbf/886449105762.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/18/91/d118914b-94bb-01e2-797a-80210b8c6604/mzaf_2766512296012664857.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ben-seni-%C3%A7ok-sevdim/1554114094?i=1554114698&uo=4",
+  "matched": "Cem Adrian — Ben Seni Çok Sevdim",
+  "ok": true,
+  "explicit": false
+ },
+ "s-endamin": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a5/c4/bf/a5c4bf84-ddee-9ce4-fe6f-23ff5afebc18/803680840153.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/85/65/24856589-088b-63d7-32f4-9256d4c48a23/mzaf_13789286349493234389.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/endam%C4%B1n-yeter/217215074?i=217215082&uo=4",
+  "matched": "Kıraç — Endamın Yeter",
+  "ok": true,
+  "explicit": false
+ },
+ "s-tasduvarlar": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/7c/a6/fd/7ca6fdfd-777c-5e5b-9479-e3ad36e5fdac/191018311889.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/be/57/28be57e3-bf6f-3648-cb14-fa4679969e97/mzaf_10152760455972024629.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ta%C5%9F-duvarlar/1163769363?i=1163770017&uo=4",
+  "matched": "Kıraç — Taş Duvarlar",
+  "ok": true,
+  "explicit": false
+ },
+ "s-kumgibi": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e4/8e/91/e48e91e4-a6e4-0097-4e41-a9bf5b81aa87/mzi.wvazrfwq.tif/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e6/d5/3e/e6d53ee6-b06d-529a-8590-c2c9157f9471/mzaf_13300382795622650868.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/kum-gibi/402629192?i=402629306&uo=4",
+  "matched": "Ahmet Kaya — Kum Gibi",
+  "ok": true,
+  "explicit": false
+ },
+ "s-nesevdalar": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/63/46/50/634650a6-bfb3-4a5f-73fb-4b56609dfd10/8699466000659.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/cb/c5/48cbc524-4745-7b13-8521-b2251a07004b/mzaf_15226210084941586412.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/ne-sevdalar-ya%C5%9Fad%C4%B1m/1804132388?i=1804132872&uo=4",
+  "matched": "İbrahim Tatlıses — Ne Sevdalar Yaşadım",
+  "ok": true,
+  "explicit": false
+ },
+ "s-elimde": {
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c8/5d/33/c85d334e-9693-602b-9fee-9b28f4696f0f/mzm.nzbkogin.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/96/ad/57/96ad57bb-6e1c-8e83-3382-1d79a77f779a/mzaf_8298912048038154352.plus.aac.p.m4a",
+  "url": "https://music.apple.com/tr/album/elimde-foto%C4%9Fraf%C4%B1n/1029076644?i=1029076715&uo=4",
+  "matched": "Bergen — Elimde Fotoğrafın",
+  "ok": true,
+  "explicit": false
  }
 }
