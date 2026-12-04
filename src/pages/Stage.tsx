@@ -11,8 +11,8 @@ import QRCode from "qrcode";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "../components/Avatar";
 import { Brand } from "../components/Brand";
-import { helalStats, liveStats } from "../lib/stats";
-import { ARTIST_ITEMS, nextDuel, type Pick as MPick } from "../lib/music";
+import { genreShare, helalStats, liveStats, pickCount, topItems, type TopItem } from "../lib/stats";
+import { ARTIST_ITEMS, SONG_ITEMS, nextDuel, type Pick as MPick } from "../lib/music";
 import { setPhase, useGameState, useGroups, useParticipants, useQuizState, type Participant, type QuizState } from "../lib/firebase";
 import { QUESTION_TIME, callGroup as doCall, currentQid, giveHint, isAwarded, markCorrect, nextQuestion, revealAnswer, timeLeft } from "../lib/quizActions";
 import type { Group } from "../lib/grouping";
@@ -41,7 +41,7 @@ export default function Stage() {
       <div className="bg-glow" />
       <SafeScene>
         <Scene3D
-          vinyl={phase !== "quiz"}
+          vinyl={phase === "lobby" || phase === "groups" || phase === "end"}
           vinylPos={phase === "groups" || phase === "end" ? [4.2, 2.2, -3] : [2.6, 0, 0]}
           vinylScale={phase === "groups" || phase === "end" ? 0.6 : 1.25}
           particles={900}
@@ -54,7 +54,8 @@ export default function Stage() {
         </div>
         <AnimatePresence mode="wait">
           <motion.div key={phase} className="stack grow" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5 }}>
-            {(phase === "lobby" || phase === "game1" || phase === "game2") && <LobbyStage phase={phase} participants={participants} />}
+            {phase === "lobby" && <LobbyStage phase={phase} participants={participants} />}
+            {(phase === "game1" || phase === "game2") && <GameStage phase={phase} participants={participants} />}
             {phase === "groups" && <GroupsStage groups={groups} />}
             {phase === "quiz" && <QuizStage groups={groups} quiz={quiz} />}
             {phase === "end" && <Leaderboard groups={groups} big />}
@@ -74,7 +75,15 @@ function demoParticipants(n: number): Participant[] {
       if (!d) break;
       picks.push(Math.random() < 0.6 ? { w: d[0].id, l: d[1].id } : { w: d[1].id, l: d[0].id });
     }
-    out.push({ uid: "d" + i, name: "Demo " + i, avatar: i % 8, seed: i, g1: { picks, skipped: [], done: i % 3 === 0 } });
+    const p2: MPick[] = [];
+    const g2n = Number(new URLSearchParams(location.search).get("g2") ?? 0);
+    for (let r = 0; r < g2n; r++) {
+      const d = nextDuel(SONG_ITEMS, p2, [], 99 + i * 17);
+      if (!d) break;
+      p2.push(Math.random() < 0.6 ? { w: d[0].id, l: d[1].id } : { w: d[1].id, l: d[0].id });
+    }
+    const fin = Number(new URLSearchParams(location.search).get("fin") ?? 0);
+    out.push({ uid: "d" + i, name: "Demo " + i, avatar: i % 8, seed: i, g1: { picks, skipped: [], done: fin ? true : i % 3 === 0 }, g2: { picks: p2, skipped: [], done: fin ? p2.length >= 20 : false } });
   }
   return out;
 }
@@ -310,5 +319,135 @@ function Timer({ left, color }: { left: number; color: string }) {
         strokeDasharray={c} strokeDashoffset={c * (1 - left / QUESTION_TIME)} transform="rotate(-90 70 70)" style={{ transition: "stroke-dashoffset .25s linear" }} />
       <text x="70" y="82" textAnchor="middle" fill="#fff" fontFamily="Righteous" fontSize="40">{left}</text>
     </svg>
+  );
+}
+
+// ─── Oyun sırasında canlı pano / oyun bitince sonuç kürsüsü ───
+function GameStage({ phase, participants }: { phase: "game1" | "game2"; participants: Participant[] }) {
+  const [qr, setQr] = useState("");
+  useEffect(() => { QRCode.toDataURL(joinUrl(), { width: 260, margin: 1, color: { dark: "#07070f", light: "#ffffff" } }).then(setQr); }, []);
+  const game = phase === "game1" ? "g1" : "g2";
+  const n = participants.length;
+  const done = participants.filter((p) => p[game]?.done).length;
+  const finished = n > 0 && done >= Math.max(1, Math.ceil(n * 0.9));
+  // 2. oyun yeni başladıysa ekran boş kalmasın: 1. oyunun sonuçlarını göster
+  const showPrev = phase === "game2" && pickCount(participants, "g2") < 12 && pickCount(participants, "g1") > 0;
+  const view: "g1" | "g2" = showPrev ? "g1" : game;
+  const top = useMemo(() => topItems(participants, view, 8), [participants, view]);
+  const genres = useMemo(() => genreShare(participants, view), [participants, view]);
+  const stats = useMemo(() => liveStats(participants, game), [participants, game]);
+  const helal = useMemo(() => helalStats(participants), [participants]);
+  const champ1 = useMemo(() => (phase === "game2" && !showPrev ? topItems(participants, "g1", 1)[0] : null), [participants, phase, showPrev]);
+  const [si, setSi] = useState(0);
+  useEffect(() => { const t = setInterval(() => setSi((i) => i + 1), 6000); return () => clearInterval(t); }, []);
+  const stat = stats.length ? stats[si % stats.length] : null;
+  const podium = finished || showPrev;
+  const noun = view === "g1" ? "sanatçılar" : "şarkılar";
+  const title = showPrev
+    ? "1. Oyunun Sonuçları"
+    : finished
+      ? `${phase === "game1" ? "1" : "2"}. Oyun Sonuçları 🏆`
+      : phase === "game1" ? "1. Oyun: Sanatçı Düellosu" : "2. Oyun: Şarkı & Tür Düellosu";
+
+  return (
+    <div className="gs">
+      <div className="row gap-24" style={{ alignItems: "flex-end", justifyContent: "space-between" }}>
+        <div className="stack gap-8">
+          <span className="eyebrow" style={{ fontSize: 16 }}>
+            {showPrev ? "2. oyun başladı · bu arada" : finished ? "Final" : <><span className="pulse-dot" /> Canlı</>}
+          </span>
+          <h1 className="display" style={{ fontSize: "clamp(40px, 4.6vw, 76px)" }}>{title}</h1>
+        </div>
+        <div className="row gap-16" style={{ alignItems: "center" }}>
+          <div className="stack gap-8" style={{ minWidth: 230 }}>
+            <div className="row" style={{ justifyContent: "space-between", fontSize: 18 }}>
+              <span className="muted">{phase === "game1" ? "1." : "2."} oyunu bitiren</span><b>{done}/{n}</b>
+            </div>
+            <div className="bar" style={{ height: 12 }}><motion.div animate={{ width: `${n ? (done / n) * 100 : 0}%` }} style={{ background: "#22c55e" }} /></div>
+            <span className="muted" style={{ fontSize: 14 }}>Geç kalan? Okut, katıl →</span>
+          </div>
+          {qr && <img src={qr} width={110} height={110} alt="Katılım QR kodu" style={{ borderRadius: 14, background: "#fff", padding: 6 }} />}
+        </div>
+      </div>
+
+      <div className="gs-grid">
+        <div className="gs-card stack gap-12">
+          <span className="gs-label">{podium ? `En çok seçilen ${noun}` : `Canlı Top 8 · en çok seçilen ${noun}`}</span>
+          {top.length === 0 && <div className="muted" style={{ fontSize: 22, padding: "40px 0" }}>İlk seçimler bekleniyor… 🎧</div>}
+          {podium && top.length >= 3 && <Podium items={top.slice(0, 3)} />}
+          <div className="stack gap-8">
+            {(podium && top.length >= 3 ? top.slice(3, 7) : top).map((t, i) => (
+              <motion.div key={t.id} layout transition={{ type: "spring", stiffness: 260, damping: 28 }} className="top-row">
+                <span className="top-rank">{(podium && top.length >= 3 ? 4 : 1) + i}</span>
+                <span className="top-art" style={{ backgroundImage: t.art ? `url(${t.art})` : undefined }} />
+                <div className="stack grow" style={{ minWidth: 0 }}>
+                  <div className="row" style={{ justifyContent: "space-between", gap: 12 }}>
+                    <b className="top-title">{t.title} <small style={{ fontSize: 14, fontWeight: 500, opacity: 0.55 }}>{t.subtitle}</small></b>
+                    <span className="top-num">{t.wins} <small>seçim · %{t.rate}</small></span>
+                  </div>
+                  <div className="bar" style={{ height: 8 }}>
+                    <motion.div animate={{ width: `${(t.wins / top[0].wins) * 100}%` }} transition={{ duration: 0.8 }} style={{ background: "linear-gradient(90deg,#22c55e,#a78bfa)" }} />
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div className="stack gap-16">
+          {phase === "game1" && helal.yes + helal.no > 0 && (
+            <motion.div key={helal.yes} className="helal-chip" initial={{ scale: 1.2 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 12 }}>
+              🧕 Helalfest: <span style={{ color: "#4ade80" }}>{helal.yes} cesur seçim</span> · <span style={{ color: "#f472b6" }}>{helal.no} ret</span>
+            </motion.div>
+          )}
+          {champ1 && (
+            <div className="gs-card row gap-16" style={{ alignItems: "center" }}>
+              <span className="top-art" style={{ width: 64, height: 64, backgroundImage: champ1.art ? `url(${champ1.art})` : undefined }} />
+              <div className="stack"><span className="gs-label">1. oyunun şampiyonu 👑</span><b style={{ fontSize: 26 }}>{champ1.title}</b></div>
+            </div>
+          )}
+          <AnimatePresence mode="wait">
+            {stat && !showPrev && (
+              <motion.div key={stat.k + stat.v} className="live-stat" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} transition={{ duration: 0.45 }}>
+                <div className="k"><span className="pulse-dot" /> {stat.k}</div>
+                <div className="v">{stat.v}</div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          {genres.length > 0 && (
+            <div className="gs-card stack gap-12">
+              <span className="gs-label">Salonun tür haritası</span>
+              {genres.map((x) => (
+                <div key={x.g} className="stack gap-4">
+                  <div className="row" style={{ justifyContent: "space-between", fontSize: 18, fontWeight: 600 }}>
+                    <span>{GENRE_META[x.g].label}</span><span className="muted">%{x.pct}</span>
+                  </div>
+                  <div className="bar" style={{ height: 10 }}><motion.div animate={{ width: `${x.pct}%` }} transition={{ duration: 0.8 }} style={{ background: GENRE_META[x.g].color }} /></div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Podium({ items }: { items: TopItem[] }) {
+  const order = [items[1], items[0], items[2]];
+  const h = [70, 100, 50];
+  const medal = ["🥈", "🥇", "🥉"];
+  return (
+    <div className="podium">
+      {order.map((t, i) => (
+        <motion.div key={t.id} className="podium-col" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: [0.5, 1.1, 0.2][i], type: "spring", stiffness: 120, damping: 14 }}>
+          <span className="podium-art" style={{ backgroundImage: t.art ? `url(${t.art})` : undefined, width: i === 1 ? 100 : 76, height: i === 1 ? 100 : 76 }} />
+          <b className="podium-name" style={{ fontSize: i === 1 ? 28 : 22 }}>{t.title}</b>
+          <span className="muted" style={{ fontSize: 13 }}>{t.subtitle}</span>
+          <span className="muted" style={{ fontSize: 15 }}>{t.wins} seçim · %{t.rate}</span>
+          <div className="podium-step" style={{ height: h[i] }}><span>{medal[i]}</span></div>
+        </motion.div>
+      ))}
+    </div>
   );
 }

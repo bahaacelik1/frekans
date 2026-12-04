@@ -42,8 +42,7 @@ export function liveStats(ps: Participant[], game: "g1" | "g2"): LiveStat[] {
   const crushed = pairs.filter((x) => x.n >= 3).map((x) => ({ ...x, r: Math.max(x.na, x.nb) / x.n })).sort((x, y) => y.r - x.r || y.n - x.n)[0];
   if (crushed) {
     const [w, l, nw] = crushed.na >= crushed.nb ? [crushed.a, crushed.b, crushed.na] : [crushed.b, crushed.a, crushed.nb];
-    const pc = Math.round((nw / crushed.n) * 100);
-    out.push({ k: "Ezici zafer", v: `${name(w)} %${pc}  —  %${100 - pc} ${name(l)}` });
+    out.push({ k: "Ezici zafer", v: `${name(w)}  ${nw} – ${crushed.n - nw}  ${name(l)}` });
   }
   // En tartışmalı düello
   const split = pairs.filter((x) => x.n >= 4).sort((x, y) => Math.abs(x.na - x.nb) / x.n - Math.abs(y.na - y.nb) / y.n || y.n - x.n)[0];
@@ -57,3 +56,41 @@ export function liveStats(ps: Participant[], game: "g1" | "g2"): LiveStat[] {
   out.push({ k: "Toplam düello", v: `${total} seçim yapıldı` });
   return out;
 }
+
+export interface TopItem { id: string; title: string; subtitle: string; art?: string; wins: number; shown: number; rate: number }
+
+/** En çok seçilenler (Helalfest hariç, onun kendi sayacı var) */
+export function topItems(ps: Participant[], game: "g1" | "g2", n = 8): TopItem[] {
+  const wins: Record<string, number> = {};
+  const shown: Record<string, number> = {};
+  for (const p of ps) for (const x of p[game]?.picks ?? []) {
+    wins[x.w] = (wins[x.w] ?? 0) + 1;
+    shown[x.w] = (shown[x.w] ?? 0) + 1;
+    shown[x.l] = (shown[x.l] ?? 0) + 1;
+  }
+  return Object.keys(wins)
+    .filter((id) => id !== "helalfest" && ITEM_BY_ID[id])
+    .map((id) => {
+      const it = ITEM_BY_ID[id];
+      return { id, title: it.title, subtitle: it.kind === "song" ? it.subtitle : it.sub, art: it.media.art, wins: wins[id], shown: shown[id], rate: Math.round((wins[id] / shown[id]) * 100) };
+    })
+    .sort((a, b) => b.wins - a.wins || b.rate - a.rate)
+    .slice(0, n);
+}
+
+/** Seçilenlerin tür dağılımı (yüzde) */
+export function genreShare(ps: Participant[], game: "g1" | "g2", n = 6) {
+  const c: Record<string, number> = {};
+  let total = 0;
+  for (const p of ps) for (const x of p[game]?.picks ?? []) {
+    const it = ITEM_BY_ID[x.w];
+    if (!it || x.w === "helalfest") continue;
+    const g = mainGenre(it.genres);
+    c[g] = (c[g] ?? 0) + 1;
+    total++;
+  }
+  return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, n)
+    .map(([g, v]) => ({ g: g as keyof typeof GENRE_META, pct: Math.round((v / Math.max(1, total)) * 100) }));
+}
+
+export const pickCount = (ps: Participant[], game: "g1" | "g2") => ps.reduce((s, p) => s + (p[game]?.picks?.length ?? 0), 0);
