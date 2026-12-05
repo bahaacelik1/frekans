@@ -32,6 +32,11 @@ export interface Group {
   favArtists: string[];
   traits: { energy: number; valence: number; acoustic: number; dance: number; year: number; local: number };
   score: number;
+  /** Buluşma kodu: holder'ın kartında görünür, diğerleri girer */
+  code?: string;
+  holder?: string;
+  /** Kodu doğru giren üyeler (admin ekranı açıkken eşitlenir) */
+  found?: string[];
 }
 
 export const GROUP_COLORS = [

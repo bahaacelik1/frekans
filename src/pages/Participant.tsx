@@ -6,7 +6,7 @@ import { Avatar, AVATARS } from "../components/Avatar";
 import { Brand } from "../components/Brand";
 import { Confetti } from "../components/Confetti";
 import {
-  ensureAnon, joinGame, phaseAtLeast, saveGame, saveLooks, useAuthUser, useGameState, useGroup, useGroupByMember, useParticipant,
+  ensureAnon, joinGame, phaseAtLeast, saveGame, saveLooks, saveMeet, useAuthUser, useGameState, useGroup, useGroupByMember, useParticipant,
   type Participant as P, type Phase,
 } from "../lib/firebase";
 import type { Group } from "../lib/grouping";
@@ -45,6 +45,7 @@ export default function ParticipantApp() {
   if (demo) {
     const g = { id: "g07", index: 7, name: "Dengeli Popçular", color: "#22c55e", compat: 88, topGenres: ["pop", "rap"], favArtists: ["tarkan", "sezen"], score: 0,
       traits: { energy: 60, valence: 50, acoustic: 30, dance: 70, year: 2012, local: 90 },
+      code: "482913", holder: new URLSearchParams(location.search).get("demoGroup") === "holder" ? "me" : "x", found: [],
       members: [{ uid: "me", name: "Baha Ç", avatar: 5, label: "Dengeli Popçular" },
         { uid: "x", name: "Elif K", avatar: 2, label: "Hareketli Popçular", fun: "🤫 Gizli Arabeskçi", looks: { gender: "Kadın", age: "26", height: "160–170", hair: "Kahverengi" } }] } as Group;
     view = <MyGroup g={g} uid="me" called={false} />; viewKey = "demo"; showVinyl = false;
@@ -54,7 +55,7 @@ export default function ParticipantApp() {
   else if (p === null) { view = <Join uid={user.uid} />; viewKey = "join"; }
   else if (COLLECT_LOOKS && !looksComplete(p.looks)) { view = <LooksForm p={p} />; viewKey = "looks"; }
   // 1) Eşleşmesi yayınlandıysa her şeyden önce grup kartı (oyunu yarım kalsa bile)
-  else if (gid && myGroup) { view = <MyGroup g={myGroup} uid={p.uid} called={state.called === gid && phase === "quiz"} />; viewKey = "group-" + gid; showVinyl = false; }
+  else if (gid && myGroup) { view = <MyGroup g={myGroup} uid={p.uid} meet={p.meet} called={state.called === gid && phase === "quiz"} />; viewKey = "group-" + gid; showVinyl = false; }
   else if (gid) { view = <Center><div className="stack gap-12" style={{ alignItems: "center" }}><div className="spinner" /><span className="muted">Eşin yükleniyor…</span></div></Center>; viewKey = "group-load"; }
   // 2) Oyunlar — yalnızca ilgili aşama açıldıysa
   else if (phaseAtLeast(phase, "game1") && !p.g1?.done) { view = <Game key="g1" game="g1" p={p} />; viewKey = "g1"; showVinyl = false; }
@@ -469,8 +470,127 @@ function Axis({ l, r, v }: { l: string; r: string; v: number }) {
   );
 }
 
+// ─── Buluşma kodu ───
+/**
+ * Takımda bir kişinin kartında 6 haneli kod görünür; diğer herkes o kişiyi bulup kodu girer.
+ * Herkes girince takım buluşması tamamlanır (admin ekranında da görünür).
+ */
+function MeetCode({ g, uid, meet }: { g: Group; uid: string; meet?: P["meet"] }) {
+  const isHolder = g.holder === uid;
+  const holder = g.members.find((m) => m.uid === g.holder);
+  const others = g.members.filter((m) => m.uid !== g.holder);
+  const mineOk = isHolder || (meet?.gid === g.id && meet.code === g.code);
+  const [val, setVal] = useState("");
+  const [bad, setBad] = useState(false);
+  const [localOk, setLocalOk] = useState(false);
+  const found = new Set(g.found ?? []);
+  if ((mineOk || localOk) && !isHolder) found.add(uid);
+  const complete = others.every((m) => found.has(m.uid));
+  const [netErr, setNetErr] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const doneKey = `frekans-meet-${g.id}-${g.code}`;
+  const [party, setParty] = useState(false);
+  useEffect(() => {
+    if (complete && !sessionStorage.getItem(doneKey)) {
+      sessionStorage.setItem(doneKey, "1");
+      setParty(true);
+      if (navigator.vibrate) navigator.vibrate([60, 40, 60, 40, 240]);
+      const t = setTimeout(() => setParty(false), 2600);
+      return () => clearTimeout(t);
+    }
+  }, [complete, doneKey]);
+
+  const submit = async (code: string) => {
+    if (code.length !== 6 || saving) return;
+    if (code !== g.code) {
+      setBad(true);
+      if (navigator.vibrate) navigator.vibrate(200);
+      setTimeout(() => { setBad(false); setVal(""); }, 900);
+      return;
+    }
+    setSaving(true);
+    setLocalOk(true);
+    setNetErr(false);
+    // geliştirme demosunda (?demoGroup) veritabanına yazılmaz
+    const demo = import.meta.env.DEV && new URLSearchParams(location.search).has("demoGroup");
+    try { if (!demo) await saveMeet(uid, g.id, code); } catch { setLocalOk(false); setNetErr(true); }
+    setSaving(false);
+  };
+
+  const box = (children: ReactNode) => (
+    <motion.div className="card meet-card stack gap-12" style={{ borderColor: complete ? "#4ade80" : g.color }}
+      initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+      {party && <Confetti count={60} emoji={["🤝", "🎉", "🔓", "✨"]} />}
+      {children}
+    </motion.div>
+  );
+
+  const progress = g.members.length > 2 && (
+    <div className="stack gap-4">
+      {others.map((m) => (
+        <div key={m.uid} className="row gap-8" style={{ alignItems: "center", fontSize: 15 }}>
+          <span style={{ width: 22, textAlign: "center" }}>{found.has(m.uid) ? "✅" : "⏳"}</span>
+          <span style={{ fontWeight: found.has(m.uid) ? 700 : 500, opacity: found.has(m.uid) ? 1 : 0.7 }}>{m.uid === uid ? "Sen" : m.name}</span>
+        </div>
+      ))}
+    </div>
+  );
+
+  if (complete) {
+    return box(
+      <div className="stack gap-8 center" style={{ alignItems: "center" }}>
+        <span style={{ fontSize: 44 }}>🤝</span>
+        <strong className="display" style={{ fontSize: 26 }}>Takım tamam!</strong>
+        <span className="muted">Hepiniz birbirinizi buldunuz. Frekansınız kilitlendi 🔒</span>
+      </div>
+    );
+  }
+
+  if (isHolder) {
+    return box(
+      <>
+        <span className="eyebrow">🔑 Buluşma kodu sende</span>
+        <div className="meet-code" style={{ color: g.color }}>{g.code!.slice(0, 3)} {g.code!.slice(3)}</div>
+        <span className="muted" style={{ fontSize: 14 }}>
+          {g.members.length === 2 ? "Eşin seni bulduğunda bu kodu kendi telefonuna girecek." : "Takım arkadaşların seni bulduğunda bu kodu kendi telefonlarına girecek."} Kimseye uzaktan söyleme, önce yüz yüze tanışın 😉
+        </span>
+        {g.members.length === 2
+          ? <span style={{ fontWeight: 700 }}>⏳ {others[0]?.name} kodu bekliyor</span>
+          : progress}
+      </>
+    );
+  }
+
+  if (mineOk || localOk) {
+    return box(
+      <>
+        <span className="eyebrow" style={{ color: "#4ade80" }}>✅ Kod doğru</span>
+        <strong style={{ fontSize: 18 }}>{holder?.name} ile buluştun!</strong>
+        <span className="muted" style={{ fontSize: 14 }}>Takımın diğer üyeleri de kodu girince takım tamamlanacak.</span>
+        {progress}
+      </>
+    );
+  }
+
+  return box(
+    <>
+      <span className="eyebrow">🔒 Buluşma kodu</span>
+      <span style={{ fontSize: 15 }}>
+        Kod <strong>{holder?.name}</strong> adlı takım arkadaşının telefonunda. Onu aşağıdaki bilgilerle bul, kodu iste ve buraya gir.
+      </span>
+      <motion.input className={`meet-input ${bad ? "bad" : ""}`} inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="••••••"
+        value={val} aria-label="6 haneli buluşma kodu"
+        animate={bad ? { x: [0, -10, 10, -8, 8, 0] } : { x: 0 }} transition={{ duration: 0.4 }}
+        onChange={(e) => { const v = e.target.value.replace(/\D/g, "").slice(0, 6); setVal(v); if (v.length === 6) submit(v); }} />
+      {bad && <span className="error" style={{ margin: 0, fontWeight: 700 }}>Kod yanlış, tekrar dene.</span>}
+      {netErr && <span className="error" style={{ margin: 0, fontWeight: 700 }}>Kod doğru ama kaydedilemedi. İnternetini kontrol edip tekrar gir.</span>}
+      {progress}
+    </>
+  );
+}
+
 // ─── Grup kartı ───
-function MyGroup({ g, uid, called }: { g: Group; uid: string; called: boolean }) {
+function MyGroup({ g, uid, called, meet }: { g: Group; uid: string; called: boolean; meet?: P["meet"] }) {
   // İlk açılışta 3 sn "frekans taranıyor" draması, sonra konfetiyle eş açılır (her eşleşmede bir kez)
   const key = `frekans-reveal-${g.id}-${g.members.map((m) => m.uid).join(",")}`;
   const [phase, setPhase] = useState<"scan" | "boom" | "done">(() => (sessionStorage.getItem(key) ? "done" : "scan"));
@@ -512,6 +632,7 @@ function MyGroup({ g, uid, called }: { g: Group; uid: string; called: boolean })
         </motion.div>
       )}
       <span className="eyebrow">{g.members.length === 2 ? "Frekans eşin bulundu" : "Frekans eşlerin bulundu"}</span>
+      {g.code && g.holder && <MeetCode g={g} uid={uid} meet={meet} />}
       {g.members.filter((m) => m.uid !== uid).map((m, i) => (
         <motion.div key={m.uid} className="card partner-card stack gap-12" style={{ borderColor: g.color }}
           initial={{ opacity: 0, y: 20, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.15 + i * 0.1, type: "spring", stiffness: 140, damping: 16 }}>

@@ -1,10 +1,10 @@
 import { isOutdated } from "../lib/version";
 import { Download, FlaskConical, LogOut, MonitorPlay, Shuffle, Trash2, Upload, Wand2, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Avatar } from "../components/Avatar";
 import { Brand } from "../components/Brand";
 import {
-  adminLogin, clearGroups, isAdminUser, logout, publishGroups, removeParticipant, resetAll, setPhase,
+  adminLogin, clearGroups, isAdminUser, logout, publishGroups, removeParticipant, resetAll, setPhase, syncFound,
   useAuthUser, useGameState, useGroups, useParticipants, type Phase,
 } from "../lib/firebase";
 import { makeGroups, overallCompat, summarize, type Group, type Member } from "../lib/grouping";
@@ -133,6 +133,27 @@ export default function Admin() {
 
   const shown = preview ?? published;
 
+  // Buluşma kodu: kodu doğru girenler (katılımcı kaydından) → tamamlanan takımlar
+  const metOf = useMemo(() => {
+    const pm = new Map(participants.map((p) => [p.uid, p]));
+    const out: Record<string, string[]> = {};
+    published.forEach((g) => {
+      out[g.id] = g.code ? g.members.filter((m) => m.uid !== g.holder && pm.get(m.uid)?.meet?.gid === g.id && pm.get(m.uid)?.meet?.code === g.code).map((m) => m.uid) : [];
+    });
+    return out;
+  }, [participants, published]);
+  const withCode = published.filter((g) => g.code);
+  const doneTeams = withCode.filter((g) => metOf[g.id].length >= g.members.length - 1).length;
+  // Kod sahibinin telefonu diğerlerinin kaydını okuyamaz; durumu grup belgesine aktar
+  useEffect(() => {
+    published.forEach((g) => {
+      if (!g.code) return;
+      const met = metOf[g.id];
+      const cur = g.found ?? [];
+      if (met.length !== cur.length || met.some((u) => !cur.includes(u))) syncFound(g.id, met).catch(() => {});
+    });
+  }, [metOf, published]);
+
   return (
     <>
       <div className="bg-glow" />
@@ -243,6 +264,7 @@ export default function Admin() {
                 <div className="row gap-16 wrap">
                   <span className="pill">{preview ? "Önizleme" : "Yayında"} · {shown.length} grup</span>
                   <span className="pill">Ortalama uyum %{overallCompat(shown)}</span>
+                  {!preview && withCode.length > 0 && <span className="pill" style={{ color: "#4ade80", fontWeight: 700 }}>🤝 Buluşan takım {doneTeams}/{withCode.length}</span>}
                   {preview && <span className="helper">Bir kişiyi taşımak için adına, sonra hedef gruba dokun.</span>}
                 </div>
               )}
@@ -261,10 +283,20 @@ export default function Admin() {
                     {g.members.map((m) => (
                       <button key={m.uid} className={`chip ${selected === m.uid ? "selected" : ""}`} title={m.label}
                         onClick={(e) => { if (!preview) return; e.stopPropagation(); setSelected(selected === m.uid ? null : m.uid); }}>
-                        <Avatar i={m.avatar} size={22} /> {m.name}
+                        <Avatar i={m.avatar} size={22} /> {m.name}{!preview && g.holder === m.uid ? " 🔑" : ""}{!preview && metOf[g.id]?.includes(m.uid) ? " ✓" : ""}
                       </button>
                     ))}
                   </div>
+                  {!preview && g.code && (() => {
+                    const n = metOf[g.id].length, need = g.members.length - 1, ok = n >= need;
+                    const holder = g.members.find((m) => m.uid === g.holder)?.name;
+                    return (
+                      <div className="stack gap-4">
+                        <span style={{ fontSize: 14, fontWeight: 700, color: ok ? "#4ade80" : "#fbbf24" }}>{ok ? "🤝 Takım buluştu" : `⏳ Kod girildi ${n}/${need}`}</span>
+                        <span className="muted" style={{ fontSize: 12 }}>Kod {g.code} · {holder}</span>
+                      </div>
+                    );
+                  })()}
                   {!preview && <span className="muted" style={{ fontSize: 13 }}>Skor: {g.score}</span>}
                 </div>
               ))}

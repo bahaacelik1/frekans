@@ -64,6 +64,8 @@ export interface Participant {
   profile?: Profile;
   groupId?: string | null;
   looks?: Looks;
+  /** Takım buluşma kodu girişi */
+  meet?: { gid: string; code: string };
 }
 
 // ─── Auth ───
@@ -178,6 +180,22 @@ export async function publishGroups(groups: Group[]) {
   const newIds = new Set(clean.map((g) => g.id));
   const assign: Record<string, string> = {};
   clean.forEach((g) => g.members.forEach((m) => (assign[m.uid] = g.id)));
+  // Buluşma kodu: üyeleri değişmeyen grubun kodu korunur, diğerlerine yeni kod üretilir
+  const prev = new Map(old.docs.map((d) => [d.id, d.data() as Group]));
+  const key = (g: Group) => g.members.map((m) => m.uid).sort().join(",");
+  const used = new Set<string>();
+  clean.forEach((g) => {
+    const o = prev.get(g.id);
+    if (o?.code && o.holder && key(o) === key(g) && !used.has(o.code)) { g.code = o.code; g.holder = o.holder; g.found = o.found ?? []; }
+    else {
+      let c = "";
+      do c = String(Math.floor(100000 + Math.random() * 900000)); while (used.has(c));
+      g.code = c;
+      g.holder = g.members[Math.floor(Math.random() * g.members.length)]?.uid;
+      g.found = [];
+    }
+    used.add(g.code);
+  });
   const b = writeBatch(db);
   clean.forEach((g) => b.set(doc(db, "groups", g.id), g));
   old.docs.filter((d) => !newIds.has(d.id)).forEach((d) => b.delete(d.ref));
@@ -185,6 +203,10 @@ export async function publishGroups(groups: Group[]) {
   await b.commit();
   return Object.keys(assign).length;
 }
+/** Katılımcı doğru kodu girince kendi kaydına yazar (mevcut kurallarla çalışır) */
+export const saveMeet = (uid: string, gid: string, code: string) => updateDoc(doc(db, "participants", uid), { meet: { gid, code } });
+/** Admin ekranı, kodu girenleri grup belgesine aktarır → kod sahibinin telefonunda ✓ görünür */
+export const syncFound = (gid: string, found: string[]) => updateDoc(doc(db, "groups", gid), { found });
 export async function clearGroups() {
   const old = await getDocs(collection(db, "groups"));
   const b = writeBatch(db);

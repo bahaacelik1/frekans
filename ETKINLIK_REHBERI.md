@@ -18,6 +18,7 @@ Yönetici ve sahne sayfalarına Firebase'de oluşturduğun e-posta/şifre ile gi
 3. **1. Oyun:** Sanatçı Düellosu (20 tur, yaklaşık 3 dakika). Sahnede "bitirdi" sayacı görünür.
 4. **2. Oyun:** Şarkı & Tür Düellosu (20 tur). İsteyen önizleme dinleyebilir.
 5. **Eşleştir:** *Eşleştir* (herkes ikili eşleşir; tek sayıda kişide bir grup 3 kişi olur). Gerekirse bir kişinin adına, sonra hedef gruba dokunarak taşı → *Yayınla*. Herkesin telefonunda eşleşme kartı açılır (oyunu yarım kalanlar dahil), sahnede tüm eşleşmeler görünür.
+   - **Buluşma kodu:** Her takımda rastgele bir kişinin kartında 6 haneli kod çıkar (admin panelinde 🔑 ile işaretli). Diğer üyeler kartlarındaki bilgilerle o kişiyi bulur, kodu kendi telefonlarına girer. Herkes girince takım "Takım tamam! 🤝" olur. Admin panelinde her grupta "Kod girildi 1/2" ya da "🤝 Takım buluştu", üstte de "Buluşan takım X/Y" görünür. Kodu tutan kişinin telefonundaki ✓'ler admin paneli açıkken güncellenir, bu yüzden admin sekmesini kapatma.
 6. **Söz Düellosu:** Bir grubu çağır (sahneden ya da admin panelindeki **Cevap anahtarı** kartından). O grubun telefonlarında "sahneye çağrıldınız" uyarısı çıkar.
    - **Cevap anahtarı** yalnızca admin panelinde görünür: o grubun tüm soruları ve doğru cevapları. Telefonundan admin panelini açıp soruları oradan da yönetebilirsin.
    - Sorular grubun ortak zevkine göre seçilir (grup başına 4 soru, her biri 30 saniye).
