@@ -295,3 +295,9 @@ h1, h2, h3 { margin: 0; line-height: 1.15; }
 .meet-input { width: 100%; font-size: 34px; font-weight: 800; letter-spacing: 12px; text-align: center; padding: 14px 10px; border-radius: 16px; border: 2px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: inherit; font-variant-numeric: tabular-nums; outline: none; }
 .meet-input:focus { border-color: #22c55e; }
 .meet-input.bad { border-color: #ef4444; color: #fca5a5; }
+
+.meet-meter { display: flex; flex-direction: column; gap: 6px; min-width: 260px; padding: 14px 22px; border-radius: 20px; background: rgba(21,21,42,.75); border: 1px solid rgba(74,222,128,.35); }
+.meet-num { font-size: 64px; line-height: 1; display: inline-block; }
+.meet-bar { height: 10px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+.meet-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #22c55e, #4ade80); }
+.gcard.met { box-shadow: 0 0 24px -6px rgba(74,222,128,.6); }

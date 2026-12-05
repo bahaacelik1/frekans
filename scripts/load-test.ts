@@ -17,6 +17,7 @@ const received: number[] = [];
 let groupReadOk = 0;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const lat: number[] = [];
+const meetLat: number[] = [];
 let errors = 0, stateEvents = 0;
 const errMsgs = new Set<string>();
 
@@ -49,6 +50,10 @@ async function bot(i: number) {
     }
     all.push(...picks);
   }
+  // Buluşma kodu yazımı (kurallar kabul ediyor mu + hız)
+  const ms = Date.now();
+  try { await updateDoc(ref, { meet: { gid: "yuk-testi", code: "000000" } }); meetLat.push(Date.now() - ms); }
+  catch (e) { errors++; errMsgs.add("meet: " + (e as Error).message.slice(0, 80)); }
   unsub();
   if (WAIT) {
     console.log(`bot ${i + 1} oyunu bitirdi, eşleşme bekleniyor…`);
@@ -81,6 +86,7 @@ const ok = joins.filter((j) => j >= 0);
 console.log(`Sanal telefon: ${N}  |  başarıyla katılan: ${ok.length}  |  süre: ${((Date.now() - start) / 1000).toFixed(1)} sn`);
 console.log(`Katılım süresi (giriş+kayıt): ort ${Math.round(ok.reduce((s, x) => s + x, 0) / (ok.length || 1))} ms, en kötü ${Math.max(...ok)} ms`);
 console.log(`Seçim yazma: ${lat.length} işlem  |  p50 ${q(lat, 0.5)} ms  p95 ${q(lat, 0.95)} ms  en kötü ${Math.max(...lat)} ms`);
+console.log(`Buluşma kodu yazma: ${meetLat.length}/${ok.length}  |  p50 ${q(meetLat, 0.5)} ms  en kötü ${Math.max(0, ...meetLat)} ms`);
 console.log(`Hata: ${errors}  ${[...errMsgs].join(" | ")}`);
 console.log(`state/main dinleme olayı: ${stateEvents}`);
 if (WAIT) console.log(`Eşleşmesi gelen: ${received.length}/${ok.length}  |  grup kartı okunabilen: ${groupReadOk}  |  yayından ekrana gecikme: en kötü ${Math.max(0, ...received)} ms`);

@@ -7,6 +7,7 @@ import {
   adminLogin, clearGroups, isAdminUser, logout, publishGroups, removeParticipant, resetAll, setPhase, syncFound,
   useAuthUser, useGameState, useGroups, useParticipants, type Phase,
 } from "../lib/firebase";
+import { meetStatus } from "../lib/meet";
 import { makeGroups, overallCompat, summarize, type Group, type Member } from "../lib/grouping";
 import { GENRE_META, buildProfile } from "../lib/music";
 import { AnswerKey } from "./AnswerKey";
@@ -134,16 +135,10 @@ export default function Admin() {
   const shown = preview ?? published;
 
   // Buluşma kodu: kodu doğru girenler (katılımcı kaydından) → tamamlanan takımlar
-  const metOf = useMemo(() => {
-    const pm = new Map(participants.map((p) => [p.uid, p]));
-    const out: Record<string, string[]> = {};
-    published.forEach((g) => {
-      out[g.id] = g.code ? g.members.filter((m) => m.uid !== g.holder && pm.get(m.uid)?.meet?.gid === g.id && pm.get(m.uid)?.meet?.code === g.code).map((m) => m.uid) : [];
-    });
-    return out;
-  }, [participants, published]);
-  const withCode = published.filter((g) => g.code);
-  const doneTeams = withCode.filter((g) => metOf[g.id].length >= g.members.length - 1).length;
+  const meetS = useMemo(() => meetStatus(published, participants), [participants, published]);
+  const metOf = meetS.met;
+  const withCode = { length: meetS.total };
+  const doneTeams = meetS.done;
   // Kod sahibinin telefonu diğerlerinin kaydını okuyamaz; durumu grup belgesine aktar
   useEffect(() => {
     published.forEach((g) => {
